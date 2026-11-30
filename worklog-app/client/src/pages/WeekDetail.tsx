@@ -338,25 +338,33 @@ export default function WeekDetail() {
                         {wl.title ? formatDate(wl.date, 'dd/MM/yyyy') : '-'}
                       </td>
                       <td className="p-3 align-top">
-                        {(wl.references?.length || 0) > 0 ? (
-                          <div className="space-y-1.5">
-                            {wl.references.map(ref => (
-                              <a
-                                key={ref.id}
-                                href={ref.url}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="inline-flex items-center gap-1 text-primary hover:text-primary/80 hover:underline max-w-[200px] truncate text-xs font-medium"
-                                title={ref.title}
-                              >
-                                <span className="truncate">{ref.title}</span>
-                                <ExternalLink className="w-3 h-3 shrink-0" />
-                              </a>
-                            ))}
-                          </div>
-                        ) : (
-                          <span className="text-muted-foreground/60 italic text-xs">{wl.title ? '---' : '-'}</span>
-                        )}
+                        {(() => {
+                          const refs = (wl.references && wl.references.length > 0)
+                            ? wl.references
+                            : (week.references && week.references.length > 0)
+                              ? week.references
+                              : []
+                          if (refs.length > 0) {
+                            return (
+                              <div className="space-y-1.5">
+                                {refs.map(ref => (
+                                  <a
+                                    key={ref.id}
+                                    href={ref.url}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="inline-flex items-center gap-1.5 text-primary hover:text-primary/80 hover:underline max-w-[220px] truncate text-xs font-semibold px-2 py-0.5 rounded-md bg-primary/5 border border-primary/15 transition-colors"
+                                    title={ref.title}
+                                  >
+                                    <span className="truncate">{ref.title}</span>
+                                    <ExternalLink className="w-3 h-3 shrink-0 text-primary/70" />
+                                  </a>
+                                ))}
+                              </div>
+                            )
+                          }
+                          return <span className="text-muted-foreground/60 italic text-xs">{wl.title ? '---' : '-'}</span>
+                        })()}
                       </td>
                     </tr>
                   )

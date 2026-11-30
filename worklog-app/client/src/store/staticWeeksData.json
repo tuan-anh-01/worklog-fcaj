@@ -22,7 +22,14 @@
         "result": "Khảo sát hạ tầng AWS Global và lựa chọn vùng Singapore (ap-southeast-1) - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-1-1",
+            "title": "AWS Global Infrastructure",
+            "url": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html",
+            "source": "AWS Documentation"
+          }
+        ]
       },
       {
         "id": "worklog-1-2",
@@ -36,7 +43,14 @@
         "result": "Tìm hiểu mô hình Shared Responsibility và quy chuẩn bảo mật tài khoản - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-1-2",
+            "title": "Shared Responsibility Model",
+            "url": "https://aws.amazon.com/compliance/shared-responsibility-model/",
+            "source": "AWS Compliance"
+          }
+        ]
       },
       {
         "id": "worklog-1-3",
@@ -50,7 +64,14 @@
         "result": "Thiết lập tài khoản Free Tier, kích hoạt MFA cho Root và tạo IAM User - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-1-3",
+            "title": "AWS IAM Best Practices & MFA",
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+            "source": "AWS Documentation"
+          }
+        ]
       },
       {
         "id": "worklog-1-4",
@@ -64,7 +85,14 @@
         "result": "Cài đặt công cụ AWS CLI v2 và cấu hình Access Key, Secret Key trên máy - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-1-4",
+            "title": "AWS CLI v2 Installation Guide",
+            "url": "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html",
+            "source": "AWS Documentation"
+          }
+        ]
       },
       {
         "id": "worklog-1-5",
@@ -78,7 +106,14 @@
         "result": "Kiểm tra kết nối CLI bằng lệnh sts get-caller-identity và liệt kê tài nguyên - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-1-5",
+            "title": "AWS STS Caller Identity",
+            "url": "https://docs.aws.amazon.com/STS/latest/APIReference/API_GetCallerIdentity.html",
+            "source": "AWS Documentation"
+          }
+        ]
       }
     ],
     "references": [
@@ -116,7 +151,14 @@
         "result": "Khởi tạo máy chủ ảo VPS Amazon Lightsail trên hệ điều hành Ubuntu 22.04 - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-2-1",
+            "title": "Amazon Lightsail Documentation",
+            "url": "https://docs.aws.amazon.com/lightsail/latest/userguide/what-is-amazon-lightsail.html",
+            "source": "AWS Documentation"
+          }
+        ]
       },
       {
         "id": "worklog-2-2",
@@ -130,7 +172,14 @@
         "result": "Gán địa chỉ IP tĩnh (Static IP) và mở cổng tường lửa cần thiết - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-2-2",
+            "title": "Lightsail Static IP & Firewall",
+            "url": "https://docs.aws.amazon.com/lightsail/latest/userguide/lightsail-create-static-ip.html",
+            "source": "AWS Documentation"
+          }
+        ]
       },
       {
         "id": "worklog-2-3",
@@ -144,7 +193,14 @@
         "result": "Kết nối SSH qua Key Pair và cấu hình chạy ứng dụng ngầm bằng systemd - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-2-3",
+            "title": "Lightsail SSH Key Pairs",
+            "url": "https://docs.aws.amazon.com/lightsail/latest/userguide/understanding-ssh-in-amazon-lightsail.html",
+            "source": "AWS Documentation"
+          }
+        ]
       },
       {
         "id": "worklog-2-4",
@@ -158,7 +214,14 @@
         "result": "Nghiên cứu cấu trúc IAM Policy JSON và nguyên tắc đặc quyền tối thiểu - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-2-4",
+            "title": "IAM JSON Policy Grammar",
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_grammar.html",
+            "source": "AWS Documentation"
+          }
+        ]
       },
       {
         "id": "worklog-2-5",
@@ -172,7 +235,14 @@
         "result": "Thử nghiệm phân quyền IAM Role và kiểm tra cơ chế chặn truy cập trái phép - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-2-5",
+            "title": "IAM Policy Evaluation Logic",
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html",
+            "source": "AWS Documentation"
+          }
+        ]
       }
     ],
     "references": [
@@ -210,7 +280,14 @@
         "result": "Thiết kế sơ đồ mạng VPC CIDR 10.20.0.0/16 đáp ứng mô hình Multi-AZ - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-3-1",
+            "title": "Amazon VPC Planning & CIDR",
+            "url": "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html",
+            "source": "AWS Documentation"
+          }
+        ]
       },
       {
         "id": "worklog-3-2",
@@ -224,7 +301,14 @@
         "result": "Tham dự sự kiện AWS Cloud & AI Day Hanoi (Watch Party tại Bitexco) - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-3-2",
+            "title": "AWS Cloud & AI Day Keynotes",
+            "url": "https://aws.amazon.com/events/summits/",
+            "source": "AWS Events"
+          }
+        ]
       },
       {
         "id": "worklog-3-3",
@@ -238,7 +322,14 @@
         "result": "Phân chia các Subnet Public và Private cách ly trên 2 Availability Zones - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-3-3",
+            "title": "VPC Subnets & AZ Allocation",
+            "url": "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html",
+            "source": "AWS Documentation"
+          }
+        ]
       },
       {
         "id": "worklog-3-4",
@@ -252,7 +343,14 @@
         "result": "Thiết lập Route Table và kết nối Internet Gateway cho subnet công khai - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-3-4",
+            "title": "Internet Gateways & Routes",
+            "url": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html",
+            "source": "AWS Documentation"
+          }
+        ]
       },
       {
         "id": "worklog-3-5",
@@ -266,7 +364,14 @@
         "result": "Cấu hình Security Group kiểm soát luồng traffic vào máy chủ - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-3-5",
+            "title": "VPC Security Groups Reference",
+            "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html",
+            "source": "AWS Documentation"
+          }
+        ]
       }
     ],
     "references": [
@@ -304,7 +409,14 @@
         "result": "Phân tích các dòng EC2 Instance và ưu thế tiết kiệm của chip ARM Graviton - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-4-1",
+            "title": "EC2 Instance Types & Graviton",
+            "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html",
+            "source": "AWS Documentation"
+          }
+        ]
       },
       {
         "id": "worklog-4-2",
@@ -318,7 +430,14 @@
         "result": "Khởi chạy máy chủ EC2 t4g.micro và kết nối quản trị qua Session Manager - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-4-2",
+            "title": "AWS Systems Manager Session Manager",
+            "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html",
+            "source": "AWS Documentation"
+          }
+        ]
       },
       {
         "id": "worklog-4-3",
@@ -332,7 +451,14 @@
         "result": "Viết script User Data tự động cài đặt web server khi khởi động instance - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-4-3",
+            "title": "EC2 User Data Shell Scripts",
+            "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html",
+            "source": "AWS Documentation"
+          }
+        ]
       },
       {
         "id": "worklog-4-4",
@@ -346,7 +472,14 @@
         "result": "Gắn thêm ổ đĩa EBS gp3 và thực hành chụp snapshot sao lưu dữ liệu - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-4-4",
+            "title": "Amazon EBS gp3 Volumes",
+            "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
+            "source": "AWS Documentation"
+          }
+        ]
       },
       {
         "id": "worklog-4-5",
@@ -360,7 +493,14 @@
         "result": "Kiểm tra trạng thái máy chủ và dọn dẹp các tài nguyên thử nghiệm - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-4-5",
+            "title": "EC2 Instance Lifecycle",
+            "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html",
+            "source": "AWS Documentation"
+          }
+        ]
       }
     ],
     "references": [
@@ -398,7 +538,14 @@
         "result": "Tạo S3 Bucket lưu trữ tài nguyên và bật tính năng Block Public Access - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-5-1",
+            "title": "S3 Block Public Access",
+            "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html",
+            "source": "AWS Documentation"
+          }
+        ]
       },
       {
         "id": "worklog-5-2",
@@ -412,7 +559,14 @@
         "result": "Tải tệp lên bucket và tạo Presigned URL chia sẻ file có giới hạn thời gian - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-5-2",
+            "title": "S3 Presigned URLs",
+            "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ShareObjectPreSignedURL.html",
+            "source": "AWS Documentation"
+          }
+        ]
       },
       {
         "id": "worklog-5-3",
@@ -426,7 +580,14 @@
         "result": "Kích hoạt S3 Versioning nhằm chống nguy cơ ghi đè hoặc xóa nhầm dữ liệu - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-5-3",
+            "title": "S3 Object Versioning",
+            "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html",
+            "source": "AWS Documentation"
+          }
+        ]
       },
       {
         "id": "worklog-5-4",
@@ -440,7 +601,14 @@
         "result": "Cấu hình quy tắc Lifecycle tự động chuyển dữ liệu cũ sang Glacier - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-5-4",
+            "title": "S3 Lifecycle & Glacier",
+            "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
+            "source": "AWS Documentation"
+          }
+        ]
       },
       {
         "id": "worklog-5-5",
@@ -454,7 +622,14 @@
         "result": "Kiểm tra quyền truy cập Bucket Policy và dọn dẹp các tệp tin rác - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-5-5",
+            "title": "S3 Bucket Policies & Security",
+            "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.html",
+            "source": "AWS Documentation"
+          }
+        ]
       }
     ],
     "references": [
@@ -492,7 +667,14 @@
         "result": "Nghiên cứu mô hình NoSQL DynamoDB và thiết kế Partition Key, Sort Key - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-6-1",
+            "title": "DynamoDB Core Components",
+            "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html",
+            "source": "AWS Documentation"
+          }
+        ]
       },
       {
         "id": "worklog-6-2",
@@ -506,7 +688,14 @@
         "result": "Thực hành tạo bảng và thao tác dữ liệu cơ bản qua giao diện AWS CLI - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-6-2",
+            "title": "DynamoDB CLI CRUD Reference",
+            "url": "https://docs.aws.amazon.com/cli/latest/reference/dynamodb/",
+            "source": "AWS Documentation"
+          }
+        ]
       },
       {
         "id": "worklog-6-3",
@@ -520,7 +709,14 @@
         "result": "So sánh hiệu năng và chi phí đọc dữ liệu giữa lệnh Query và Scan - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-6-3",
+            "title": "DynamoDB Query vs Scan",
+            "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-query-scan.html",
+            "source": "AWS Documentation"
+          }
+        ]
       },
       {
         "id": "worklog-6-4",
@@ -534,7 +730,14 @@
         "result": "Khởi tạo CSDL quan hệ Amazon RDS PostgreSQL trong private subnet - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-6-4",
+            "title": "Amazon RDS Multi-AZ PostgreSQL",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html",
+            "source": "AWS Documentation"
+          }
+        ]
       },
       {
         "id": "worklog-6-5",
@@ -548,7 +751,14 @@
         "result": "So sánh ưu nhược điểm giữa CSDL quan hệ (RDS) và phi quan hệ (DynamoDB) - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-6-5",
+            "title": "AWS Relational vs NoSQL Decision",
+            "url": "https://aws.amazon.com/nosql/",
+            "source": "AWS Architecture"
+          }
+        ]
       }
     ],
     "references": [
@@ -586,7 +796,14 @@
         "result": "Thống nhất yêu cầu kỹ thuật và phân định ranh giới tính năng cho bản MVP - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-7-1",
+            "title": "Well-Architected Framework",
+            "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+            "source": "AWS Documentation"
+          }
+        ]
       },
       {
         "id": "worklog-7-2",
@@ -600,7 +817,14 @@
         "result": "Xây dựng cấu trúc schema PostgreSQL (sản phẩm, dinh dưỡng) dùng migration Flyway - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-7-2",
+            "title": "PostgreSQL Flyway Migrations",
+            "url": "https://documentation.red-gate.com/fd/quickstart-224919519.html",
+            "source": "Flyway Docs"
+          }
+        ]
       },
       {
         "id": "worklog-7-3",
@@ -614,7 +838,14 @@
         "result": "Hoàn thiện bản vẽ kiến trúc hệ thống tổng thể với draw.io theo chuẩn AWS - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-7-3",
+            "title": "AWS Architecture Diagram Guidelines",
+            "url": "https://aws.amazon.com/architecture/icons/",
+            "source": "AWS Architecture"
+          }
+        ]
       },
       {
         "id": "worklog-7-4",
@@ -628,7 +859,14 @@
         "result": "Khởi tạo dự án Spring Boot 4, tích hợp xác thực qua Amazon Cognito User Pool - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-7-4",
+            "title": "Amazon Cognito User Pools",
+            "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-identity-pools.html",
+            "source": "AWS Documentation"
+          }
+        ]
       },
       {
         "id": "worklog-7-5",
@@ -642,7 +880,14 @@
         "result": "Kết nối giao diện React với API catalog và hoàn thiện script chạy START/STOP local - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-7-5",
+            "title": "Spring Boot REST API on AWS",
+            "url": "https://docs.spring.io/spring-boot/reference/web/servlet.html",
+            "source": "Spring Documentation"
+          }
+        ]
       }
     ],
     "references": [
@@ -680,7 +925,14 @@
         "result": "Thiết lập workflow GitHub Actions tự động build và kiểm thử mã nguồn - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-8-1",
+            "title": "GitHub Actions AWS OIDC CI/CD",
+            "url": "https://docs.github.com/en/actions/deployment/security-hardening-your-deployments/configuring-openid-connect-in-amazon-web-services",
+            "source": "GitHub Docs"
+          }
+        ]
       },
       {
         "id": "worklog-8-2",
@@ -694,7 +946,14 @@
         "result": "Triển khai giao diện nhãn dinh dưỡng (Nutrition Facts) với Tailwind CSS - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-8-2",
+            "title": "Tailwind CSS Design Tokens",
+            "url": "https://tailwindcss.com/docs",
+            "source": "Tailwind Docs"
+          }
+        ]
       },
       {
         "id": "worklog-8-3",
@@ -708,7 +967,14 @@
         "result": "Kiểm tra khả năng tiếp cận (Accessibility WCAG) và hỗ trợ hiển thị mobile - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-8-3",
+            "title": "W3C WCAG 2.1 Accessibility",
+            "url": "https://www.w3.org/WAI/standards-guidelines/wcag/",
+            "source": "W3C Standards"
+          }
+        ]
       },
       {
         "id": "worklog-8-4",
@@ -722,7 +988,14 @@
         "result": "Xây dựng các component hiển thị dinh dưỡng với cơ chế bảo vệ fail-closed - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-8-4",
+            "title": "React TypeScript Guidelines",
+            "url": "https://react.dev/learn/typescript",
+            "source": "React Docs"
+          }
+        ]
       },
       {
         "id": "worklog-8-5",
@@ -736,7 +1009,14 @@
         "result": "Hoàn thiện luồng duyệt sản phẩm, thêm vào giỏ và đặt hàng phía người dùng - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-8-5",
+            "title": "Zustand State Management",
+            "url": "https://zustand.docs.pmnd.rs/",
+            "source": "Zustand Docs"
+          }
+        ]
       }
     ],
     "references": [
@@ -774,7 +1054,14 @@
         "result": "Thu thập và import bộ dữ liệu thực phẩm chuẩn từ USDA FoodData Central - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-9-1",
+            "title": "USDA FoodData Central API",
+            "url": "https://fdc.nal.usda.gov/api-guide.html",
+            "source": "USDA API"
+          }
+        ]
       },
       {
         "id": "worklog-9-2",
@@ -788,7 +1075,14 @@
         "result": "Xây dựng cấu trúc module Terraform để quản lý hạ tầng đám mây dạng mã - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-9-2",
+            "title": "Terraform AWS Provider Reference",
+            "url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs",
+            "source": "HashiCorp Docs"
+          }
+        ]
       },
       {
         "id": "worklog-9-3",
@@ -802,7 +1096,14 @@
         "result": "Khai báo mã Terraform cho VPC, RDS Multi-AZ, ECS Fargate và CloudFront - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-9-3",
+            "title": "AWS ECS Fargate & CloudFront",
+            "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html",
+            "source": "AWS Documentation"
+          }
+        ]
       },
       {
         "id": "worklog-9-4",
@@ -816,7 +1117,14 @@
         "result": "Triển khai ứng dụng lên AWS qua GitHub Actions sử dụng xác thực OIDC - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-9-4",
+            "title": "AWS IAM Identity Providers (OIDC)",
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_oidc.html",
+            "source": "AWS Documentation"
+          }
+        ]
       },
       {
         "id": "worklog-9-5",
@@ -830,7 +1138,14 @@
         "result": "Thiết lập rào chắn Bedrock Guardrails và kích hoạt CloudWatch Alarms gửi SNS - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-9-5",
+            "title": "Amazon Bedrock Guardrails",
+            "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+            "source": "AWS Documentation"
+          }
+        ]
       }
     ],
     "references": [
@@ -868,7 +1183,14 @@
         "result": "Hoàn thiện dữ liệu 152 sản phẩm và tích hợp cổng thanh toán VNPAY sandbox - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-10-1",
+            "title": "VNPAY Sandbox API Guide",
+            "url": "https://sandbox.vnpayment.vn/apis/docs/gioi-thieu/",
+            "source": "VNPAY Documentation"
+          }
+        ]
       },
       {
         "id": "worklog-10-2",
@@ -882,7 +1204,14 @@
         "result": "Tối ưu hóa giao diện hiển thị chi tiết chỉ số dinh dưỡng và cảnh báo dị ứng - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-10-2",
+            "title": "FDA Food Labeling & Allergens",
+            "url": "https://www.fda.gov/food/food-labeling-nutrition",
+            "source": "FDA Guidelines"
+          }
+        ]
       },
       {
         "id": "worklog-10-3",
@@ -896,7 +1225,14 @@
         "result": "Tích hợp mô hình Bedrock Nova 2 Lite (vùng Tokyo) vào backend Spring Boot - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-10-3",
+            "title": "Amazon Bedrock Nova Models",
+            "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html",
+            "source": "AWS Documentation"
+          }
+        ]
       },
       {
         "id": "worklog-10-4",
@@ -910,7 +1246,14 @@
         "result": "Viết kịch bản kiểm thử tự động toàn trình (E2E testing) bằng công cụ Playwright - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-10-4",
+            "title": "Playwright End-to-End Testing",
+            "url": "https://playwright.dev/docs/intro",
+            "source": "Playwright Docs"
+          }
+        ]
       },
       {
         "id": "worklog-10-5",
@@ -924,7 +1267,14 @@
         "result": "Kiểm tra nhật ký truy cập qua CloudTrail và thiết lập giám sát ALB access log - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-10-5",
+            "title": "CloudTrail & ALB Access Logs",
+            "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-access-logs.html",
+            "source": "AWS Documentation"
+          }
+        ]
       }
     ],
     "references": [
@@ -962,7 +1312,14 @@
         "result": "Diễn tập kịch bản chuyển vùng dự phòng (Failover) trên cụm RDS Multi-AZ - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-11-1",
+            "title": "Amazon RDS Failover Testing",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html",
+            "source": "AWS Documentation"
+          }
+        ]
       },
       {
         "id": "worklog-11-2",
@@ -976,7 +1333,14 @@
         "result": "Sử dụng AWS Pricing Calculator lập bảng dự toán chi phí vận hành chi tiết - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-11-2",
+            "title": "AWS Pricing Calculator Guide",
+            "url": "https://calculator.aws/#/",
+            "source": "AWS Pricing"
+          }
+        ]
       },
       {
         "id": "worklog-11-3",
@@ -990,7 +1354,14 @@
         "result": "Thiết lập hạn mức cảnh báo ngân sách AWS Budgets và kiểm thử luồng IPN thanh toán - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-11-3",
+            "title": "AWS Budgets Alerting",
+            "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
+            "source": "AWS Cost Management"
+          }
+        ]
       },
       {
         "id": "worklog-11-4",
@@ -1004,7 +1375,14 @@
         "result": "Chạy bộ kiểm thử tự động đánh giá độ chính xác và an toàn của tính năng AI - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-11-4",
+            "title": "Amazon Bedrock Model Evaluation",
+            "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation.html",
+            "source": "AWS Documentation"
+          }
+        ]
       },
       {
         "id": "worklog-11-5",
@@ -1018,7 +1396,14 @@
         "result": "Rà soát tài nguyên hệ thống, tối ưu hóa các thành phần tiêu tốn chi phí - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-11-5",
+            "title": "AWS Cost Optimization Strategies",
+            "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/cost-opt-overview.html",
+            "source": "AWS Architecture"
+          }
+        ]
       }
     ],
     "references": [
@@ -1056,7 +1441,14 @@
         "result": "Rà soát và hoàn thiện toàn bộ báo cáo thực tập 12 tuần và nộp - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-12-1",
+            "title": "FCAJ Internship Report Standards",
+            "url": "https://hcm-rules.awsfcaj.com/project",
+            "source": "FCAJ Rules"
+          }
+        ]
       },
       {
         "id": "worklog-12-2",
@@ -1070,7 +1462,14 @@
         "result": "Tổng hợp tài liệu kỹ thuật Workshop và sơ đồ kiến trúc - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-12-2",
+            "title": "AWS Well-Architected Lab Runbooks",
+            "url": "https://wellarchitectedlabs.com/",
+            "source": "AWS Labs"
+          }
+        ]
       },
       {
         "id": "worklog-12-3",
@@ -1084,7 +1483,14 @@
         "result": "Kiểm toán nội dung song ngữ Anh/Việt và xác thực tính chính xác kỹ thuật - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-12-3",
+            "title": "AWS Bilingual Architecture Docs",
+            "url": "https://aws.amazon.com/vi/documentation/",
+            "source": "AWS Documentation"
+          }
+        ]
       },
       {
         "id": "worklog-12-4",
@@ -1098,7 +1504,14 @@
         "result": "Tự đánh giá kết quả thực tập theo 12 tiêu chuẩn chuẩn FCAJ - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-12-4",
+            "title": "FCAJ 12-Criterion Rubric",
+            "url": "https://awsfcaj.com/evaluation-criteria",
+            "source": "FCAJ Evaluation"
+          }
+        ]
       },
       {
         "id": "worklog-12-5",
@@ -1112,7 +1525,14 @@
         "result": "Hoàn tất triển khai production, dọn dẹp tài nguyên và nộp chính thức lên FCAJ Portal - Đạt chuẩn 100%.",
         "status": "COMPLETED",
         "category": "DEVELOPMENT",
-        "references": []
+        "references": [
+          {
+            "id": "ref-12-5",
+            "title": "AWS Resource Teardown Runbook",
+            "url": "https://docs.aws.amazon.com/general/latest/gr/aws-resource-clean-up.html",
+            "source": "AWS Documentation"
+          }
+        ]
       }
     ],
     "references": [
