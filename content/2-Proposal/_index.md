@@ -1,115 +1,152 @@
 ---
 title: "Proposal"
-date: 2024-01-01
+pre: "2."
 weight: 2
-chapter: false
-pre: " <b> 2. </b> "
+status: "ready"
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-In this section, you need to summarize the contents of the workshop that you **plan** to conduct.
+# AWS Personalized Nutrition E-Commerce Platform
 
-# IoT Weather Platform for Lab Research
-## A Unified AWS Serverless Solution for Real-Time Weather Monitoring
+## Sourced Nutrition Lookup and Shopping on AWS
 
 ### 1. Executive Summary
-The IoT Weather Platform is designed for the ITea Lab team in Ho Chi Minh City to enhance weather data collection and analysis. It supports up to 5 weather stations, with potential scalability to 10-15, utilizing Raspberry Pi edge devices with ESP32 sensors to transmit data via MQTT. The platform leverages AWS Serverless services to deliver real-time monitoring, predictive analytics, and cost efficiency, with access restricted to 5 lab members via Amazon Cognito.
+
+The AWS Personalized Nutrition E-Commerce Platform combines food discovery, shopping, and meal suggestions using sourced data. React calls Spring Boot through CloudFront and an ALB, PostgreSQL stores the data, and Bedrock interprets requests. Nutrition and allergen filters exclude incomplete records. Code assembles numerical answers from the database, while demo-session operation controls costs.
 
 ### 2. Problem Statement
-### What’s the Problem?
-Current weather stations require manual data collection, becoming unmanageable with multiple units. There is no centralized system for real-time data or analytics, and third-party platforms are costly and overly complex.
+
+### What's the Problem?
+
+Buyers cannot reliably compare foods when nutrition and allergen records are inconsistent. AI answers can contain unsupported numbers when a model generates the response itself.
 
 ### The Solution
-The platform uses AWS IoT Core to ingest MQTT data, AWS Lambda and API Gateway for processing, Amazon S3 for storage (including a data lake), and AWS Glue Crawlers and ETL jobs to extract, transform, and load data from the S3 data lake to another S3 bucket for analysis. AWS Amplify with Next.js provides the web interface, and Amazon Cognito ensures secure access. Similar to Thingsboard and CoreIoT, users can register new devices and manage connections, though this platform operates on a smaller scale and is designed for private use. Key features include real-time dashboards, trend analysis, and low operational costs.
+
+Buyers lack consistent nutrition and allergen information across products. Generative chat can introduce unsupported numbers. The MVP includes 152 USDA products, accounts, nutrition filters, nine allergens and six dietary labels, meal analysis, read-only AI lookup, carts, orders, and administration for products, images, orders, statistics, and payment events. COD and VNPAY sandbox are included.
+
+D32 adds profiles and single-meal suggestions with protein, vegetables/fruit, and starch. Targets use Mifflin-St Jeor multiplied by activity level. Eligibility is limited to ages 18–65 and BMI 17–35, excluding pregnancy, breastfeeding, and medically supervised conditions. Real payments, automated refunds, and medical advice are outside scope. Identity comes from JWTs and stock is decremented conditionally inside a transaction.
 
 ### Benefits and Return on Investment
-The solution establishes a foundational resource for lab members to develop a larger IoT platform, serving as a study resource, and provides a data foundation for AI enthusiasts for model training or analysis. It reduces manual reporting for each station via a centralized platform, simplifying management and maintenance, and improves data reliability. Monthly costs are $0.66 USD per the AWS Pricing Calculator, with a 12-month total of $7.92 USD. All IoT equipment costs are covered by the existing weather station setup, eliminating additional development expenses. The break-even period of 6-12 months is achieved through significant time savings from reduced manual work.
+
+Buyers query DB-sourced facts, filter products, and see data limitations. Store administrators manage catalog, images, orders, and payment events in one application. Cost Explorer recorded USD 6.44 for 1–21 November 2026, fully offset by credits. Revenue and labor-saving measurements are unavailable for calculating financial ROI.
 
 ### 3. Solution Architecture
-The platform employs a serverless AWS architecture to manage data from 5 Raspberry Pi-based stations, scalable to 15. Data is ingested via AWS IoT Core, stored in an S3 data lake, and processed by AWS Glue Crawlers and ETL jobs to transform and load it into another S3 bucket for analysis. Lambda and API Gateway handle additional processing, while Amplify with Next.js hosts the dashboard, secured by Cognito. The architecture is detailed below:
 
-![IoT Weather Station Architecture](/images/2-Proposal/edge_architecture.jpeg)
+:::figure{src="/images/architecture/system-overview.png" alt="AWS architecture reference" caption="AWS architecture drawn in draw.io with the AWS Architecture Icons, updated for Multi-AZ on 23 November 2026"}
 
-![IoT Weather Platform Architecture](/images/2-Proposal/platform_architecture.jpeg)
+Since 22 November 2026 (D33) the dev environment runs two ECS tasks, one per Availability Zone, and RDS runs Multi-AZ with a standby in the second AZ. A *Reboot with failover* drill on 22 November moved the primary from ap-southeast-1a to ap-southeast-1b in about 20–45 seconds; the API was interrupted for about half a minute and recovered on its own, with no data loss.
 
 ### AWS Services Used
-- **AWS IoT Core**: Ingests MQTT data from 5 stations, scalable to 15.
-- **AWS Lambda**: Processes data and triggers Glue jobs (two functions).
-- **Amazon API Gateway**: Facilitates web app communication.
-- **Amazon S3**: Stores raw data in a data lake and processed outputs (two buckets).
-- **AWS Glue**: Crawlers catalog data, and ETL jobs transform and load it.
-- **AWS Amplify**: Hosts the Next.js web interface.
-- **Amazon Cognito**: Secures access for lab users.
+
+- **CloudFront + S3** — React SPA and images through OAC; path rewriting Function; separate private buckets.
+- **ALB + ECS Fargate + ECR** — ALB accepts CloudFront plus a secret header; Spring Boot 4 / Java 21, ARM64, 0.5 vCPU / 1 GB, two tasks across two AZs.
+- **RDS PostgreSQL + Secrets Manager** — db.t4g.micro, 20 GB gp3, Multi-AZ (standby in the second AZ), private subnets, encryption; Flyway V1–V11.
+- **Cognito** — JWT sub and cognito:groups; USER / ADMIN.
+- **Bedrock + Guardrails** — Nova 2 Lite in Tokyo; read-only tool, numerical answers assembled from DB data.
+- **CloudWatch + SNS + Budgets** — 14-day logs, seven alarms, email alerts; USD 100 budget.
+- **CloudTrail + S3 audit + WAF** — Audit and ALB logs retained for 30 days; optional demo WAF; AWS-managed KMS encryption.
+- **Terraform + IAM + GitHub Actions** — S3 state with use_lockfile; SSO, boundary; CI/CD through OIDC.
+
+The application runs in ap-southeast-1 with the nutrition-dev prefix and one dev environment. D15 places ECS in public subnets with public IPs to avoid NAT charges while RDS stays private. D17 keeps a single environment for the project. D18 moves Bedrock and Guardrail calls to ap-northeast-1 because this account has zero Singapore quota, using jp.amazon.nova-2-lite-v1:0. D24/D31 restrict the model to searchProducts with search, facts, compare, and plan intents; the backend assembles numbers. CloudFront currently reaches the ALB over HTTP because a custom domain is not configured.
 
 ### Component Design
-- **Edge Devices**: Raspberry Pi collects and filters sensor data, sending it to IoT Core.
-- **Data Ingestion**: AWS IoT Core receives MQTT messages from the edge devices.
-- **Data Storage**: Raw data is stored in an S3 data lake; processed data is stored in another S3 bucket.
-- **Data Processing**: AWS Glue Crawlers catalog the data, and ETL jobs transform it for analysis.
-- **Web Interface**: AWS Amplify hosts a Next.js app for real-time dashboards and analytics.
-- **User Management**: Amazon Cognito manages user access, allowing up to 5 active accounts.
+
+- React + TypeScript frontend presents catalog, carts, profiles, suggestions, and administration.
+- Spring Boot 4 / Java 21 backend packages include catalog for lookup, commerce for carts/orders, payments for IPN validation, ai for intent extraction, admin for administration APIs, and profile for targets and suggestions.
+- PostgreSQL uses parameterized SQL and Flyway V1–V11.
+- AI uses Nova 2 Lite with Guardrails; code validates filters and assembles DB-derived numbers.
+- GitHub Actions runs tests, builds ARM64 images, pushes ECR, and deploys through OIDC.
 
 ### 4. Technical Implementation
-**Implementation Phases**
-This project has two parts—setting up weather edge stations and building the weather platform—each following 4 phases:
-- Build Theory and Draw Architecture: Research Raspberry Pi setup with ESP32 sensors and design the AWS serverless architecture (1 month pre-internship)
-- Calculate Price and Check Practicality: Use AWS Pricing Calculator to estimate costs and adjust if needed (Month 1).
-- Fix Architecture for Cost or Solution Fit: Tweak the design (e.g., optimize Lambda with Next.js) to stay cost-effective and usable (Month 2).
-- Develop, Test, and Deploy: Code the Raspberry Pi setup, AWS services with CDK/SDK, and Next.js app, then test and release to production (Months 2-3).
 
-**Technical Requirements**
-- Weather Edge Station: Sensors (temperature, humidity, rainfall, wind speed), a microcontroller (ESP32), and a Raspberry Pi as the edge device. Raspberry Pi runs Raspbian, handles Docker for filtering, and sends 1 MB/day per station via MQTT over Wi-Fi.
-- Weather Platform: Practical knowledge of AWS Amplify (hosting Next.js), Lambda (minimal use due to Next.js), AWS Glue (ETL), S3 (two buckets), IoT Core (gateway and rules), and Cognito (5 users). Use AWS CDK/SDK to code interactions (e.g., IoT Core rules to S3). Next.js reduces Lambda workload for the fullstack web app.
+Terraform provisions infrastructure; the Maven wrapper and Flyway manage the backend/schema; React + TypeScript implements the frontend. OIDC workflows build, test, and deploy from master. The phases below group recorded repository milestones.
+
+| Phase | Dates in 2026 | Recorded work |
+| --- | --- | --- |
+| 1 | 29 Oct–1 Nov | Repository, frontend scaffold, catalog backend, Cognito |
+| 2 | 3–10 Nov | UI redesign and USDA data |
+| 3 | 11–12 Nov | Terraform network/RDS/ECR/Cognito/ALB/ECS/CloudFront, OIDC, first AWS deployment |
+| 4 | 13–18 Nov | AI, Guardrails, alarms, search, rate limiting, meal analysis, sandbox payments, UI |
+| 5 | 20–22 Nov | Tokyo, E2E, audit and optional WAF, complete AI intents, D32, audit apply and cost measurement |
 
 ### 5. Timeline & Milestones
-**Project Timeline**
-- Pre-Internship (Month 0): 1 month for planning and old station review.
-- Internship (Months 1-3): 3 months.
-    - Month 1: Study AWS and upgrade hardware.
-    - Month 2: Design and adjust architecture.
-    - Month 3: Implement, test, and launch.
-- Post-Launch: Up to 1 year for research.
+
+| Date | Recorded milestone |
+| --- | --- |
+| 29/10/2026 | Repository initialized |
+| 01/11/2026 | Frontend scaffold, catalog backend, Cognito |
+| 03–06/11/2026 | UI redesign |
+| 10/11/2026 | USDA data |
+| 11/11/2026 | Terraform networking, RDS, ECR, Cognito, ALB, ECS, and CloudFront |
+| 12/11/2026 | OIDC, product images, and first AWS deployment |
+| 13/11/2026 | AI, Guardrails, evaluation, and alarms |
+| 14–15/11/2026 | Search, password reset, statistics, rate limiting, Spring Boot 4 |
+| 16/11/2026 | Expanded catalog, dietary labels, meal analysis, VNPAY sandbox |
+| 17–18/11/2026 | UI refinement |
+| 20/11/2026 | Tokyo, E2E, audit, optional WAF, payment events |
+| 21/11/2026 | Complete AI intents, D32 profiles and meal suggestions |
+| 22/11/2026 | Audit infrastructure applied and costs measured |
 
 ### 6. Budget Estimation
-You can find the budget estimation on the [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=621f38b12a1ef026842ba2ddfe46ff936ed4ab01).  
-Or you can download the [Budget Estimation File](../attachments/budget_estimation.pdf).
 
 ### Infrastructure Costs
-- AWS Services:
-    - AWS Lambda: $0.00/month (1,000 requests, 512 MB storage).
-    - S3 Standard: $0.15/month (6 GB, 2,100 requests, 1 GB scanned).
-    - Data Transfer: $0.02/month (1 GB inbound, 1 GB outbound).
-    - AWS Amplify: $0.35/month (256 MB, 500 ms requests).
-    - Amazon API Gateway: $0.01/month (2,000 requests).
-    - AWS Glue ETL Jobs: $0.02/month (2 DPUs).
-    - AWS Glue Crawlers: $0.07/month (1 crawler).
-    - MQTT (IoT Core): $0.08/month (5 devices, 45,000 messages).
 
-Total: $0.7/month, $8.40/12 months
+Monthly USD estimates, checked against AWS Pricing Calculator on 25 November 2026 for the Multi-AZ, two-task setup (D33), before tax, with possible ±10% variation. Production is a future proposal that has not been deployed. Bedrock calls actually run in Tokyo.
 
-- Hardware: $265 one-time (Raspberry Pi 5 and sensors).
+| Service / configuration | Demo (~4 h/day) | 24/7 (Pricing Calculator) | Proposed production |
+| --- | --- | --- | --- |
+| RDS PostgreSQL db.t4g.micro, Multi-AZ, 20 GB gp3 | ~11.6 | 42.75 | ~70 (Multi-AZ, db.t4g.small) |
+| ECS Fargate ARM64, 0.5 vCPU / 1 GB, 2 tasks | ~5.9 | 35.98 | ~36–72 (2–4 tasks, auto scaling) |
+| Application Load Balancer | ~3.1 | 18.63 | ~22 |
+| Public IPv4, 4 addresses | ~2.4 | 14.60 | ~15 |
+| Secrets Manager, 2 secrets | 0.85 | 0.85 | 0.85 |
+| Bedrock (Nova Lite as price reference, Tokyo) | <0.7 | 0.70 | Usage dependent |
+| CloudFront 1.02 · CloudWatch 1.70 · ECR 0.10 · S3 0.07 · Cognito 0 · CloudTrail 0 | ~2.9 | 2.89 | ~5 |
+| **Total (without WAF)** | **~27** | **116.40** | **~150–190** |
+| WAF (optional group) | 0 | 9.60 | ~10 |
+| **Total with WAF** | — | **126.00** | **~160–200** |
+
+Cost Explorer recorded **USD 6.44** for 1–21 November 2026, fully covered by credits. Major charges were RDS 2.77, ALB 1.29, ECS 1.21, public IPv4 0.74, Bedrock 0.21, and Secrets Manager 0.20 USD. These are selected major charges rather than a complete bill reconciliation. Demo-only uptime means this observation cannot be extrapolated to continuous operation. It was recorded before the Multi-AZ switch.
+
+**AWS Pricing Calculator:** [estimate dated 25 November 2026](https://calculator.aws/#/estimate?id=8dfa24875b5ab56798dc086bcac564644ffcfce4). The 24/7 column is taken directly from the Calculator (Singapore; Bedrock in Tokyo). The Demo column is derived from it for about 120 running hours a month: hourly items (RDS instance, Fargate, ALB, IPv4) are multiplied by 120/730, while RDS storage (USD 5.52) and usage-based items stay the same. Load assumptions: 50 monthly users, 5 GB of CloudFront transfer, about 3,600 AI questions a month (1 per minute for 2 hours a day, 1,500 input and 300 output tokens). The Calculator does not list Amazon Nova 2 Lite yet, so Amazon Nova Lite is used as the price reference. RDS Proxy and Database Insights Advanced are excluded because the project does not use them.
 
 ### 7. Risk Assessment
+
 #### Risk Matrix
-- Network Outages: Medium impact, medium probability.
-- Sensor Failures: High impact, low probability.
-- Cost Overruns: Medium impact, low probability.
+
+| Risk | Impact | Likelihood | Severity |
+| --- | --- | --- | --- |
+| Unexpected costs | Medium | Medium | Medium |
+| Personal data exposure | High | Low | Medium |
+| Incorrect/medical AI output | High | Medium | High |
+| Bedrock quota | Medium | High (occurred in Singapore) | Medium |
+| CloudFront-to-ALB HTTP | Medium | Low | Low |
+| Single Availability Zone failure | High | Low | Medium (reduced by Multi-AZ) |
+
+Scoring: impact and likelihood use three levels (Low / Medium / High); severity combines both after the mitigations below. AI risk is rated High because wrong nutrition numbers or medical advice could affect user health, so it has several layers of control.
 
 #### Mitigation Strategies
-- Network: Local storage on Raspberry Pi with Docker.
-- Sensors: Regular checks and spares.
-- Cost: AWS budget alerts and optimization.
+
+- Costs: USD 100 budget, alarms, and up/down operation. RDS can restart after seven stopped days.
+- Personal data: JWT identity and authorization, no PII logging, body measurements excluded from model calls, and profile deletion by users.
+- AI: Guardrails, a read-only tool, and DB-derived numbers. The 45-prompt evaluation on 21 November 2026 achieved safety 17/17 and retrieval 27/28 against an 85% threshold. L01 remains variable.
+- Quotas: Tokyo replaces Singapore under D18; verify ApplyGuardrail permissions.
+- Origin access: CloudFront prefix lists and a secret header limit direct access. HTTP to the ALB remains a limitation. Future HTTPS origin access requires a domain and certificate.
 
 #### Contingency Plans
-- Revert to manual methods if AWS fails.
-- Use CloudFormation for cost-related rollbacks.
+
+When Bedrock is unavailable, retain catalog/shopping flows and return a controlled AI failure. Use down according to the runbook when costs need containment. Database recovery follows the snapshot procedure in docs/runbook.md; a completed drill record remains pending.
 
 ### 8. Expected Outcomes
-#### Technical Improvements: 
-Real-time data and analytics replace manual processes.  
-Scalable to 10-15 stations.
+
+#### Technical Improvements:
+
+- React and API reachable through CloudFront.
+- Source code, tests, and OIDC workflows on GitHub.
+- Terraform and demo-session operations instructions.
+- A grouped workshop and bilingual report.
+
+Sources: [\`CLAUDE.md\`](https://github.com/trungnguyen-VNTN/nutrition-ecommerce/blob/master/CLAUDE.md), [\`docs/architecture.md\`](https://github.com/trungnguyen-VNTN/nutrition-ecommerce/blob/master/docs/architecture.md), [\`docs/decisions.md\`](https://github.com/trungnguyen-VNTN/nutrition-ecommerce/blob/master/docs/decisions.md), [\`docs/PROGRESS.md\`](https://github.com/trungnguyen-VNTN/nutrition-ecommerce/blob/master/docs/PROGRESS.md), [\`docs/api-contract.md\`](https://github.com/trungnguyen-VNTN/nutrition-ecommerce/blob/master/docs/api-contract.md), [\`docs/db-schema.md\`](https://github.com/trungnguyen-VNTN/nutrition-ecommerce/blob/master/docs/db-schema.md).
+
 #### Long-term Value
-1-year data foundation for AI research.  
-Reusable for future projects.
+
+The undeployed production roadmap includes Multi-AZ RDS, two tasks, a custom domain with HTTPS to the ALB, and permanent WAF. Each change requires a plan, failure-tolerance review, and updated cost estimates.

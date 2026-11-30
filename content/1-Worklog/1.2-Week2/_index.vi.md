@@ -1,59 +1,32 @@
 ---
-title: "Worklog Tuần 2"
-date: 2024-01-01
-weight: 1
-chapter: false
-pre: " <b> 1.2. </b> "
+title: "Nhật ký tuần 2"
+pre: "1.2."
+weight: 2
+status: "ready"
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+**Chủ đề:** Quản trị VPS Amazon Lightsail & Bảo mật IAM
+
+**Thời gian:** 21/09/2026 – 25/09/2026
 
 ### Mục tiêu tuần 2:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+- Khởi tạo và quản trị máy chủ ảo VPS với Amazon Lightsail.
+- Nghiên cứu nguyên tắc phân quyền tối thiểu (Least Privilege) với IAM.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Công việc thực hiện trong tuần:
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
+| --- | --- | --- | --- | --- |
+| Thứ Hai | Khởi tạo máy chủ ảo VPS Amazon Lightsail trên hệ điều hành Ubuntu 22.04 | 21/09/2026 | 21/09/2026 | [Amazon Lightsail](https://aws.amazon.com/lightsail/) |
+| Thứ Ba | Gán địa chỉ IP tĩnh (Static IP) và mở cổng tường lửa cần thiết | 22/09/2026 | 22/09/2026 | [Lightsail Networking](https://lightsail.aws.amazon.com/ls/docs/) |
+| Thứ Tư | Kết nối SSH qua Key Pair và cấu hình chạy ứng dụng ngầm bằng systemd | 23/09/2026 | 23/09/2026 | [Linux Systemd Guide](https://systemd.io/) |
+| Thứ Năm | Nghiên cứu cấu trúc IAM Policy JSON và nguyên tắc đặc quyền tối thiểu | 24/09/2026 | 24/09/2026 | [IAM Best Practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) |
+| Thứ Sáu | Thử nghiệm phân quyền IAM Role và kiểm tra cơ chế chặn truy cập trái phép | 25/09/2026 | 25/09/2026 | [IAM Policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html) |
 
-### Kết quả đạt được tuần 2:
+### Kết quả tuần 2:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Khởi chạy thành công VPS Lightsail tại Singapore với Static IP và cấu hình tường lửa mở đúng các cổng cần thiết.
+- Cấu hình file systemd service giúp ứng dụng chạy ngầm liên tục và tự khởi động lại khi gặp sự cố.
+- Hiểu rõ role dùng cho dịch vụ và phiên tạm thời, user chỉ dùng khi cần; ưu tiên role thay cho access key dài hạn.
+- Viết policy chỉ cho phép quyền đọc tài nguyên; thao tác ghi bị AccessDenied đúng như kỳ vọng.

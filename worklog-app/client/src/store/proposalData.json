@@ -1,0 +1,392 @@
+{
+  "titleVi": "Nutrition E-Commerce: Nền Tảng Thương Mại Điện Tử Thực Phẩm & Tra Cứu Dinh Dưỡng Thông Minh Tích Hợp GenAI Trên AWS",
+  "titleEn": "AWS Personalized Nutrition E-Commerce Platform",
+  "subtitleVi": "Tra cứu dinh dưỡng có nguồn và mua sắm trên hạ tầng AWS Multi-AZ",
+  "subtitleEn": "Sourced Nutrition Lookup and Shopping on Multi-AZ AWS Infrastructure",
+  "execSummaryVi": "Nền tảng thương mại điện tử dinh dưỡng cá nhân hóa trên AWS hỗ trợ tra cứu thực phẩm, mua hàng và gợi ý bữa ăn từ dữ liệu có nguồn. React gọi Spring Boot qua CloudFront và ALB; PostgreSQL lưu dữ liệu, Bedrock chỉ diễn giải yêu cầu. Sản phẩm thiếu dữ liệu bị loại khi lọc dinh dưỡng hoặc allergen. Số liệu trả lời do code lấy từ DB, kết hợp vận hành theo buổi demo để kiểm soát chi phí.",
+  "execSummaryEn": "The AWS Personalized Nutrition E-Commerce Platform combines food discovery, shopping, and meal suggestions using sourced data. React calls Spring Boot through CloudFront and an ALB, PostgreSQL stores the data, and Bedrock interprets requests. Nutrition and allergen filters exclude incomplete records. Code assembles numerical answers from the database, while demo-session operation controls costs.",
+  "problemVi": "Người mua khó so sánh thực phẩm khi dữ liệu dinh dưỡng và allergen thiếu nhất quán. Câu trả lời AI có thể chứa con số thiếu căn cứ nếu model tự sinh nội dung.",
+  "problemEn": "Buyers cannot reliably compare foods when nutrition and allergen records are inconsistent. AI answers can contain unsupported numbers when a model generates the response itself.",
+  "solutionVi": "MVP gồm catalog 152 sản phẩm USDA, tài khoản, bộ lọc theo dinh dưỡng, 9 allergen và 6 nhãn chế độ ăn; phân tích bữa ăn; AI tra cứu chỉ đọc; giỏ hàng, đặt hàng, quản lý sản phẩm, ảnh, đơn, thống kê và nhật ký thanh toán. COD và VNPAY sandbox nằm trong phạm vi.\n\nD32 bổ sung hồ sơ và gợi ý một bữa gồm món protein, rau/trái cây và tinh bột. Mục tiêu tính bằng Mifflin-St Jeor × mức vận động. Chỉ áp dụng cho tuổi 18–65, BMI 17–35, loại trừ mang thai, cho con bú và bệnh cần giám sát. Không có thanh toán thật, hoàn tiền tự động hoặc tư vấn y tế. Danh tính lấy từ JWT; trừ kho bằng UPDATE có điều kiện trong transaction.",
+  "solutionEn": "The MVP includes 152 USDA products, accounts, nutrition filters, nine allergens and six dietary labels, meal analysis, read-only AI lookup, carts, orders, and administration for products, images, orders, statistics, and payment events. COD and VNPAY sandbox are included.\n\nD32 adds profiles and single-meal suggestions with protein, vegetables/fruit, and starch. Targets use Mifflin-St Jeor multiplied by activity level. Eligibility is limited to ages 18–65 and BMI 17–35, excluding pregnancy, breastfeeding, and medically supervised conditions. Real payments, automated refunds, and medical advice are outside scope. Identity comes from JWTs and stock is decremented conditionally inside a transaction.",
+  "benefitsVi": "Người mua tra cứu thông tin từ DB, lọc theo nhu cầu và xem giới hạn dữ liệu. Cửa hàng quản lý catalog, ảnh, đơn và nhật ký thanh toán trong cùng ứng dụng. Cost Explorer ghi 6,44 USD cho 01–21/11/2026, toàn bộ được credit bù. Chưa có số liệu doanh thu hay tiết kiệm lao động để tính ROI tài chính.",
+  "benefitsEn": "Buyers query DB-sourced facts, filter products, and see data limitations. Store administrators manage catalog, images, orders, and payment events in one application. Cost Explorer recorded USD 6.44 for 1–21 November 2026, fully offset by credits. Revenue and labor-saving measurements are unavailable for calculating financial ROI.",
+  "architecture": {
+    "diagramUrl": "/images/architecture/system-overview.png",
+    "drawioUrl": "/files/aws-architecture.drawio",
+    "captionVi": "Sơ đồ kiến trúc AWS vẽ trên draw.io bằng bộ AWS Architecture Icons, cập nhật Multi-AZ và AWS STS ngày 25/11/2026",
+    "captionEn": "AWS architecture drawn in draw.io with AWS Architecture Icons, updated for Multi-AZ and AWS STS on 25 November 2026",
+    "overviewVi": "Từ 22/11/2026 (D33), môi trường dev chạy 2 task ECS, mỗi Availability Zone một task, và RDS ở chế độ Multi-AZ với bản dự phòng (Standby) ở AZ thứ hai. Diễn tập Reboot with failover ngày 22/11 chuyển AZ chính từ ap-southeast-1a sang ap-southeast-1b trong khoảng 20–45 giây; API gián đoạn khoảng nửa phút rồi tự phục hồi, không mất dữ liệu.\n\nỨng dụng ở ap-southeast-1, tiền tố nutrition-dev, chỉ một môi trường dev. D15 đặt ECS ở public subnet với IP công khai để tránh chi phí NAT, còn RDS giữ private. D17 chọn một môi trường để phù hợp đồ án. D18 chuyển lời gọi Bedrock và Guardrail sang ap-northeast-1 vì quota Singapore của tài khoản bằng 0; profile jp.amazon.nova-2-lite-v1:0. D24/D31 giới hạn model vào searchProducts với intent search, facts, compare, plan; số liệu do backend ghép. CloudFront → ALB hiện dùng HTTP vì chưa có domain riêng.",
+    "overviewEn": "Since 22 November 2026 (D33) the dev environment runs two ECS tasks, one per Availability Zone, and RDS runs Multi-AZ with a standby in the second AZ. A Reboot with failover drill on 22 November moved the primary from ap-southeast-1a to ap-southeast-1b in about 20–45 seconds; the API was interrupted for about half a minute and recovered on its own, with no data loss.\n\nThe application runs in ap-southeast-1 with the nutrition-dev prefix and one dev environment. D15 places ECS in public subnets with public IPs to avoid NAT charges while RDS stays private. D17 keeps a single environment for the project. D18 moves Bedrock and Guardrail calls to ap-northeast-1 because this account has zero Singapore quota, using jp.amazon.nova-2-lite-v1:0. D24/D31 restrict the model to searchProducts with search, facts, compare, and plan intents; the backend assembles numbers. CloudFront currently reaches the ALB over HTTP because a custom domain is not configured."
+  },
+  "awsServices": [
+    {
+      "name": "CloudFront + S3",
+      "descVi": "React SPA và ảnh qua OAC; Function viết lại đường dẫn; hai bucket riêng tư.",
+      "descEn": "React SPA and images through OAC; path rewriting Function; separate private buckets."
+    },
+    {
+      "name": "ALB + ECS Fargate + ECR",
+      "descVi": "ALB nhận CloudFront + header bí mật; Spring Boot 4 / Java 21, ARM64, 0,5 vCPU / 1 GB, 2 task ở 2 AZ.",
+      "descEn": "ALB accepts CloudFront plus a secret header; Spring Boot 4 / Java 21, ARM64, 0.5 vCPU / 1 GB, two tasks across two AZs."
+    },
+    {
+      "name": "RDS PostgreSQL + Secrets Manager",
+      "descVi": "db.t4g.micro, 20 GB gp3, Multi-AZ (standby ở AZ thứ hai), private subnet, mã hóa; Flyway V1–V11.",
+      "descEn": "db.t4g.micro, 20 GB gp3, Multi-AZ (standby in the second AZ), private subnets, encryption; Flyway V1–V11."
+    },
+    {
+      "name": "Cognito",
+      "descVi": "JWT sub và cognito:groups; USER / ADMIN.",
+      "descEn": "JWT sub and cognito:groups; USER / ADMIN."
+    },
+    {
+      "name": "Bedrock + Guardrails",
+      "descVi": "Nova 2 Lite ở Tokyo; tool chỉ đọc, số liệu do code lấy từ DB.",
+      "descEn": "Nova 2 Lite in Tokyo; read-only tool, numerical answers assembled from DB data."
+    },
+    {
+      "name": "CloudWatch + SNS + Budgets",
+      "descVi": "Log 14 ngày, 7 alarm, cảnh báo thư điện tử; ngân sách 100 USD.",
+      "descEn": "14-day logs, seven alarms, email alerts; USD 100 budget."
+    },
+    {
+      "name": "CloudTrail + S3 audit + WAF",
+      "descVi": "Audit và ALB logs lưu 30 ngày; WAF chỉ bật khi demo; KMS do AWS quản lý.",
+      "descEn": "Audit and ALB logs retained for 30 days; optional demo WAF; AWS-managed KMS encryption."
+    },
+    {
+      "name": "Terraform + IAM + GitHub Actions",
+      "descVi": "State S3 use_lockfile; SSO, boundary; CI/CD qua OIDC.",
+      "descEn": "S3 state with use_lockfile; SSO, boundary; CI/CD through OIDC."
+    }
+  ],
+  "componentDesign": [
+    {
+      "titleVi": "Frontend (React + TypeScript)",
+      "titleEn": "Frontend (React + TypeScript)",
+      "descVi": "Giao diện SPA hiển thị catalog sản phẩm, giỏ hàng, hồ sơ cá nhân hóa, gợi ý bữa ăn và trang quản trị Admin.",
+      "descEn": "SPA user interface presenting catalog, carts, nutrition profiles, meal suggestions, and admin portal."
+    },
+    {
+      "titleVi": "Backend (Spring Boot 4 / Java 21)",
+      "titleEn": "Backend (Spring Boot 4 / Java 21)",
+      "descVi": "Phân chia module rõ ràng: catalog (tra cứu), commerce (giỏ/đơn), payments (xác thực IPN VNPay), ai (trích xuất ý định Converse API), admin (quản trị), profile (tính mục tiêu TDEE & gợi ý món).",
+      "descEn": "Clean modular design: catalog (search), commerce (cart/order), payments (VNPay IPN verification), ai (intent extraction via Converse API), admin (management), profile (TDEE calculation & suggestions)."
+    },
+    {
+      "titleVi": "Database (RDS PostgreSQL 17 Multi-AZ)",
+      "titleEn": "Database (RDS PostgreSQL 17 Multi-AZ)",
+      "descVi": "Truy vấn SQL tham số hóa an toàn, quản lý phiên bản cơ sở dữ liệu qua Flyway V1–V11, trừ kho có điều kiện trong transaction.",
+      "descEn": "Secure parameterized SQL, database schema migrations managed via Flyway V1–V11, conditional inventory updates within transactions."
+    },
+    {
+      "titleVi": "Trí tuệ nhân tạo (Amazon Bedrock Nova 2 Lite)",
+      "titleEn": "AI Layer (Amazon Bedrock Nova 2 Lite)",
+      "descVi": "Mô hình Nova 2 Lite tại Tokyo kèm Bedrock Guardrails chặn tư vấn y tế; code backend kiểm tra bộ lọc và ghép số liệu từ DB thực tế.",
+      "descEn": "Nova 2 Lite model in Tokyo paired with Bedrock Guardrails blocking medical advice; backend code validates filters and gathers verified numbers."
+    },
+    {
+      "titleVi": "Tự động hóa CI/CD & IaC",
+      "titleEn": "CI/CD & IaC Automation",
+      "descVi": "GitHub Actions tự động chạy kiểm thử, đóng gói container ARM64, đẩy ECR và triển khai tự động qua xác thực OIDC không cần lưu Access Key.",
+      "descEn": "GitHub Actions running automated tests, building ARM64 containers, pushing ECR, and deploying via keyless OIDC authentication."
+    }
+  ],
+  "phases": [
+    {
+      "phase": "1",
+      "dates": "29/10–01/11/2026",
+      "descVi": "Khởi tạo repo, khung frontend React, catalog backend Spring Boot, xác thực Cognito",
+      "descEn": "Repository setup, frontend scaffold, catalog backend, Cognito authentication"
+    },
+    {
+      "phase": "2",
+      "dates": "03–10/11/2026",
+      "descVi": "Thiết kế hoàn thiện giao diện, chuẩn hóa cơ sở dữ liệu 152 sản phẩm theo USDA FoodData Central",
+      "descEn": "UI redesign, USDA FoodData Central 152-product catalog standardization"
+    },
+    {
+      "phase": "3",
+      "dates": "11–12/11/2026",
+      "descVi": "Viết mã Terraform cho VPC, RDS, ECR, Cognito, ALB, ECS, CloudFront; cấu hình OIDC; triển khai lần đầu lên AWS",
+      "descEn": "Terraform IaC for VPC, RDS, ECR, Cognito, ALB, ECS, CloudFront; OIDC setup; first live AWS deployment"
+    },
+    {
+      "phase": "4",
+      "dates": "13–18/11/2026",
+      "descVi": "Tích hợp AI Bedrock, rào chắn Guardrails, CloudWatch Alarms; tìm kiếm tiếng Việt, rate limiting, phân tích bữa ăn, VNPay Sandbox",
+      "descEn": "Bedrock AI integration, Guardrails, CloudWatch Alarms, unaccent search, rate limiting, meal analysis, VNPay Sandbox"
+    },
+    {
+      "phase": "5",
+      "dates": "20–22/11/2026",
+      "descVi": "Chuyển vùng Bedrock Tokyo, kiểm thử E2E, kích hoạt CloudTrail audit / WAF, hoàn thiện gợi ý D32, cấu hình Multi-AZ và đo kiểm FinOps",
+      "descEn": "Tokyo Bedrock failover, E2E tests, CloudTrail audit / WAF, D32 meal suggestions, Multi-AZ migration & FinOps cost audit"
+    }
+  ],
+  "milestones": [
+    {
+      "date": "29/10/2026",
+      "titleVi": "Khởi tạo repo GitHub và thiết lập cấu trúc Monorepo",
+      "titleEn": "Repository initialized and monorepo structure configured"
+    },
+    {
+      "date": "01/11/2026",
+      "titleVi": "Dựng khung frontend React, backend catalog Spring Boot, Cognito User Pool",
+      "titleEn": "Frontend scaffold, catalog backend, Cognito User Pool"
+    },
+    {
+      "date": "03–06/11/2026",
+      "titleVi": "Thiết kế lại toàn bộ hệ thống UI/UX và responsive layout",
+      "titleEn": "UI/UX system redesign and responsive layout"
+    },
+    {
+      "date": "10/11/2026",
+      "titleVi": "Chuẩn hóa và nạp dữ liệu 152 sản phẩm dinh dưỡng từ USDA",
+      "titleEn": "152-product nutritional dataset standardized from USDA"
+    },
+    {
+      "date": "11/11/2026",
+      "titleVi": "Dựng hạ tầng Terraform: VPC 4 subnet, RDS, ECR, Cognito, ALB, ECS, CloudFront",
+      "titleEn": "Terraform provisioned: 4-subnet VPC, RDS, ECR, Cognito, ALB, ECS, CloudFront"
+    },
+    {
+      "date": "12/11/2026",
+      "titleVi": "Cấu hình OIDC CI/CD, upload ảnh sản phẩm S3 qua OAC và deploy AWS thành công",
+      "titleEn": "OIDC CI/CD configured, S3 media uploaded with OAC, first AWS deploy passed"
+    },
+    {
+      "date": "13/11/2026",
+      "titleVi": "Tích hợp trợ lý AI Bedrock, cấu hình Bedrock Guardrails và CloudWatch Alarms",
+      "titleEn": "Bedrock AI integrated, Bedrock Guardrails and CloudWatch Alarms configured"
+    },
+    {
+      "date": "14–15/11/2026",
+      "titleVi": "Tìm kiếm tiếng Việt không dấu, thống kê Admin, giới hạn tốc độ, nâng cấp Spring Boot 4",
+      "titleEn": "Unaccent search, Admin statistics, rate limiting, Spring Boot 4 upgrade"
+    },
+    {
+      "date": "16/11/2026",
+      "titleVi": "Mở rộng catalog, gắn 6 nhãn chế độ ăn, phân tích bữa ăn, cổng thanh toán VNPay Sandbox",
+      "titleEn": "Catalog expansion, 6 dietary labels, meal analysis, VNPay Sandbox payments"
+    },
+    {
+      "date": "17–18/11/2026",
+      "titleVi": "Hoàn thiện tinh chỉnh giao diện người dùng và trải nghiệm mua hàng",
+      "titleEn": "UI polish and end-to-end checkout experience refinement"
+    },
+    {
+      "date": "20/11/2026",
+      "titleVi": "Cấu hình Bedrock Tokyo giải quyết quota Singapore, kiểm thử E2E, CloudTrail audit",
+      "titleEn": "Tokyo Bedrock failover resolving SG quota, E2E test suite, CloudTrail audit"
+    },
+    {
+      "date": "21/11/2026",
+      "titleVi": "AI hoàn thiện 4 intent, thuật toán gợi ý món ăn D32 theo chỉ số TDEE",
+      "titleEn": "AI full 4-intent support, D32 TDEE personalized meal recommendations"
+    },
+    {
+      "date": "22/11/2026",
+      "titleVi": "Nâng cấp cụm RDS lên Multi-AZ tự động failover, diễn tập chuyển vùng và chốt chi phí FinOps",
+      "titleEn": "Multi-AZ RDS upgrade with auto-failover, drill test, and FinOps cost validation"
+    }
+  ],
+  "budget": {
+    "rows": [
+      {
+        "service": "RDS PostgreSQL db.t4g.micro, Multi-AZ, 20 GB gp3",
+        "demo": "~11,6",
+        "calc247": "42,75",
+        "prod": "~70 (Multi-AZ, db.t4g.small)"
+      },
+      {
+        "service": "ECS Fargate ARM64, 0,5 vCPU / 1 GB, 2 task (2 AZ)",
+        "demo": "~5,9",
+        "calc247": "35,98",
+        "prod": "~36–72 (2–4 task, auto scaling)"
+      },
+      {
+        "service": "Application Load Balancer (ALB)",
+        "demo": "~3,1",
+        "calc247": "18,63",
+        "prod": "~22"
+      },
+      {
+        "service": "Public IPv4 (4 địa chỉ: 2 task ECS + 2 ALB)",
+        "demo": "~2,4",
+        "calc247": "14,60",
+        "prod": "~15"
+      },
+      {
+        "service": "AWS Secrets Manager (2 secrets: DB credentials & VNPay keys)",
+        "demo": "0,85",
+        "calc247": "0,85",
+        "prod": "0,85"
+      },
+      {
+        "service": "Amazon Bedrock (Nova 2 Lite Tokyo, Converse API)",
+        "demo": "<0,7",
+        "calc247": "0,70",
+        "prod": "Theo lượng dùng thực tế"
+      },
+      {
+        "service": "CloudFront 1,02 · CloudWatch 1,70 · ECR 0,10 · S3 0,07 · Cognito 0",
+        "demo": "~2,9",
+        "calc247": "2,89",
+        "prod": "~5"
+      }
+    ],
+    "totalNoWaf": {
+      "demo": "~27",
+      "calc247": "116,40",
+      "prod": "~150–190"
+    },
+    "wafRow": {
+      "service": "AWS WAF (tùy chọn bật tắt theo nhu cầu)",
+      "demo": "0",
+      "calc247": "9,60",
+      "prod": "~10"
+    },
+    "totalWithWaf": {
+      "demo": "—",
+      "calc247": "126,00",
+      "prod": "~160–200"
+    },
+    "actualNoteVi": "Cost Explorer thực tế ghi nhận 6,44 USD cho 01–21/11/2026, được AWS Credit bù 100%. Các khoản chính: RDS 2,77 USD; ALB 1,29 USD; ECS 1,21 USD; Public IPv4 0,74 USD; Bedrock 0,21 USD; Secrets Manager 0,20 USD.",
+    "actualNoteEn": "Cost Explorer recorded USD 6.44 for 1–21 November 2026, 100% offset by AWS Credits. Key drivers: RDS $2.77, ALB $1.29, ECS $1.21, IPv4 $0.74, Bedrock $0.21, Secrets Manager $0.20.",
+    "calculatorUrl": "https://calculator.aws/#/estimate?id=8dfa24875b5ab56798dc086bcac564644ffcfce4"
+  },
+  "risks": [
+    {
+      "riskVi": "Chi phí ngoài dự kiến vượt ngân sách",
+      "riskEn": "Unexpected cost overrun",
+      "impact": "Trung bình",
+      "likelihood": "Trung bình",
+      "severity": "Trung bình"
+    },
+    {
+      "riskVi": "Lộ lọt dữ liệu cá nhân (PII) người dùng",
+      "riskEn": "Personal data exposure (PII)",
+      "impact": "Cao",
+      "likelihood": "Thấp",
+      "severity": "Trung bình"
+    },
+    {
+      "riskVi": "AI trả lời sai số liệu hoặc tự ý tư vấn y tế",
+      "riskEn": "AI hallucination or medical diagnosis",
+      "impact": "Cao",
+      "likelihood": "Trung bình",
+      "severity": "Cao"
+    },
+    {
+      "riskVi": "Hết hạn mức Quota dịch vụ Bedrock",
+      "riskEn": "Bedrock Service Quota exhaustion",
+      "impact": "Trung bình",
+      "likelihood": "Cao",
+      "severity": "Trung bình"
+    },
+    {
+      "riskVi": "Kết nối HTTP từ CloudFront tới ALB chưa có domain riêng",
+      "riskEn": "HTTP transport between CloudFront and ALB",
+      "impact": "Trung bình",
+      "likelihood": "Thấp",
+      "severity": "Thấp"
+    },
+    {
+      "riskVi": "Sự cố sập một Availability Zone vật lý",
+      "riskEn": "Physical Availability Zone outage",
+      "impact": "Cao",
+      "likelihood": "Thấp",
+      "severity": "Trung bình"
+    }
+  ],
+  "mitigations": [
+    {
+      "titleVi": "Kiểm soát chi phí (FinOps)",
+      "titleEn": "Cost Control (FinOps)",
+      "descVi": "Thiết lập AWS Budgets hạn mức 100 USD kèm cảnh báo SNS; áp dụng kịch bản demo-infra.ps1 bật khi demo và tắt khi nghỉ, tránh tình trạng tài nguyên chạy ngầm 24/7.",
+      "descEn": "Configured USD 100 budget with SNS email alerts; scheduled demo-infra.ps1 to spin up on-demand and teardown idle resources."
+    },
+    {
+      "titleVi": "Bảo vệ dữ liệu cá nhân & Phân quyền",
+      "titleEn": "Data Privacy & RBAC",
+      "descVi": "Xác thực JWT Cognito chặt chẽ, không ghi log thông tin nhạy cảm (PII), thông số cơ thể người dùng được xử lý nội bộ và không gửi thô sang model AI.",
+      "descEn": "Strict Cognito JWT verification, zero PII logging, physiological data processed locally without sending raw values to AI models."
+    },
+    {
+      "titleVi": "Rào chắn an toàn AI (Guardrails & Deterministic Data)",
+      "titleEn": "AI Guardrails & Deterministic Grounding",
+      "descVi": "Kích hoạt Bedrock Guardrails chặn 100% câu hỏi kê đơn điều trị bệnh; Tool Use chỉ đọc truy vấn DB thực tế, loại trừ hoàn toàn nguy cơ bịa số liệu dinh dưỡng.",
+      "descEn": "Bedrock Guardrails blocking 100% medical advice; read-only SQL tool querying verified database records, eliminating hallucinations."
+    },
+    {
+      "titleVi": "Khắc phục sự cố Quota vùng",
+      "titleEn": "Regional Quota Failover",
+      "descVi": "Định tuyến lời gọi Bedrock sang Tokyo (ap-northeast-1) giải quyết triệt để vấn đề Quota bằng 0 tại Singapore; giám sát quyền IAM ApplyGuardrail.",
+      "descEn": "Cross-region routing to Tokyo (ap-northeast-1) completely bypassing zero-quota in Singapore; monitored ApplyGuardrail permissions."
+    },
+    {
+      "titleVi": "Bảo vệ Ingress & Khả năng chịu lỗi Multi-AZ",
+      "titleEn": "Ingress Hardening & Multi-AZ Resilience",
+      "descVi": "ALB chỉ nhận traffic từ Managed Prefix List của CloudFront kèm Custom Header bí mật; kiến trúc Multi-AZ tự động chuyển vùng trong 20-45 giây khi AZ chính gặp sự cố.",
+      "descEn": "ALB restricted to CloudFront Managed Prefix List with secret header; Multi-AZ architecture with 20-45s automated failover."
+    }
+  ],
+  "expectedOutcomes": {
+    "technicalVi": [
+      "Ứng dụng web React SPA và API vận hành hoàn chỉnh trên CloudFront và ECS Fargate.",
+      "Toàn bộ mã nguồn, bộ test case tự động và workflow OIDC triển khai tự động trên GitHub Actions.",
+      "Hạ tầng tự động hóa 100% bằng Terraform module hóa kèm kịch bản vận hành demo-infra.ps1 tiết kiệm chi phí.",
+      "Bộ workshop thực hành 7 mục lớn đầy đủ mã lệnh và hình ảnh nghiệm thu thực tế."
+    ],
+    "technicalEn": [
+      "React SPA frontend and Spring Boot API operational on CloudFront and ECS Fargate.",
+      "Source code, automated test suite, and OIDC deployment workflows verified on GitHub Actions.",
+      "100% Terraform modular IaC with cost-saving demo-infra.ps1 scheduler script.",
+      "Comprehensive 7-module hands-on workshop guide with verified command scripts and console evidence."
+    ],
+    "longTermVi": [
+      "Cung cấp nền tảng mẫu có thể tái sử dụng cho các dự án thương mại điện tử chuyên sâu về sức khỏe.",
+      "Chứng minh tính khả thi của mô hình AI Tool-Use kết hợp Guardrails loại trừ rủi ro y tế.",
+      "Kinh nghiệm thực tiễn quý báu về tối ưu chi phí FinOps và vận hành hạ tầng đám mây Multi-AZ chuẩn doanh nghiệp."
+    ],
+    "longTermEn": [
+      "A reusable architectural blueprint for specialized health and nutrition e-commerce platforms.",
+      "Demonstrated viability of deterministic AI Tool-Use combined with Guardrails for healthcare safety.",
+      "Invaluable practical hands-on experience in FinOps cost engineering and enterprise Multi-AZ cloud resilience."
+    ]
+  },
+  "references": [
+    {
+      "name": "README.md",
+      "url": "https://github.com/trungnguyen-VNTN/nutrition-ecommerce/blob/master/README.md",
+      "descVi": "Tài liệu tổng quan dự án & hướng dẫn thiết lập",
+      "descEn": "Project overview & setup guide"
+    },
+    {
+      "name": "docs/architecture.md",
+      "url": "https://github.com/trungnguyen-VNTN/nutrition-ecommerce/blob/master/docs/architecture.md",
+      "descVi": "Chi tiết thiết kế kiến trúc hệ thống AWS",
+      "descEn": "AWS system architecture design details"
+    },
+    {
+      "name": "docs/decisions.md",
+      "url": "https://github.com/trungnguyen-VNTN/nutrition-ecommerce/blob/master/docs/decisions.md",
+      "descVi": "Nhật ký các quyết định kiến trúc then chốt (ADR D1–D36)",
+      "descEn": "Architecture Decision Records (ADR D1–D36)"
+    },
+    {
+      "name": "docs/api-contract.md",
+      "url": "https://github.com/trungnguyen-VNTN/nutrition-ecommerce/blob/master/docs/api-contract.md",
+      "descVi": "Đặc tả giao thức & hợp đồng API Spring Boot",
+      "descEn": "Spring Boot API specifications & contract"
+    },
+    {
+      "name": "docs/db-schema.md",
+      "url": "https://github.com/trungnguyen-VNTN/nutrition-ecommerce/blob/master/docs/db-schema.md",
+      "descVi": "Lược đồ cơ sở dữ liệu PostgreSQL & Flyway V1–V11",
+      "descEn": "PostgreSQL database schema & Flyway migrations V1–V11"
+    }
+  ]
+}

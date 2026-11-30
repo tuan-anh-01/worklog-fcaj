@@ -1,59 +1,32 @@
 ---
-title: "Worklog Tuần 5"
-date: 2024-01-01
-weight: 1
-chapter: false
-pre: " <b> 1.5. </b> "
+title: "Nhật ký tuần 5"
+pre: "1.5."
+weight: 5
+status: "ready"
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+**Chủ đề:** Amazon S3 và Lưu Trữ Dữ Liệu
+
+**Thời gian:** 12/10/2026 – 16/10/2026
 
 ### Mục tiêu tuần 5:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+- Tạo và thiết lập chính sách bảo mật cho kho lưu trữ đối tượng S3.
+- Ứng dụng S3 Versioning và cơ chế tối ưu chi phí với Lifecycle Rules.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Công việc thực hiện trong tuần:
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
+| --- | --- | --- | --- | --- |
+| Thứ Hai | Tạo S3 Bucket lưu trữ tài nguyên và bật tính năng Block Public Access | 12/10/2026 | 12/10/2026 | [Amazon S3 Setup](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) |
+| Thứ Ba | Tải tệp lên bucket và tạo Presigned URL chia sẻ file có giới hạn thời gian | 13/10/2026 | 13/10/2026 | [S3 Presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ShareObjectPreSignedURL.html) |
+| Thứ Tư | Kích hoạt S3 Versioning nhằm chống nguy cơ ghi đè hoặc xóa nhầm dữ liệu | 14/10/2026 | 14/10/2026 | [S3 Versioning](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html) |
+| Thứ Năm | Cấu hình quy tắc Lifecycle tự động chuyển dữ liệu cũ sang Glacier | 15/10/2026 | 15/10/2026 | [S3 Lifecycle Rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html) |
+| Thứ Sáu | Kiểm tra quyền truy cập Bucket Policy và dọn dẹp các tệp tin rác | 16/10/2026 | 16/10/2026 | [S3 Security Policies](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.html) |
 
-### Kết quả đạt được tuần 5:
+### Kết quả tuần 5:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Kho lưu trữ S3 được khóa chặt với Block Public Access, ngăn chặn rò rỉ dữ liệu ngoài ý muốn.
+- Cung cấp quyền truy cập tạm thời cho tệp ảnh và tài liệu thông qua cơ chế Presigned URL an toàn.
+- Bảo toàn dữ liệu tuyệt đối nhờ tính năng Versioning, dễ dàng khôi phục phiên bản trước khi có sự cố.
+- Tự động chuyển đổi các đối tượng cũ sang kho lạnh Glacier, tiết kiệm đáng kể chi phí lưu trữ dài hạn.

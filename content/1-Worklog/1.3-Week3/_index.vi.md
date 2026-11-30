@@ -1,59 +1,32 @@
 ---
-title: "Worklog Tuần 3"
-date: 2024-01-01
-weight: 1
-chapter: false
-pre: " <b> 1.3. </b> "
+title: "Nhật ký tuần 3"
+pre: "1.3."
+weight: 3
+status: "ready"
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+**Chủ đề:** Amazon VPC, Mạng & Tham dự Sự kiện AWS AI Day
+
+**Thời gian:** 28/09/2026 – 02/10/2026
 
 ### Mục tiêu tuần 3:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+- Thiết kế cấu trúc mạng riêng ảo Amazon VPC nhiều tầng an toàn.
+- Mở rộng hiểu biết thực tế qua sự kiện AWS Cloud & AI Day Hanoi.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Công việc thực hiện trong tuần:
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
+| --- | --- | --- | --- | --- |
+| Thứ Hai | Thiết kế sơ đồ mạng VPC CIDR 10.20.0.0/16 đáp ứng mô hình Multi-AZ | 28/09/2026 | 28/09/2026 | [Amazon VPC Planning](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html) |
+| Thứ Ba | Tham dự sự kiện AWS Cloud & AI Day Hanoi (Watch Party tại Bitexco) | 29/09/2026 | 29/09/2026 | [AWS Technology Events](https://aws.amazon.com/events/) |
+| Thứ Tư | Phân chia các Subnet Public và Private cách ly trên 2 Availability Zones | 30/09/2026 | 30/09/2026 | [VPC Subnet Segmentation](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Subnets.html) |
+| Thứ Năm | Thiết lập Route Table và kết nối Internet Gateway cho subnet công khai | 01/10/2026 | 01/10/2026 | [VPC Routing](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html) |
+| Thứ Sáu | Cấu hình Security Group kiểm soát luồng traffic vào máy chủ | 02/10/2026 | 02/10/2026 | [Network Security Groups](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Security.html) |
 
-### Kết quả đạt được tuần 3:
+### Kết quả tuần 3:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Thiết kế hoàn chỉnh sơ đồ mạng VPC 10.20.0.0/16 với 4 subnets, sẵn sàng phục vụ triển khai cụm ứng dụng và CSDL.
+- Tiếp cận các khái niệm mới về Agentic AI, Agent Hook và giao thức MCP tại sự kiện công nghệ AWS.
+- Tách biệt rõ ràng tầng công khai (chạy ALB) và tầng riêng tư (chạy backend và RDS) nhằm đảm bảo an toàn tối đa.
+- Hiểu sâu về cơ chế lọc gói tin stateful của Security Group so với stateless của Network ACL.

@@ -1,59 +1,32 @@
 ---
-title: "Worklog Tuần 8"
-date: 2024-01-01
-weight: 1
-chapter: false
-pre: " <b> 1.8. </b> "
+title: "Nhật ký tuần 8"
+pre: "1.8."
+weight: 8
+status: "ready"
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+**Chủ đề:** Quy trình CI/CD và Giao diện người dùng
+
+**Thời gian:** 02/11/2026 – 06/11/2026
 
 ### Mục tiêu tuần 8:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+- Xây dựng quy trình tự động hóa kiểm thử mã nguồn với GitHub Actions.
+- Thiết kế giao diện người dùng theo concept nhãn thành phần dinh dưỡng.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Công việc thực hiện trong tuần:
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
+| --- | --- | --- | --- | --- |
+| Thứ Hai | Thiết lập workflow GitHub Actions tự động build và kiểm thử mã nguồn | 02/11/2026 | 02/11/2026 | [GitHub Actions CI](https://docs.github.com/actions) |
+| Thứ Ba | Triển khai giao diện nhãn dinh dưỡng (Nutrition Facts) với Tailwind CSS | 03/11/2026 | 03/11/2026 | [Tailwind CSS Styling](https://tailwindcss.com/docs) |
+| Thứ Tư | Kiểm tra khả năng tiếp cận (Accessibility WCAG) và hỗ trợ hiển thị mobile | 04/11/2026 | 04/11/2026 | [WCAG 2.2 Guidelines](https://www.w3.org/TR/WCAG22/) |
+| Thứ Năm | Xây dựng các component hiển thị dinh dưỡng với cơ chế bảo vệ fail-closed | 05/11/2026 | 05/11/2026 | [React Components](https://react.dev/) |
+| Thứ Sáu | Hoàn thiện luồng duyệt sản phẩm, thêm vào giỏ và đặt hàng phía người dùng | 06/11/2026 | 06/11/2026 | [React Router](https://reactrouter.com/) |
 
-### Kết quả đạt được tuần 8:
+### Kết quả tuần 8:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Mỗi Pull Request được tự động kiểm tra cú pháp và unit test trước khi merge, hạn chế tối đa lỗi hồi quy.
+- Giao diện mang phong cách bảng thành phần dinh dưỡng chuyên nghiệp, trình bày rõ ràng lượng protein, calo và chất béo.
+- Đáp ứng chuẩn trợ năng WCAG 2.2, hỗ trợ tốt cho người dùng thao tác bằng bàn phím và trên thiết bị di động.
+- Cơ chế fail-closed hoạt động chính xác: sản phẩm chưa kiểm chứng thông tin sẽ được đánh dấu rõ ràng, minh bạch.

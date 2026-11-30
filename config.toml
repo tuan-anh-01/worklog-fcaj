@@ -16,7 +16,7 @@ home = [ "HTML", "RSS", "JSON"]
   # Git hub repo link
   editURL = ""
   description = "FCJ Internship Report"
-  author = "YOUR_EMAIL_HERE"
+  author = "nguyenphamtuananh2402@gmail.com"
   showVisitedLinks = true
   disableBreadcrumb = false
   disableNextPrev = false

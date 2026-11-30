@@ -1,59 +1,32 @@
 ---
-title: "Worklog Tuần 10"
-date: 2024-01-01
-weight: 2
-chapter: false
-pre: " <b> 1.10. </b> "
+title: "Nhật ký tuần 10"
+pre: "1.10."
+weight: 10
+status: "ready"
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+**Chủ đề:** Hoàn thiện Tính năng và Xác minh
+
+**Thời gian:** 16/11/2026 – 20/11/2026
 
 ### Mục tiêu tuần 10:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+- Tích hợp mô hình AI tra cứu dinh dưỡng và cổng thanh toán thử nghiệm.
+- Thực hiện kiểm thử tự động toàn diện để xác minh tính ổn định của hệ thống.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Công việc thực hiện trong tuần:
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
+| --- | --- | --- | --- | --- |
+| Thứ Hai | Hoàn thiện dữ liệu 152 sản phẩm và tích hợp cổng thanh toán VNPAY sandbox | 16/11/2026 | 16/11/2026 | [VNPAY Integration Docs](https://sandbox.vnpayment.vn/apis/docs/gioi-thieu/) |
+| Thứ Ba | Tối ưu hóa giao diện hiển thị chi tiết chỉ số dinh dưỡng và cảnh báo dị ứng | 17/11/2026 | 17/11/2026 | [UI Design System](https://react.dev/) |
+| Thứ Tư | Tích hợp mô hình Bedrock Nova 2 Lite (vùng Tokyo) vào backend Spring Boot | 18/11/2026 | 18/11/2026 | [Amazon Bedrock API](https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html) |
+| Thứ Năm | Viết kịch bản kiểm thử tự động toàn trình (E2E testing) bằng công cụ Playwright | 19/11/2026 | 19/11/2026 | [Playwright Automation](https://playwright.dev/) |
+| Thứ Sáu | Kiểm tra nhật ký truy cập qua CloudTrail và thiết lập giám sát ALB access log | 20/11/2026 | 20/11/2026 | [AWS CloudTrail Audit](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html) |
 
-### Kết quả đạt được tuần 10:
+### Kết quả tuần 10:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Danh mục 152 sản phẩm trong 11 danh mục hoạt động mượt mà với bộ lọc đa tiêu chí (dị ứng, chế độ ăn).
+- Cổng thanh toán VNPAY sandbox xử lý đơn hàng chính xác, có cơ chế lưu vết giao dịch minh bạch.
+- Tính năng trợ lý AI hoạt động ổn định trên vùng Tokyo, phản hồi câu hỏi về thực đơn dưới 2 giây.
+- Bộ test tự động Playwright xác nhận 100% các luồng người dùng cốt lõi đều đạt chuẩn chất lượng.

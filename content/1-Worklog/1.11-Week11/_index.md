@@ -1,57 +1,32 @@
 ---
 title: "Week 11 Worklog"
-date: 2024-01-01
-weight: 2
-chapter: false
-pre: " <b> 1.11. </b> "
+pre: "1.11."
+weight: 11
+status: "ready"
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+**Theme:** Multi-AZ Resilience, Costing & Budgets
+
+**Timeline:** 23/11/2026 – 27/11/2026
 
 ### Week 11 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+- Validate automated recovery resilience of Multi-AZ architecture on AWS.
+- Draft operational expenditure estimates using AWS Pricing Calculator and Budgets.
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Tasks carried out this week:
 
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| Monday | Executed simulated Multi-AZ failover drill on RDS PostgreSQL and ECS tasks | 23/11/2026 | 23/11/2026 | [RDS Failover Testing](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html) |
+| Tuesday | Modeled system operational cost projections using AWS Pricing Calculator | 24/11/2026 | 24/11/2026 | [AWS Pricing Calculator](https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html) |
+| Wednesday | Configured AWS Budgets alerts and validated VNPAY IPN webhook persistence | 25/11/2026 | 25/11/2026 | [AWS Budgets Setup](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html) |
+| Thursday | Executed automated safety evaluation testing AI guardrail boundary conditions | 26/11/2026 | 26/11/2026 | [AI Safety Evaluation](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html) |
+| Friday | Audited cloud infrastructure resources, eliminating unneeded capacity waste | 27/11/2026 | 27/11/2026 | [Cloud Cost Optimization](https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html) |
 
-### Week 11 Achievements:
+### Week 11 Results:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+- Resilience drill succeeded: standby instance took over primary workload in under 30s with zero loss.
+- Formulated verified cost model: $116.40/month continuous uptime, or ~$27/month on-demand demo cycles.
+- $100 AWS promotional credit budget safeguarded through proactive automated threshold notifications.
+- AI benchmark confirmed zero hallucinations with 100% compliance against safety guardrails.

@@ -2,7 +2,14 @@ import { useState, useEffect, useRef } from 'react'
 import { Printer } from 'lucide-react'
 import { weekApi } from '@/services/api'
 import { useAppStore } from '@/store'
+import { useFcajReportStore } from '@/store/fcajReport'
 import { useTranslation } from '@/i18n/useTranslation'
+import {
+  getEffectiveName,
+  getEffectiveLocation,
+  getEffectiveRole,
+  getEffectiveValue,
+} from './EventsParticipated'
 import type { Week } from '@/types'
 import { formatDate } from '@/utils/date.utils'
 
@@ -10,6 +17,7 @@ type Language = 'EN' | 'VI' | 'BOTH'
 
 export default function FinalReport() {
   const { profile } = useAppStore()
+  const { proposal, blogs, events, workshop, selfEvaluation, feedback } = useFcajReportStore()
   const { t, language } = useTranslation()
   const [weeks, setWeeks] = useState<Week[]>([])
   const [loading, setLoading] = useState(true)
@@ -104,7 +112,7 @@ export default function FinalReport() {
 
           {/* Weekly Summaries */}
           <div className="space-y-12">
-            <h3 className="text-xl font-bold text-foreground border-l-4 border-primary pl-4">Weekly Summaries / Tổng Kết Hàng Tuần</h3>
+            <h3 className="text-xl font-bold text-foreground border-l-4 border-primary pl-4">{lang === 'EN' ? '1. Weekly Summaries' : '1. Tổng Kết Hàng Tuần'}</h3>
             
             {weeks.length === 0 ? (
               <p className="text-center text-muted-foreground italic py-8">No completed weeks to report yet.</p>
@@ -121,15 +129,15 @@ export default function FinalReport() {
                   <div className="grid grid-cols-1 gap-6">
                     {(lang === 'EN' || lang === 'BOTH') && (
                       <div className="text-sm text-foreground leading-relaxed text-justify">
-                        <span className="font-semibold block mb-1 text-primary">English:</span>
-                        {week.summaryEnglish || <span className="italic text-muted-foreground">No English summary provided for this week.</span>}
+                        <span className="font-semibold block mb-1 text-primary">{language === 'vi' ? 'Tiếng Anh:' : 'English:'}</span>
+                        {week.summaryEnglish || <span className="italic text-muted-foreground">{language === 'vi' ? 'Chưa có tổng kết tiếng Anh cho tuần này.' : 'No English summary provided for this week.'}</span>}
                       </div>
                     )}
                     
                     {(lang === 'VI' || lang === 'BOTH') && (
                       <div className="text-sm text-foreground leading-relaxed text-justify">
-                        <span className="font-semibold block mb-1 text-secondary">Vietnamese:</span>
-                        {week.summaryVietnamese || <span className="italic text-muted-foreground">Chưa có tổng kết tiếng Việt cho tuần này.</span>}
+                        <span className="font-semibold block mb-1 text-secondary">{language === 'vi' ? 'Tiếng Việt:' : 'Vietnamese:'}</span>
+                        {week.summaryVietnamese || <span className="italic text-muted-foreground">{language === 'vi' ? 'Chưa có tổng kết tiếng Việt cho tuần này.' : 'No Vietnamese summary provided for this week.'}</span>}
                       </div>
                     )}
                   </div>
@@ -138,14 +146,205 @@ export default function FinalReport() {
             )}
           </div>
           
+          {/* Section 2: Proposal */}
+          <div className="space-y-4 mt-12 pt-8 border-t border-border break-inside-avoid">
+            <h3 className="text-xl font-bold text-foreground border-l-4 border-primary pl-4">
+              {lang === 'EN' ? '2. Project Proposal' : '2. Bản Đề Xuất Dự Án'}
+            </h3>
+            <div className="bg-muted/10 p-5 rounded-xl border border-border/60 space-y-3 text-sm">
+              <h4 className="font-bold text-base text-foreground">
+                {lang === 'EN' ? proposal.titleEn : proposal.titleVi}
+              </h4>
+              <p className="text-primary font-medium text-xs">
+                {lang === 'EN' ? proposal.subtitleEn : proposal.subtitleVi}
+              </p>
+              <p className="text-foreground/90 leading-relaxed text-justify whitespace-pre-line">
+                {lang === 'EN' ? proposal.execSummaryEn : proposal.execSummaryVi}
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 text-xs">
+                <div className="p-3 rounded-lg bg-muted/30 border border-border/40 space-y-1">
+                  <span className="font-bold text-foreground block">
+                    {lang === 'EN' ? 'Problem Statement:' : 'Vấn đề thực tế:'}
+                  </span>
+                  <p className="text-muted-foreground leading-relaxed whitespace-pre-line">
+                    {lang === 'EN' ? proposal.problemEn : proposal.problemVi}
+                  </p>
+                </div>
+                <div className="p-3 rounded-lg bg-muted/30 border border-border/40 space-y-1">
+                  <span className="font-bold text-foreground block">
+                    {lang === 'EN' ? 'Proposed Solution:' : 'Giải pháp công nghệ:'}
+                  </span>
+                  <p className="text-muted-foreground leading-relaxed whitespace-pre-line">
+                    {lang === 'EN' ? proposal.solutionEn : proposal.solutionVi}
+                  </p>
+                </div>
+              </div>
+              {proposal.awsServices && proposal.awsServices.length > 0 && (
+                <div className="pt-2">
+                  <span className="text-xs font-bold text-muted-foreground block mb-1.5">
+                    {lang === 'EN' ? 'AWS Services Utilized:' : 'Dịch vụ AWS sử dụng:'}
+                  </span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {proposal.awsServices.map((svc, i) => (
+                      <span key={i} className="px-2 py-0.5 rounded-md bg-primary/10 text-primary border border-primary/20 text-[11px] font-medium">
+                        {svc}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Section 3: Blogs Posted */}
+          <div className="space-y-4 mt-12 pt-8 border-t border-border break-inside-avoid">
+            <h3 className="text-xl font-bold text-foreground border-l-4 border-primary pl-4">
+              {lang === 'EN' ? '3. Technical Blogs' : '3. Các Bài Viết Kỹ Thuật'}
+            </h3>
+            <div className="space-y-3">
+              {blogs.map((b, i) => (
+                <div key={b.id} className="p-4 rounded-xl bg-muted/10 border border-border/60 text-sm">
+                  <div className="flex justify-between items-baseline mb-1">
+                    <h5 className="font-bold text-foreground">
+                      {lang === 'EN' ? b.titleEn : b.titleVi}
+                    </h5>
+                    <span className="text-xs text-muted-foreground">{b.date}</span>
+                  </div>
+                  <p className="text-xs text-foreground/80 leading-relaxed">
+                    {lang === 'EN' ? b.summaryEn : b.summaryVi}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Section 4: Events Participated */}
+          <div className="space-y-4 mt-12 pt-8 border-t border-border break-inside-avoid">
+            <h3 className="text-xl font-bold text-foreground border-l-4 border-primary pl-4">
+              {lang === 'EN' ? '4. Events Participated' : '4. Các Sự Kiện Đã Tham Gia'}
+            </h3>
+            <div className="space-y-3">
+              {events.map((e) => (
+                <div key={e.id} className="p-4 rounded-xl bg-muted/10 border border-border/60 text-sm space-y-1.5">
+                  <div className="flex justify-between items-baseline">
+                    <h5 className="font-bold text-foreground">{getEffectiveName(e, lang !== 'EN')}</h5>
+                    <span className="text-xs text-muted-foreground">{e.time}</span>
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    {getEffectiveLocation(e, lang !== 'EN')} • {getEffectiveRole(e, lang !== 'EN')}
+                  </p>
+                  <p className="text-xs text-foreground/85 leading-relaxed pt-1 whitespace-pre-line">
+                    {getEffectiveValue(e, lang !== 'EN')}
+                  </p>
+                  {/* Event Images in Report */}
+                  {e.images && e.images.length > 0 && (
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2">
+                      {e.images.map((img, i) => (
+                        <div key={i} className="rounded-lg overflow-hidden border border-border/80 aspect-video bg-muted/20">
+                          <img
+                            src={img}
+                            alt={`${e.nameVi} - ${i + 1}`}
+                            className="w-full h-full object-cover"
+                            loading="lazy"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Section 5: Workshop */}
+          <div className="space-y-4 mt-12 pt-8 border-t border-border break-inside-avoid">
+            <h3 className="text-xl font-bold text-foreground border-l-4 border-primary pl-4">
+              {lang === 'EN' ? '5. Hands-on Workshop' : '5. Bài Thực Hành Workshop'}
+            </h3>
+            <div className="p-5 rounded-xl bg-muted/10 border border-border/60 text-sm space-y-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <h4 className="font-bold text-base text-foreground">
+                  {lang === 'EN' ? workshop.titleEn : workshop.titleVi}
+                </h4>
+                <div className="flex flex-wrap items-center gap-2">
+                  {workshop.liveUrl && (
+                    <span className="text-xs font-mono font-semibold text-primary px-2.5 py-1 rounded-md bg-primary/10 border border-primary/20 w-fit">
+                      Live App: {workshop.liveUrl}
+                    </span>
+                  )}
+                  {workshop.demoVideoUrl && (
+                    <span className="text-xs font-mono font-semibold text-rose-600 dark:text-rose-400 px-2.5 py-1 rounded-md bg-rose-500/10 border border-rose-500/20 w-fit">
+                      Video Demo (4:57): {workshop.demoVideoUrl}
+                    </span>
+                  )}
+                </div>
+              </div>
+              <p className="text-xs text-foreground/85 leading-relaxed text-justify">
+                {lang === 'EN' ? workshop.overviewEn : workshop.overviewVi}
+              </p>
+              <div className="grid grid-cols-2 gap-2 pt-2">
+                {workshop.steps.map(s => (
+                  <div key={s.id} className="text-xs p-2.5 rounded-lg bg-muted/30 border border-border/40">
+                    <span className="font-bold text-primary mr-1">{s.stepNumber}</span>
+                    <span className="font-medium text-foreground">{lang === 'EN' ? s.titleEn : s.titleVi}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Section 6: Self-Assessment */}
+          <div className="space-y-4 mt-12 pt-8 border-t border-border break-inside-avoid">
+            <h3 className="text-xl font-bold text-foreground border-l-4 border-primary pl-4">
+              {lang === 'EN' ? '6. Self-Assessment' : '6. Tự Đánh Giá Kết Quả Thực Tập'}
+            </h3>
+            <p className="text-xs text-foreground/80 leading-relaxed text-justify">
+              {lang === 'EN' ? selfEvaluation.introEn : selfEvaluation.introVi}
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs border border-border">
+                <thead className="bg-muted/60 font-bold border-b border-border">
+                  <tr>
+                    <th className="p-2 text-center w-8">#</th>
+                    <th className="p-2">{lang === 'EN' ? 'Criteria' : 'Tiêu chí'}</th>
+                    <th className="p-2 text-center w-16">{lang === 'EN' ? 'Rating' : 'Đánh giá'}</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  {selfEvaluation.criteria.map(c => (
+                    <tr key={c.stt}>
+                      <td className="p-2 text-center text-muted-foreground">{c.stt}</td>
+                      <td className="p-2 font-medium">{lang === 'EN' ? c.criteriaEn : c.criteriaVi}</td>
+                      <td className="p-2 text-center font-bold text-primary uppercase">
+                        {c.rating === 'good' ? (lang === 'EN' ? 'Good' : 'Tốt') : c.rating === 'fair' ? (lang === 'EN' ? 'Fair' : 'Khá') : (lang === 'EN' ? 'Average' : 'TB')}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Section 7: Feedback */}
+          <div className="space-y-4 mt-12 pt-8 border-t border-border break-inside-avoid">
+            <h3 className="text-xl font-bold text-foreground border-l-4 border-primary pl-4">
+              {lang === 'EN' ? '7. Sharing & Feedback' : '7. Chia Sẻ & Góp Ý'}
+            </h3>
+            <div className="p-4 rounded-xl bg-muted/10 border border-border/60 text-xs space-y-2 leading-relaxed">
+              <p><strong>{lang === 'EN' ? 'Environment & Culture:' : 'Môi trường & Văn hóa:'}</strong> {lang === 'EN' ? feedback.workingEnvEn : feedback.workingEnvVi}</p>
+              <p><strong>{lang === 'EN' ? 'Mentor Support:' : 'Hỗ trợ từ Mentor:'}</strong> {lang === 'EN' ? feedback.mentorSupportEn : feedback.mentorSupportVi}</p>
+              <p><strong>{lang === 'EN' ? 'Key Satisfaction:' : 'Hài lòng nhất:'}</strong> {lang === 'EN' ? feedback.mostSatisfiedEn : feedback.mostSatisfiedVi}</p>
+            </div>
+          </div>
+
           {/* Signatures */}
           <div className="mt-24 pt-12 flex justify-between px-12 break-inside-avoid">
             <div className="text-center">
-              <p className="font-bold text-foreground mb-16">Intern / Sinh viên thực tập</p>
+              <p className="font-bold text-foreground mb-16">{lang === 'EN' ? 'Intern' : 'Sinh viên thực tập'}</p>
               <p className="text-sm font-medium">{profile?.fullName || '...........................................'}</p>
             </div>
             <div className="text-center">
-              <p className="font-bold text-foreground mb-16">Mentor / Supervisor</p>
+              <p className="font-bold text-foreground mb-16">{lang === 'EN' ? 'Mentor / Supervisor' : 'Người hướng dẫn (Mentor)'}</p>
               <p className="text-sm font-medium">...........................................</p>
             </div>
           </div>

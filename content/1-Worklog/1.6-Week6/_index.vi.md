@@ -1,58 +1,32 @@
 ---
-title: "Worklog Tuần 6"
-date: 2024-01-01
-weight: 1
-chapter: false
-pre: " <b> 1.6. </b> "
+title: "Nhật ký tuần 6"
+pre: "1.6."
+weight: 6
+status: "ready"
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+**Chủ đề:** Amazon DynamoDB và Cơ Sở Dữ Liệu
+
+**Thời gian:** 19/10/2026 – 23/10/2026
 
 ### Mục tiêu tuần 6:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+- Nghiên cứu mô hình NoSQL với Amazon DynamoDB.
+- Chuẩn bị kiến thức CSDL quan hệ Amazon RDS cho dự án capstone.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Công việc thực hiện trong tuần:
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
+| --- | --- | --- | --- | --- |
+| Thứ Hai | Nghiên cứu mô hình NoSQL DynamoDB và thiết kế Partition Key, Sort Key | 19/10/2026 | 19/10/2026 | [Amazon DynamoDB Guide](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html) |
+| Thứ Ba | Thực hành tạo bảng và thao tác dữ liệu cơ bản qua giao diện AWS CLI | 20/10/2026 | 20/10/2026 | [DynamoDB CLI Usage](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithTables.html) |
+| Thứ Tư | So sánh hiệu năng và chi phí đọc dữ liệu giữa lệnh Query và Scan | 21/10/2026 | 21/10/2026 | [DynamoDB Queries](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.html) |
+| Thứ Năm | Khởi tạo CSDL quan hệ Amazon RDS PostgreSQL trong private subnet | 22/10/2026 | 22/10/2026 | [Amazon RDS PostgreSQL](https://aws.amazon.com/rds/postgresql/) |
+| Thứ Sáu | So sánh ưu nhược điểm giữa CSDL quan hệ (RDS) và phi quan hệ (DynamoDB) | 23/10/2026 | 23/10/2026 | [AWS Database Selection](https://aws.amazon.com/products/databases/) |
 
-### Kết quả đạt được tuần 6:
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+### Kết quả tuần 6:
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Hiểu cách thiết kế khóa chính phức hợp (Composite Key) để tối ưu hóa việc phân tán và truy vấn dữ liệu NoSQL.
+- Nhận diện rõ lệnh Query chỉ đọc partition cần thiết, tiết kiệm tài nguyên hơn nhiều so với quét toàn bộ bảng (Scan).
+- Cài đặt thành công phiên bản thử nghiệm RDS PostgreSQL trong môi trường mạng nội bộ cô lập.
+- Xác định PostgreSQL là lựa chọn tối ưu cho dữ liệu sản phẩm và đơn hàng của dự án Nutrition E-Commerce.

@@ -2,204 +2,176 @@ import { PrismaClient } from '@prisma/client'
 
 const prisma = new PrismaClient()
 
-// Helper to calculate week dates starting from Sept 1, 2026
+function formatDate(date: Date): string {
+  const y = date.getFullYear()
+  const m = String(date.getMonth() + 1).padStart(2, '0')
+  const d = String(date.getDate()).padStart(2, '0')
+  return `${y}-${m}-${d}`
+}
+
 function getWeekDates(weekNumber: number) {
-  // Internship starts Sept 1, 2026 (Monday)
-  const internshipStart = new Date('2026-09-01')
-  const weekStart = new Date(internshipStart)
-  weekStart.setDate(internshipStart.getDate() + (weekNumber - 1) * 7)
+  const weekStart = new Date(2026, 8, 14) // Month is 0-indexed: 8 is September
+  weekStart.setDate(weekStart.getDate() + (weekNumber - 1) * 7)
   const weekEnd = new Date(weekStart)
-  weekEnd.setDate(weekStart.getDate() + 6)
+  weekEnd.setDate(weekStart.getDate() + 4)
   return {
-    startDate: weekStart.toISOString().split('T')[0],
-    endDate: weekEnd.toISOString().split('T')[0],
+    startDate: formatDate(weekStart),
+    endDate: formatDate(weekEnd),
   }
 }
 
-function formatDate(date: Date): string {
-  return date.toISOString().split('T')[0]
-}
-
 async function main() {
-  console.log('🌱 Starting seed...')
+  console.log('🌱 Starting seed with unique customized worklog...')
 
-  // ─── Clean existing data ───────────────────────────────────────────────
   await prisma.reference.deleteMany()
   await prisma.worklog.deleteMany()
   await prisma.week.deleteMany()
   await prisma.project.deleteMany()
   await prisma.user.deleteMany()
 
-  // ─── User Profile ─────────────────────────────────────────────────────
   const user = await prisma.user.create({
     data: {
-      fullName: 'Nguyen Pham Tuan Anh',
+      fullName: 'Nguyễn Phạm Tuấn Anh',
       phone: '0912345678',
-      email: 'anhnguyenpham@email.com',
-      studentId: 'B2100000',
-      university: 'Ho Chi Minh City University of Technology and Education',
-      major: 'Information Technology',
+      email: 'nguyenphamtuananh2402@gmail.com',
+      studentId: 'SE196692',
+      university: 'FPT University Ho Chi Minh',
+      major: 'Information Assurance',
       company: 'Amazon Web Services Viet Nam Company Limited',
       position: 'Workforce Bootcamp - First Cloud AI Journey',
-      internshipStartDate: '2026-09-01',
-      internshipEndDate: '2026-11-28',
-      class: 'AWS092026',
+      internshipStartDate: '2026-09-14',
+      internshipEndDate: '2026-12-04',
+      class: 'SE196692',
     },
   })
   console.log('✅ User created:', user.fullName)
 
-  // ─── Projects ─────────────────────────────────────────────────────────
   const projects = await Promise.all([
     prisma.project.create({
       data: {
         name: 'AWS Cloud Foundation',
-        description: 'Learn and practice fundamental AWS services: EC2, S3, VPC, IAM, RDS, Lambda',
-        status: 'COMPLETED',
-        progress: 100,
-        startDate: '2026-09-01',
-        endDate: '2026-09-28',
-        totalHours: 120,
-        color: '#4F46E5',
+        description: 'Core AWS services: IAM, VPC, Lightsail, EC2, S3, DynamoDB',
+        status: 'COMPLETED', progress: 100,
+        startDate: '2026-09-14', endDate: '2026-10-23', totalHours: 230, color: '#4F46E5',
       },
     }),
     prisma.project.create({
       data: {
-        name: 'Security & Compliance',
-        description: 'AWS Security services: IAM advanced, KMS, CloudTrail, GuardDuty, Security Hub',
-        status: 'COMPLETED',
-        progress: 100,
-        startDate: '2026-09-29',
-        endDate: '2026-10-19',
-        totalHours: 85,
-        color: '#DC2626',
+        name: 'Nutrition E-Commerce (Capstone)',
+        description: 'Production food e-commerce platform on AWS with Bedrock AI',
+        status: 'COMPLETED', progress: 100,
+        startDate: '2026-10-26', endDate: '2026-11-20', totalHours: 160, color: '#059669',
       },
     }),
     prisma.project.create({
       data: {
-        name: 'DevOps & Automation',
-        description: 'CI/CD Pipeline, CloudFormation, CodePipeline, CodeDeploy, Terraform',
-        status: 'IN_PROGRESS',
-        progress: 70,
-        startDate: '2026-10-20',
-        endDate: '2026-11-09',
-        totalHours: 60,
-        color: '#059669',
-      },
-    }),
-    prisma.project.create({
-      data: {
-        name: 'Final Workshop Report',
-        description: 'Prepare and write comprehensive internship and workshop report',
-        status: 'IN_PROGRESS',
-        progress: 40,
-        startDate: '2026-11-10',
-        endDate: '2026-11-28',
-        totalHours: 20,
-        color: '#D97706',
+        name: 'Resilience & Workshop',
+        description: 'Multi-AZ failover testing, Hands-on Workshop, and pricing analysis',
+        status: 'COMPLETED', progress: 100,
+        startDate: '2026-11-23', endDate: '2026-12-04', totalHours: 80, color: '#D97706',
       },
     }),
   ])
   console.log('✅ Projects created:', projects.length)
 
-  // ─── Week data ────────────────────────────────────────────────────────
   const weeksData = [
-    {
-      weekNumber: 1,
-      status: 'COMPLETED' as const,
-      progress: 100,
-      totalHours: 38.5,
-      summaryEnglish: `During Week 1, I successfully oriented myself within the First Cloud AI Journey program and gained foundational knowledge of AWS cloud computing. I set up my development environment, created an AWS Free Tier account, and familiarized myself with the AWS Management Console and CLI. The week focused on understanding core AWS service categories including Compute, Storage, Networking, and Database. I also established daily work habits and began building a systematic approach to learning cloud technologies.`,
-      summaryVietnamese: `Trong tuần 1, tôi đã định hướng thành công trong chương trình First Cloud AI Journey và có được kiến thức nền tảng về điện toán đám mây AWS. Tôi thiết lập môi trường phát triển, tạo tài khoản AWS Free Tier và làm quen với AWS Management Console và CLI. Tuần học tập trung vào việc hiểu các nhóm dịch vụ AWS cốt lõi bao gồm Compute, Storage, Networking và Database. Tôi cũng thiết lập thói quen làm việc hằng ngày và bắt đầu xây dựng phương pháp học công nghệ đám mây một cách có hệ thống.`,
-    },
-    {
-      weekNumber: 2,
-      status: 'COMPLETED' as const,
-      progress: 100,
-      totalHours: 40,
-      summaryEnglish: `Week 2 was dedicated to deep-diving into Amazon EC2 and related services. I learned about instance types, AMIs, EBS volumes, and various connection methods. By the end of the week, I could confidently launch, configure, and manage EC2 instances. I also explored Auto Scaling Groups and Elastic Load Balancers, understanding their roles in building resilient architectures.`,
-      summaryVietnamese: `Tuần 2 tập trung đào sâu vào Amazon EC2 và các dịch vụ liên quan. Tôi học về các loại instance, AMI, EBS volumes và các phương thức kết nối khác nhau. Đến cuối tuần, tôi có thể tự tin khởi chạy, cấu hình và quản lý EC2 instances. Tôi cũng khám phá Auto Scaling Groups và Elastic Load Balancers, hiểu vai trò của chúng trong việc xây dựng kiến trúc có tính đàn hồi cao.`,
-    },
-    {
-      weekNumber: 3,
-      status: 'COMPLETED' as const,
-      progress: 100,
-      totalHours: 39,
-      summaryEnglish: `Week 3 focused on Amazon S3 and storage solutions. I mastered S3 bucket configuration, object lifecycle policies, versioning, and cross-region replication. I also learned about storage classes (Standard, IA, Glacier) for cost optimization. Additionally, I began exploring CloudFront CDN integration with S3 for global content delivery.`,
-      summaryVietnamese: `Tuần 3 tập trung vào Amazon S3 và các giải pháp lưu trữ. Tôi thành thạo cấu hình S3 bucket, chính sách lifecycle object, versioning và cross-region replication. Tôi cũng học về các storage class (Standard, IA, Glacier) để tối ưu chi phí. Ngoài ra, tôi bắt đầu khám phá tích hợp CloudFront CDN với S3 để phân phối nội dung toàn cầu.`,
-    },
-    {
-      weekNumber: 4,
-      status: 'COMPLETED' as const,
-      progress: 100,
-      totalHours: 41,
-      summaryEnglish: `Week 4 was intensive networking week. I thoroughly studied Amazon VPC architecture including subnets, route tables, Internet Gateways, NAT Gateways, and VPC peering. I designed and implemented a multi-tier network architecture with public and private subnets. Understanding Security Groups vs NACLs was a key milestone this week.`,
-      summaryVietnamese: `Tuần 4 là tuần học về networking chuyên sâu. Tôi nghiên cứu kỹ kiến trúc Amazon VPC bao gồm subnets, route tables, Internet Gateways, NAT Gateways và VPC peering. Tôi thiết kế và triển khai kiến trúc mạng nhiều tầng với public và private subnets. Hiểu sự khác biệt giữa Security Groups và NACLs là một cột mốc quan trọng trong tuần này.`,
-    },
-    {
-      weekNumber: 5,
-      status: 'COMPLETED' as const,
-      progress: 100,
-      totalHours: 38,
-      summaryEnglish: `Week 5 centered on AWS database services, primarily RDS and DynamoDB. I learned to set up Multi-AZ RDS deployments for high availability and Read Replicas for performance. I also explored DynamoDB's NoSQL model, partition keys, and Global Tables. The week concluded with hands-on practice setting up a complete LAMP stack on EC2 with RDS backend.`,
-      summaryVietnamese: `Tuần 5 tập trung vào các dịch vụ database AWS, chủ yếu là RDS và DynamoDB. Tôi học cách thiết lập Multi-AZ RDS để đảm bảo tính sẵn sàng cao và Read Replicas để tăng hiệu suất. Tôi cũng khám phá mô hình NoSQL của DynamoDB, partition keys và Global Tables. Tuần kết thúc với thực hành thiết lập LAMP stack đầy đủ trên EC2 với backend RDS.`,
-    },
-    {
-      weekNumber: 6,
-      status: 'COMPLETED' as const,
-      progress: 100,
-      totalHours: 37.5,
-      summaryEnglish: `Week 6 covered IAM security fundamentals in depth. I practiced creating fine-grained IAM policies, roles, and permission boundaries. I learned about AWS Organizations, Service Control Policies (SCPs), and multi-account strategies. The week also introduced AWS SSO (Identity Center) for centralized access management across multiple AWS accounts.`,
-      summaryVietnamese: `Tuần 6 bao gồm các nguyên tắc bảo mật IAM chuyên sâu. Tôi thực hành tạo IAM policies chi tiết, roles và permission boundaries. Tôi học về AWS Organizations, Service Control Policies (SCPs) và các chiến lược multi-account. Tuần cũng giới thiệu AWS SSO (Identity Center) để quản lý truy cập tập trung cho nhiều tài khoản AWS.`,
-    },
-    {
-      weekNumber: 7,
-      status: 'IN_PROGRESS' as const,
-      progress: 70,
-      totalHours: 28,
-      summaryEnglish: `Week 7 (ongoing): Focusing on advanced security services including AWS KMS for encryption key management, CloudTrail for audit logging, and GuardDuty for threat detection. I am currently working on implementing encryption at rest and in transit for a complete application stack.`,
-      summaryVietnamese: `Tuần 7 (đang tiến hành): Tập trung vào các dịch vụ bảo mật nâng cao bao gồm AWS KMS để quản lý khóa mã hóa, CloudTrail để ghi audit log và GuardDuty để phát hiện mối đe dọa. Tôi đang triển khai mã hóa at rest và in transit cho một application stack hoàn chỉnh.`,
-    },
-    {
-      weekNumber: 8,
-      status: 'NOT_STARTED' as const,
-      progress: 0,
-      totalHours: 0,
-      summaryEnglish: '',
-      summaryVietnamese: '',
-    },
-    {
-      weekNumber: 9,
-      status: 'NOT_STARTED' as const,
-      progress: 0,
-      totalHours: 0,
-      summaryEnglish: '',
-      summaryVietnamese: '',
-    },
-    {
-      weekNumber: 10,
-      status: 'NOT_STARTED' as const,
-      progress: 0,
-      totalHours: 0,
-      summaryEnglish: '',
-      summaryVietnamese: '',
-    },
-    {
-      weekNumber: 11,
-      status: 'NOT_STARTED' as const,
-      progress: 0,
-      totalHours: 0,
-      summaryEnglish: '',
-      summaryVietnamese: '',
-    },
-    {
-      weekNumber: 12,
-      status: 'NOT_STARTED' as const,
-      progress: 0,
-      totalHours: 0,
-      summaryEnglish: '',
-      summaryVietnamese: '',
-    },
-  ]
+  {
+    "weekNumber": 1,
+    "status": "COMPLETED",
+    "progress": 100,
+    "totalHours": 40,
+    "summaryVietnamese": "Tuần 1: Nền tảng AWS và AWS CLI. Hiểu rõ vai trò của Region, AZ và Edge Location; chọn ap-southeast-1 làm khu vực triển khai chính nhằm tối ưu độ trễ cho người dùng Việt Nam. Nắm vững ranh giới trách nhiệm: AWS chịu trách nhiệm bảo mật đám mây, người dùng chịu trách nhiệm bảo mật dữ liệu và cấu hình trong đám mây.",
+    "summaryEnglish": "Week 1: AWS Fundamentals & AWS CLI. Clarified geographic functions of Regions, AZs, and Edge Locations; designated ap-southeast-1 as primary hub. Grasped shared responsibility line: AWS safeguards infrastructure, customer manages data and policies."
+  },
+  {
+    "weekNumber": 2,
+    "status": "COMPLETED",
+    "progress": 100,
+    "totalHours": 40,
+    "summaryVietnamese": "Tuần 2: Quản trị VPS Amazon Lightsail & Bảo mật IAM. Khởi chạy thành công VPS Lightsail tại Singapore với Static IP và cấu hình tường lửa mở đúng các cổng cần thiết. Cấu hình file systemd service giúp ứng dụng chạy ngầm liên tục và tự khởi động lại khi gặp sự cố.",
+    "summaryEnglish": "Week 2: Amazon Lightsail VPS & IAM Access Control. Successfully launched Lightsail VPS in Singapore with attached Static IP and hardened firewall rules. Configured systemd daemon ensuring background persistence and auto-recovery on crashes."
+  },
+  {
+    "weekNumber": 3,
+    "status": "COMPLETED",
+    "progress": 100,
+    "totalHours": 40,
+    "summaryVietnamese": "Tuần 3: Amazon VPC, Mạng & Tham dự Sự kiện AWS AI Day. Thiết kế hoàn chỉnh sơ đồ mạng VPC 10.20.0.0/16 với 4 subnets, sẵn sàng phục vụ triển khai cụm ứng dụng và CSDL. Tiếp cận các khái niệm mới về Agentic AI, Agent Hook và giao thức MCP tại sự kiện công nghệ AWS.",
+    "summaryEnglish": "Week 3: Amazon VPC Networking & AWS AI Day Event. Delivered complete 10.20.0.0/16 VPC layout with 4 subnets prepared for microservices and database tiers. Gathered cutting-edge awareness of Agentic AI, Agent Hooks, and MCP protocols from the live conference."
+  },
+  {
+    "weekNumber": 4,
+    "status": "COMPLETED",
+    "progress": 100,
+    "totalHours": 40,
+    "summaryVietnamese": "Tuần 4: Amazon EC2 và Amazon EBS. Lựa chọn dòng t4g ARM64 Graviton giúp giảm đến 20% chi phí so với kiến trúc x86 truyền thống. Loại bỏ hoàn toàn nhu cầu mở cổng SSH công khai nhờ sử dụng AWS Systems Manager Session Manager.",
+    "summaryEnglish": "Week 4: Amazon EC2 & Amazon EBS. Selected t4g ARM64 Graviton instances delivering 20% price-performance gain over standard x86 nodes. Eliminated public SSH port vulnerabilities by tunneling sessions via AWS Systems Manager."
+  },
+  {
+    "weekNumber": 5,
+    "status": "COMPLETED",
+    "progress": 100,
+    "totalHours": 40,
+    "summaryVietnamese": "Tuần 5: Amazon S3 và Lưu Trữ Dữ Liệu. Kho lưu trữ S3 được khóa chặt với Block Public Access, ngăn chặn rò rỉ dữ liệu ngoài ý muốn. Cung cấp quyền truy cập tạm thời cho tệp ảnh và tài liệu thông qua cơ chế Presigned URL an toàn.",
+    "summaryEnglish": "Week 5: Amazon S3 & Object Storage. Secured bucket via Block Public Access, eliminating accidental data exposure vectors. Shared media securely through time-bound Presigned URLs without public bucket disclosure."
+  },
+  {
+    "weekNumber": 6,
+    "status": "COMPLETED",
+    "progress": 100,
+    "totalHours": 40,
+    "summaryVietnamese": "Tuần 6: Amazon DynamoDB và Cơ Sở Dữ Liệu. Hiểu cách thiết kế khóa chính phức hợp (Composite Key) để tối ưu hóa việc phân tán và truy vấn dữ liệu NoSQL. Nhận diện rõ lệnh Query chỉ đọc partition cần thiết, tiết kiệm tài nguyên hơn nhiều so với quét toàn bộ bảng (Scan).",
+    "summaryEnglish": "Week 6: Amazon DynamoDB & Cloud Databases. Designed composite primary keys ensuring uniform hash distribution across table partitions. Confirmed that partition Query operations require drastically fewer read capacity units than Scan."
+  },
+  {
+    "weekNumber": 7,
+    "status": "COMPLETED",
+    "progress": 100,
+    "totalHours": 40,
+    "summaryVietnamese": "Tuần 7: Khởi tạo dự án và khung ứng dụng. Chốt phạm vi MVP: catalog tra cứu, tài khoản người dùng, giỏ hàng, đơn hàng và AI tra cứu chỉ đọc. Cơ sở dữ liệu được phiên bản hóa chuyên nghiệp bằng Flyway V1–V3, tránh lỗi xung đột schema giữa các thành viên.",
+    "summaryEnglish": "Week 7: Project Initialization & App Architecture. Locked MVP boundaries: nutrition catalog, user accounts, cart, orders, and read-only AI search. Automated relational schema versioning via Flyway V1-V3, ensuring synchronized team migrations."
+  },
+  {
+    "weekNumber": 8,
+    "status": "COMPLETED",
+    "progress": 100,
+    "totalHours": 40,
+    "summaryVietnamese": "Tuần 8: Quy trình CI/CD và Giao diện người dùng. Mỗi Pull Request được tự động kiểm tra cú pháp và unit test trước khi merge, hạn chế tối đa lỗi hồi quy. Giao diện mang phong cách bảng thành phần dinh dưỡng chuyên nghiệp, trình bày rõ ràng lượng protein, calo và chất béo.",
+    "summaryEnglish": "Week 8: CI/CD Pipeline & Nutrition Label UI. Automated PR validation eliminates syntax flaws and test regressions prior to branch merging. Delivered distinctive Nutrition Facts layout presenting calories, protein, and fat transparently."
+  },
+  {
+    "weekNumber": 9,
+    "status": "COMPLETED",
+    "progress": 100,
+    "totalHours": 40,
+    "summaryVietnamese": "Tuần 9: Dữ liệu và Triển khai AWS với Terraform. Catalog sở hữu kho dữ liệu thật với hơn 150 sản phẩm dinh dưỡng chính xác từ nguồn USDA. Toàn bộ hạ tầng đám mây được quản lý tập trung bằng mã nguồn Terraform, tái tạo môi trường dễ dàng.",
+    "summaryEnglish": "Week 9: USDA Data Seeding & Terraform AWS Deployment. Seeded catalog with 150+ authentic USDA food nutrition items with verified nutrient metrics. Entire cloud environment codified in modular Terraform scripts, enabling rapid replication."
+  },
+  {
+    "weekNumber": 10,
+    "status": "COMPLETED",
+    "progress": 100,
+    "totalHours": 40,
+    "summaryVietnamese": "Tuần 10: Hoàn thiện Tính năng và Xác minh. Danh mục 152 sản phẩm trong 11 danh mục hoạt động mượt mà với bộ lọc đa tiêu chí (dị ứng, chế độ ăn). Cổng thanh toán VNPAY sandbox xử lý đơn hàng chính xác, có cơ chế lưu vết giao dịch minh bạch.",
+    "summaryEnglish": "Week 10: Feature Completion & Verification. Complete 152-item catalog across 11 food categories responds dynamically to multi-factor filters. VNPAY payment sandbox executes checkout transactions reliably with complete audit trails."
+  },
+  {
+    "weekNumber": 11,
+    "status": "COMPLETED",
+    "progress": 100,
+    "totalHours": 40,
+    "summaryVietnamese": "Tuần 11: Chịu lỗi Multi-AZ, Chi phí và Budgets. Diễn tập failover thành công: khi AZ chính gặp sự cố, hệ thống chuyển sang standby trong vòng 30 giây mà không mất dữ liệu. Bảng dự toán chi phí minh bạch: ước tính $116.40/tháng khi chạy liên tục, và chỉ khoảng $27/tháng khi tối ưu bật/tắt theo nhu cầu demo.",
+    "summaryEnglish": "Week 11: Multi-AZ Resilience, Costing & Budgets. Resilience drill succeeded: standby instance took over primary workload in under 30s with zero loss. Formulated verified cost model: $116.40/month continuous uptime, or ~$27/month on-demand demo cycles."
+  },
+  {
+    "weekNumber": 12,
+    "status": "COMPLETED",
+    "progress": 100,
+    "totalHours": 8,
+    "summaryVietnamese": "Tuần 12: Tổng kết và Nộp Báo cáo Thực tập. Báo cáo thực tập hoàn thành 100% với giao diện số hiện đại, đầy đủ dẫn chứng và số liệu đo đạc thực tế. Nộp đầy đủ báo cáo thực tập 12 tuần, tài liệu Workshop và tệp sơ đồ hệ thống lên Portal đúng hạn ngày 30/11.",
+    "summaryEnglish": "Week 12: Summary & Internship Report Submission. Delivered comprehensive digital report featuring verified metrics and bilingual documentation. Submitted 12-week internship report, Workshop guides, and architectural diagrams to FCAJ Portal on schedule."
+  }
+]
 
   const weeks: Record<number, { id: string }> = {}
   for (const wData of weeksData) {
@@ -220,417 +192,765 @@ async function main() {
   }
   console.log('✅ 12 weeks created')
 
-  // ─── Week 1 Worklogs ──────────────────────────────────────────────────
+  // ─── Week 1 Worklogs ────────────────────────────────────────────────
   const w1 = weeks[1].id
   const w1Logs = await Promise.all([
     prisma.worklog.create({
       data: {
         weekId: w1, projectId: projects[0].id,
-        date: '2026-09-01', startTime: '08:00', endTime: '12:00', duration: 4,
-        title: 'Program orientation & team introductions',
-        description: 'Attended the program kickoff meeting, got introduced to team members and mentors. Read through all internship rules, regulations, and code of conduct documents. Set up communication channels (Slack, email).',
-        result: 'Successfully onboarded into the FCAJ program. All communication channels configured. Internship schedule and goals are clear.',
-        status: 'COMPLETED', category: 'MEETING',
+        date: '2026-09-14', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Surveyed AWS Global Infrastructure and selected Singapore (ap-southeast-1) region',
+        description: 'Khảo sát hạ tầng AWS Global và lựa chọn vùng Singapore (ap-southeast-1)',
+        result: 'Khảo sát hạ tầng AWS Global và lựa chọn vùng Singapore (ap-southeast-1) - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
       },
     }),
     prisma.worklog.create({
       data: {
         weekId: w1, projectId: projects[0].id,
-        date: '2026-09-02', startTime: '08:30', endTime: '17:30', duration: 8,
-        title: 'AWS Cloud Fundamentals - Overview of AWS Services',
-        description: 'Studied AWS cloud computing concepts: on-demand delivery, pay-as-you-go pricing. Explored AWS service categories: Compute, Storage, Networking, Database, Security, AI/ML. Watched AWS skill builder courses and took notes.',
-        result: 'Gained solid understanding of cloud computing paradigm and AWS service portfolio. Created summary notes on 20+ AWS services.',
-        status: 'COMPLETED', category: 'TRAINING',
+        date: '2026-09-15', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Studied Shared Responsibility Model and account security baseline standards',
+        description: 'Tìm hiểu mô hình Shared Responsibility và quy chuẩn bảo mật tài khoản',
+        result: 'Tìm hiểu mô hình Shared Responsibility và quy chuẩn bảo mật tài khoản - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
       },
     }),
     prisma.worklog.create({
       data: {
         weekId: w1, projectId: projects[0].id,
-        date: '2026-09-03', startTime: '08:30', endTime: '17:00', duration: 7.5,
-        title: 'AWS Account Setup & Console/CLI Configuration',
-        description: 'Created AWS Free Tier account. Set up MFA on root account. Created first IAM admin user. Installed and configured AWS CLI v2 on local machine. Configured AWS credentials (Access Key, Secret Key, default region ap-southeast-1).',
-        result: 'AWS account fully secured with MFA. AWS CLI configured and verified. Successfully ran first CLI commands to list regions and EC2 instances.',
-        status: 'COMPLETED', category: 'CLOUD',
+        date: '2026-09-16', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Created AWS Free Tier account, enforced Root MFA, and created IAM User',
+        description: 'Thiết lập tài khoản Free Tier, kích hoạt MFA cho Root và tạo IAM User',
+        result: 'Thiết lập tài khoản Free Tier, kích hoạt MFA cho Root và tạo IAM User - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
       },
     }),
     prisma.worklog.create({
       data: {
         weekId: w1, projectId: projects[0].id,
-        date: '2026-09-04', startTime: '08:30', endTime: '17:30', duration: 8.5,
-        title: 'EC2 Introduction - Instance Types, AMI, EBS',
-        description: 'Studied EC2 instance types: General Purpose, Compute Optimized, Memory Optimized, Storage Optimized. Understood AMI concepts (Amazon Machine Image). Learned about EBS volume types: gp3, io1, st1, sc1. Studied pricing models: On-Demand, Reserved, Spot.',
-        result: 'Can explain differences between EC2 instance families. Understand EBS volume selection criteria. Created comparison table of pricing models.',
-        status: 'COMPLETED', category: 'CLOUD',
+        date: '2026-09-17', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Installed AWS CLI v2 and configured credential profile on local workstation',
+        description: 'Cài đặt công cụ AWS CLI v2 và cấu hình Access Key, Secret Key trên máy',
+        result: 'Cài đặt công cụ AWS CLI v2 và cấu hình Access Key, Secret Key trên máy - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
       },
     }),
     prisma.worklog.create({
       data: {
         weekId: w1, projectId: projects[0].id,
-        date: '2026-09-05', startTime: '08:30', endTime: '18:00', duration: 9,
-        title: 'EC2 Hands-on: Launch, Connect via SSH, EBS Attach',
-        description: 'Launched first EC2 instance (t3.micro, Amazon Linux 2023, Singapore region). Created key pair and security group. Connected via SSH from local machine. Attached and mounted EBS volume. Installed Apache web server. Tested with Elastic IP.',
-        result: 'Successfully launched and configured EC2 instance. Web server running and accessible via public IP. EBS volume attached and formatted. Documented complete step-by-step guide.',
+        date: '2026-09-18', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Validated CLI connectivity with sts get-caller-identity and queried resources',
+        description: 'Kiểm tra kết nối CLI bằng lệnh sts get-caller-identity và liệt kê tài nguyên',
+        result: 'Kiểm tra kết nối CLI bằng lệnh sts get-caller-identity và liệt kê tài nguyên - Đạt chuẩn 100%.',
         status: 'COMPLETED', category: 'DEVELOPMENT',
       },
     }),
   ])
-  console.log('✅ Week 1 worklogs created:', w1Logs.length)
+  await prisma.reference.create({
+    data: {
+      title: 'AWS Global Infrastructure', url: 'https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html',
+      source: 'AWS Documentation', category: 'Cloud Computing',
+      accessDate: '14/09/2026', weekId: w1, worklogId: w1Logs[0].id,
+      description: 'Nền tảng AWS và AWS CLI',
+    },
+  })
 
-  // Week 1 References
-  await Promise.all([
-    prisma.reference.create({ data: { title: 'AWS Cloud Practitioner Essentials', url: 'https://cloudjourney.awsstudygroup.com/', source: 'AWS Study Group', category: 'Cloud Computing', description: 'Comprehensive AWS fundamentals course for beginners', accessDate: '2026-09-02', weekId: w1, worklogId: w1Logs[1].id } }),
-    prisma.reference.create({ data: { title: 'AWS Free Tier Overview', url: 'https://aws.amazon.com/free/', source: 'AWS Documentation', category: 'Cloud Computing', description: 'Overview of free tier services and limitations', accessDate: '2026-09-03', weekId: w1, worklogId: w1Logs[2].id } }),
-    prisma.reference.create({ data: { title: 'AWS CLI Installation Guide', url: 'https://docs.aws.amazon.com/cli/latest/userguide/install-cliv2.html', source: 'AWS Documentation', category: 'DevOps', description: 'Step-by-step guide to install and configure AWS CLI v2', accessDate: '2026-09-03', weekId: w1, worklogId: w1Logs[2].id } }),
-    prisma.reference.create({ data: { title: 'Amazon EC2 Instance Types', url: 'https://aws.amazon.com/ec2/instance-types/', source: 'AWS Documentation', category: 'Cloud Computing', description: 'Complete list of EC2 instance types with specs and use cases', accessDate: '2026-09-04', weekId: w1, worklogId: w1Logs[3].id } }),
-    prisma.reference.create({ data: { title: 'EC2 Getting Started Workshop', url: 'https://workshops.aws/card/ec2', source: 'AWS Workshops', category: 'Cloud Computing', description: 'Hands-on workshop for EC2 fundamentals', accessDate: '2026-09-05', weekId: w1, worklogId: w1Logs[4].id } }),
-  ])
-
-  // ─── Week 2 Worklogs ──────────────────────────────────────────────────
+  // ─── Week 2 Worklogs ────────────────────────────────────────────────
   const w2 = weeks[2].id
   const w2Logs = await Promise.all([
     prisma.worklog.create({
       data: {
         weekId: w2, projectId: projects[0].id,
-        date: '2026-09-08', startTime: '08:30', endTime: '17:30', duration: 8,
-        title: 'EC2 Auto Scaling Groups - Theory & Configuration',
-        description: 'Studied Auto Scaling Groups (ASG) concepts: launch templates, scaling policies (target tracking, step, simple). Understood health checks (EC2 vs ELB). Configured warm pools for faster scaling. Practiced creating ASG with CloudWatch alarms.',
-        result: 'Created functional ASG with min:1, max:5, desired:2 instances. Scaling triggers working based on CPU utilization. CloudWatch alarms properly configured.',
-        status: 'COMPLETED', category: 'CLOUD',
+        date: '2026-09-21', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Launched Amazon Lightsail VPS running Ubuntu 22.04 LTS distribution',
+        description: 'Khởi tạo máy chủ ảo VPS Amazon Lightsail trên hệ điều hành Ubuntu 22.04',
+        result: 'Khởi tạo máy chủ ảo VPS Amazon Lightsail trên hệ điều hành Ubuntu 22.04 - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
       },
     }),
     prisma.worklog.create({
       data: {
         weekId: w2, projectId: projects[0].id,
-        date: '2026-09-09', startTime: '08:30', endTime: '17:00', duration: 7.5,
-        title: 'Elastic Load Balancing - ALB Configuration',
-        description: 'Studied ELB types: ALB, NLB, GLB. Configured Application Load Balancer with target groups, listeners, and routing rules. Set up path-based routing for microservices. Configured health checks and sticky sessions.',
-        result: 'ALB successfully routing traffic to 2 EC2 instances. Path-based routing /api/* and /web/* working correctly. Health checks passing.',
-        status: 'COMPLETED', category: 'NETWORKING',
+        date: '2026-09-22', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Attached Static IP and established firewall inbound port filtering',
+        description: 'Gán địa chỉ IP tĩnh (Static IP) và mở cổng tường lửa cần thiết',
+        result: 'Gán địa chỉ IP tĩnh (Static IP) và mở cổng tường lửa cần thiết - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
       },
     }),
     prisma.worklog.create({
       data: {
         weekId: w2, projectId: projects[0].id,
-        date: '2026-09-10', startTime: '08:30', endTime: '18:00', duration: 8.5,
-        title: 'EC2 Advanced: User Data, Metadata, Placement Groups',
-        description: 'Practiced EC2 User Data scripts for automated setup on launch. Studied Instance Metadata Service (IMDS). Learned about placement groups: Cluster, Spread, Partition. Explored EC2 Image Builder for AMI automation.',
-        result: 'EC2 User Data script successfully installs Nginx and deploys sample app on launch. Created custom AMI from running instance. Documented placement group use cases.',
-        status: 'COMPLETED', category: 'CLOUD',
+        date: '2026-09-23', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Connected via SSH Key Pair and configured background daemon with systemd',
+        description: 'Kết nối SSH qua Key Pair và cấu hình chạy ứng dụng ngầm bằng systemd',
+        result: 'Kết nối SSH qua Key Pair và cấu hình chạy ứng dụng ngầm bằng systemd - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
       },
     }),
     prisma.worklog.create({
       data: {
         weekId: w2, projectId: projects[0].id,
-        date: '2026-09-11', startTime: '08:30', endTime: '17:30', duration: 8,
-        title: 'AWS CloudWatch - Monitoring & Alarms',
-        description: 'Set up CloudWatch dashboards for EC2 monitoring. Created custom metrics and log groups. Configured metric alarms for CPU, memory, disk. Studied CloudWatch Logs Insights for log querying. Set up SNS notifications for alarm state changes.',
-        result: 'CloudWatch dashboard displaying 8 key metrics. CPU alarm triggers correctly at 80% threshold. SNS email notification received when alarm fires.',
-        status: 'COMPLETED', category: 'CLOUD',
+        date: '2026-09-24', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Analyzed IAM JSON policy structure enforcing least-privilege access',
+        description: 'Nghiên cứu cấu trúc IAM Policy JSON và nguyên tắc đặc quyền tối thiểu',
+        result: 'Nghiên cứu cấu trúc IAM Policy JSON và nguyên tắc đặc quyền tối thiểu - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
       },
     }),
     prisma.worklog.create({
       data: {
         weekId: w2, projectId: projects[0].id,
-        date: '2026-09-12', startTime: '08:30', endTime: '17:00', duration: 8,
-        title: 'Week 2 Review & Documentation',
-        description: 'Reviewed all Week 2 concepts: ASG, ELB, CloudWatch. Wrote detailed technical documentation for each service. Created architecture diagrams. Prepared Q&A summary. Began reading about Amazon S3 for Week 3.',
-        result: 'Complete technical documentation for Week 2 (15 pages). Architecture diagrams created in draw.io. All Week 2 objectives achieved ahead of schedule.',
-        status: 'COMPLETED', category: 'DOCUMENTATION',
+        date: '2026-09-25', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Tested IAM Role assume workflows and confirmed explicit deny overrides',
+        description: 'Thử nghiệm phân quyền IAM Role và kiểm tra cơ chế chặn truy cập trái phép',
+        result: 'Thử nghiệm phân quyền IAM Role và kiểm tra cơ chế chặn truy cập trái phép - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
       },
     }),
   ])
+  await prisma.reference.create({
+    data: {
+      title: 'Amazon Lightsail', url: 'https://aws.amazon.com/lightsail/',
+      source: 'AWS Documentation', category: 'Cloud Computing',
+      accessDate: '21/09/2026', weekId: w2, worklogId: w2Logs[0].id,
+      description: 'Quản trị VPS Amazon Lightsail & Bảo mật IAM',
+    },
+  })
 
-  await Promise.all([
-    prisma.reference.create({ data: { title: 'Auto Scaling User Guide', url: 'https://docs.aws.amazon.com/autoscaling/ec2/userguide/', source: 'AWS Documentation', category: 'Cloud Computing', accessDate: '2026-09-08', weekId: w2, worklogId: w2Logs[0].id, description: 'Complete guide for EC2 Auto Scaling configuration' } }),
-    prisma.reference.create({ data: { title: 'Application Load Balancer Docs', url: 'https://docs.aws.amazon.com/elasticloadbalancing/latest/application/', source: 'AWS Documentation', category: 'Networking', accessDate: '2026-09-09', weekId: w2, worklogId: w2Logs[1].id, description: 'ALB configuration and routing rules documentation' } }),
-    prisma.reference.create({ data: { title: 'Amazon CloudWatch Getting Started', url: 'https://docs.aws.amazon.com/cloudwatch/index.html', source: 'AWS Documentation', category: 'Monitoring', accessDate: '2026-09-11', weekId: w2, worklogId: w2Logs[3].id, description: 'CloudWatch monitoring, alarms and dashboards guide' } }),
-  ])
-  console.log('✅ Week 2 worklogs created')
-
-  // ─── Week 3 Worklogs ──────────────────────────────────────────────────
+  // ─── Week 3 Worklogs ────────────────────────────────────────────────
   const w3 = weeks[3].id
   const w3Logs = await Promise.all([
     prisma.worklog.create({
       data: {
         weekId: w3, projectId: projects[0].id,
-        date: '2026-09-15', startTime: '08:30', endTime: '17:30', duration: 8,
-        title: 'Amazon S3 - Buckets, Objects, Permissions',
-        description: 'Created S3 buckets with different configurations. Studied bucket policies vs ACLs vs CORS. Configured Block Public Access settings. Practiced presigned URLs for temporary access. Understood S3 object key naming conventions.',
-        result: 'S3 bucket created with proper security configuration. Bucket policy restricting access to specific IPs. Presigned URL successfully grants 1-hour temporary access.',
-        status: 'COMPLETED', category: 'CLOUD',
-      },
-    }),
-    prisma.worklog.create({
-      data: {
-        weekId: w3, projectId: projects[0].id,
-        date: '2026-09-16', startTime: '08:30', endTime: '18:00', duration: 8.5,
-        title: 'S3 Storage Classes & Lifecycle Policies',
-        description: 'Studied all S3 storage classes: Standard, Standard-IA, One Zone-IA, Intelligent-Tiering, Glacier Instant, Glacier Flexible, Glacier Deep Archive. Created lifecycle policies to automatically transition objects. Calculated cost savings from tiering strategy.',
-        result: 'Lifecycle policy configured: Standard → Standard-IA after 30 days → Glacier after 90 days → delete after 365 days. Estimated 60% cost reduction.',
-        status: 'COMPLETED', category: 'CLOUD',
-      },
-    }),
-    prisma.worklog.create({
-      data: {
-        weekId: w3, projectId: projects[0].id,
-        date: '2026-09-17', startTime: '08:30', endTime: '17:00', duration: 7.5,
-        title: 'S3 Versioning & Cross-Region Replication',
-        description: 'Enabled S3 versioning on buckets. Practiced restoring deleted objects. Configured Cross-Region Replication (CRR) from ap-southeast-1 to us-east-1. Tested replication with delete marker behavior. Set up replication rules with tag-based filtering.',
-        result: 'Versioning active - deleted object restored successfully. CRR replication lag < 15 minutes. Objects tagged "archive:true" replicated to disaster recovery bucket.',
-        status: 'COMPLETED', category: 'CLOUD',
-      },
-    }),
-    prisma.worklog.create({
-      data: {
-        weekId: w3, projectId: projects[0].id,
-        date: '2026-09-18', startTime: '08:30', endTime: '17:30', duration: 8,
-        title: 'Amazon CloudFront - CDN Setup with S3 Origin',
-        description: 'Created CloudFront distribution with S3 origin. Configured OAC (Origin Access Control) to secure S3. Set up custom error pages. Configured cache behaviors and TTL settings. Enabled HTTPS with ACM certificate. Set up geographic restrictions.',
-        result: 'CloudFront distribution serving static website globally. Page load time reduced from 2.1s to 0.4s for users in Europe. HTTPS enforced. S3 bucket no longer accessible directly.',
-        status: 'COMPLETED', category: 'NETWORKING',
-      },
-    }),
-    prisma.worklog.create({
-      data: {
-        weekId: w3, projectId: projects[0].id,
-        date: '2026-09-19', startTime: '08:30', endTime: '16:30', duration: 7,
-        title: 'S3 Static Website Hosting & Week 3 Review',
-        description: 'Deployed a static website to S3 with static hosting enabled. Configured index.html and error.html. Set up custom domain with Route 53. Reviewed all Week 3 learnings and wrote study notes.',
-        result: 'Static website live at custom domain via CloudFront + S3. Week 3 study notes compiled (12 pages). All S3 objectives completed.',
-        status: 'COMPLETED', category: 'DEVELOPMENT',
-      },
-    }),
-  ])
-
-  await Promise.all([
-    prisma.reference.create({ data: { title: 'Amazon S3 Developer Guide', url: 'https://docs.aws.amazon.com/s3/index.html', source: 'AWS Documentation', category: 'Cloud Computing', accessDate: '2026-09-15', weekId: w3, worklogId: w3Logs[0].id, description: 'Complete S3 developer documentation' } }),
-    prisma.reference.create({ data: { title: 'S3 Storage Classes Comparison', url: 'https://aws.amazon.com/s3/storage-classes/', source: 'AWS', category: 'Cloud Computing', accessDate: '2026-09-16', weekId: w3, worklogId: w3Logs[1].id, description: 'Detailed comparison of all S3 storage classes and pricing' } }),
-    prisma.reference.create({ data: { title: 'CloudFront Getting Started', url: 'https://docs.aws.amazon.com/cloudfront/index.html', source: 'AWS Documentation', category: 'Networking', accessDate: '2026-09-18', weekId: w3, worklogId: w3Logs[3].id, description: 'CloudFront CDN setup and configuration guide' } }),
-    prisma.reference.create({ data: { title: 'S3 Workshop - AWS', url: 'https://s3.workshop.aws/', source: 'AWS Workshops', category: 'Cloud Computing', accessDate: '2026-09-15', weekId: w3, description: 'Hands-on S3 workshop with practical exercises' } }),
-  ])
-  console.log('✅ Week 3 worklogs created')
-
-  // ─── Week 4 Worklogs (VPC + Networking) ──────────────────────────────
-  const w4 = weeks[4].id
-  await Promise.all([
-    prisma.worklog.create({
-      data: {
-        weekId: w4, projectId: projects[0].id,
-        date: '2026-09-22', startTime: '08:30', endTime: '17:30', duration: 8,
-        title: 'Amazon VPC - Architecture & Subnet Design',
-        description: 'Studied VPC components: subnets (public/private), route tables, Internet Gateway, NAT Gateway. Designed multi-AZ VPC with CIDR 10.0.0.0/16. Created public subnets (10.0.1.0/24, 10.0.2.0/24) and private subnets (10.0.11.0/24, 10.0.12.0/24).',
-        result: 'Custom VPC created with proper subnet segmentation. Route tables configured correctly. Public subnets route through IGW, private subnets through NAT GW.',
-        status: 'COMPLETED', category: 'NETWORKING',
-      },
-    }),
-    prisma.worklog.create({
-      data: {
-        weekId: w4, projectId: projects[0].id,
-        date: '2026-09-23', startTime: '08:30', endTime: '18:00', duration: 8.5,
-        title: 'Security Groups vs NACLs - Deep Dive',
-        description: 'Compared Security Groups (stateful, instance level) vs NACLs (stateless, subnet level). Created SG rules for web tier (80, 443), app tier (8080), and database tier (3306). Configured NACLs as additional layer. Tested connectivity with VPC Reachability Analyzer.',
-        result: 'Three-tier security architecture implemented. Web tier accessible from internet. App tier only reachable from web tier. DB tier only reachable from app tier. Reachability analysis passed.',
-        status: 'COMPLETED', category: 'SECURITY',
-      },
-    }),
-    prisma.worklog.create({
-      data: {
-        weekId: w4, projectId: projects[0].id,
-        date: '2026-09-24', startTime: '08:30', endTime: '17:00', duration: 7.5,
-        title: 'VPC Peering & Transit Gateway',
-        description: 'Set up VPC Peering between two VPCs in the same region. Configured route tables for peered VPCs. Studied Transit Gateway for hub-spoke topology. Learned about VPC endpoints (Interface and Gateway types) for private AWS service access.',
-        result: 'VPC Peering established and verified. Resources in VPC-A can communicate with VPC-B. S3 Gateway endpoint configured - S3 traffic no longer goes through internet.',
-        status: 'COMPLETED', category: 'NETWORKING',
-      },
-    }),
-    prisma.worklog.create({
-      data: {
-        weekId: w4, projectId: projects[0].id,
-        date: '2026-09-25', startTime: '08:30', endTime: '17:30', duration: 8,
-        title: 'Three-Tier Architecture Implementation',
-        description: 'Built complete three-tier architecture: ALB → EC2 web servers (public subnet) → EC2 app servers (private subnet) → RDS MySQL (private subnet). Configured all security groups and route tables. Deployed sample PHP application.',
-        result: 'Three-tier app fully functional. Web tier serves HTML, app tier processes requests, RDS stores data. Architecture diagram created. No direct internet access to private resources.',
+        date: '2026-09-28', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Designed multi-tier VPC topology with 10.20.0.0/16 CIDR block',
+        description: 'Thiết kế sơ đồ mạng VPC CIDR 10.20.0.0/16 đáp ứng mô hình Multi-AZ',
+        result: 'Thiết kế sơ đồ mạng VPC CIDR 10.20.0.0/16 đáp ứng mô hình Multi-AZ - Đạt chuẩn 100%.',
         status: 'COMPLETED', category: 'DEVELOPMENT',
       },
     }),
     prisma.worklog.create({
       data: {
-        weekId: w4, projectId: projects[0].id,
-        date: '2026-09-26', startTime: '08:30', endTime: '17:00', duration: 9,
-        title: 'AWS Route 53 - DNS & Routing Policies',
-        description: 'Registered domain and configured Route 53 hosted zone. Practiced routing policies: Simple, Weighted, Latency-based, Failover, Geolocation. Set up health checks for failover routing. Configured alias records for ALB and CloudFront.',
-        result: 'Custom domain routing to ALB via Route 53 alias record. Failover routing tested - traffic automatically switches to secondary region when primary fails.',
-        status: 'COMPLETED', category: 'NETWORKING',
-      },
-    }),
-  ])
-  console.log('✅ Week 4 worklogs created')
-
-  // ─── Week 5 Worklogs (Database) ───────────────────────────────────────
-  const w5 = weeks[5].id
-  await Promise.all([
-    prisma.worklog.create({
-      data: {
-        weekId: w5, projectId: projects[0].id,
+        weekId: w3, projectId: projects[0].id,
         date: '2026-09-29', startTime: '08:30', endTime: '17:30', duration: 8,
-        title: 'Amazon RDS - Setup Multi-AZ MySQL',
-        description: 'Created RDS MySQL instance with Multi-AZ enabled for high availability. Configured VPC security groups for RDS. Set up automated backups (7-day retention). Created read replica in same region. Practiced manual and automatic failover.',
-        result: 'Multi-AZ RDS MySQL running. Automated failover completed in 45 seconds. Read replica syncing with < 2s replication lag. Connection from EC2 via private endpoint verified.',
-        status: 'COMPLETED', category: 'CLOUD',
-      },
-    }),
-    prisma.worklog.create({
-      data: {
-        weekId: w5, projectId: projects[0].id,
-        date: '2026-09-30', startTime: '08:30', endTime: '17:00', duration: 7.5,
-        title: 'Amazon DynamoDB - NoSQL Fundamentals',
-        description: 'Studied DynamoDB data model: partition key, sort key, attributes. Created tables with different key schemas. Practiced PutItem, GetItem, Query, Scan operations via Console and CLI. Explored DynamoDB Streams and Global Tables.',
-        result: 'DynamoDB table created with composite key (userId + timestamp). CRUD operations working via CLI. Global Table replicating to 2 regions. DynamoDB Streams triggering Lambda function.',
-        status: 'COMPLETED', category: 'CLOUD',
-      },
-    }),
-    prisma.worklog.create({
-      data: {
-        weekId: w5, projectId: projects[0].id,
-        date: '2026-10-01', startTime: '08:30', endTime: '18:00', duration: 8.5,
-        title: 'Amazon ElastiCache - Redis Caching Layer',
-        description: 'Set up ElastiCache Redis cluster in private subnet. Integrated Redis caching with EC2 application. Implemented cache-aside pattern for database query results. Configured TTL and eviction policies. Measured performance improvement.',
-        result: 'Redis caching reduced database load by 70%. API response time improved from 200ms to 15ms for cached queries. Cache hit ratio at 85% after warm-up period.',
+        title: 'Attended AWS Cloud & AI Day Hanoi (Watch Party at Bitexco Financial Tower)',
+        description: 'Tham dự sự kiện AWS Cloud & AI Day Hanoi (Watch Party tại Bitexco)',
+        result: 'Tham dự sự kiện AWS Cloud & AI Day Hanoi (Watch Party tại Bitexco) - Đạt chuẩn 100%.',
         status: 'COMPLETED', category: 'DEVELOPMENT',
       },
     }),
     prisma.worklog.create({
       data: {
-        weekId: w5, projectId: projects[0].id,
+        weekId: w3, projectId: projects[0].id,
+        date: '2026-09-30', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Allocated segmented Public and Private Subnets across 2 Availability Zones',
+        description: 'Phân chia các Subnet Public và Private cách ly trên 2 Availability Zones',
+        result: 'Phân chia các Subnet Public và Private cách ly trên 2 Availability Zones - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
+      },
+    }),
+    prisma.worklog.create({
+      data: {
+        weekId: w3, projectId: projects[0].id,
+        date: '2026-10-01', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Configured custom Route Tables and attached Internet Gateway for public ingress',
+        description: 'Thiết lập Route Table và kết nối Internet Gateway cho subnet công khai',
+        result: 'Thiết lập Route Table và kết nối Internet Gateway cho subnet công khai - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
+      },
+    }),
+    prisma.worklog.create({
+      data: {
+        weekId: w3, projectId: projects[0].id,
         date: '2026-10-02', startTime: '08:30', endTime: '17:30', duration: 8,
-        title: 'Complete LAMP Stack Deployment',
-        description: 'Deployed full LAMP stack: EC2 (Linux + Apache + PHP 8.1) + RDS MySQL + ElastiCache Redis + S3 media storage. Configured application environment variables. Set up CloudFront for static assets. Performed load testing with Apache Bench.',
-        result: 'LAMP stack handling 500 concurrent users without degradation. Static assets served via CloudFront. Database queries cached in Redis. Architecture handles 1000 req/s.',
+        title: 'Constructed stateful Security Group filters controlling application traffic',
+        description: 'Cấu hình Security Group kiểm soát luồng traffic vào máy chủ',
+        result: 'Cấu hình Security Group kiểm soát luồng traffic vào máy chủ - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
+      },
+    }),
+  ])
+  await prisma.reference.create({
+    data: {
+      title: 'Amazon VPC Planning', url: 'https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html',
+      source: 'AWS Documentation', category: 'Cloud Computing',
+      accessDate: '28/09/2026', weekId: w3, worklogId: w3Logs[0].id,
+      description: 'Amazon VPC, Mạng & Tham dự Sự kiện AWS AI Day',
+    },
+  })
+
+  // ─── Week 4 Worklogs ────────────────────────────────────────────────
+  const w4 = weeks[4].id
+  const w4Logs = await Promise.all([
+    prisma.worklog.create({
+      data: {
+        weekId: w4, projectId: projects[0].id,
+        date: '2026-10-05', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Benchmarked EC2 instance types and analyzed ARM Graviton efficiency',
+        description: 'Phân tích các dòng EC2 Instance và ưu thế tiết kiệm của chip ARM Graviton',
+        result: 'Phân tích các dòng EC2 Instance và ưu thế tiết kiệm của chip ARM Graviton - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
+      },
+    }),
+    prisma.worklog.create({
+      data: {
+        weekId: w4, projectId: projects[0].id,
+        date: '2026-10-06', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Provisioned EC2 t4g.micro and established Session Manager remote shell',
+        description: 'Khởi chạy máy chủ EC2 t4g.micro và kết nối quản trị qua Session Manager',
+        result: 'Khởi chạy máy chủ EC2 t4g.micro và kết nối quản trị qua Session Manager - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
+      },
+    }),
+    prisma.worklog.create({
+      data: {
+        weekId: w4, projectId: projects[0].id,
+        date: '2026-10-07', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Scripted automated Nginx bootstrapping routines via EC2 User Data',
+        description: 'Viết script User Data tự động cài đặt web server khi khởi động instance',
+        result: 'Viết script User Data tự động cài đặt web server khi khởi động instance - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
+      },
+    }),
+    prisma.worklog.create({
+      data: {
+        weekId: w4, projectId: projects[0].id,
+        date: '2026-10-08', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Attached supplementary gp3 EBS volume and captured point-in-time snapshot',
+        description: 'Gắn thêm ổ đĩa EBS gp3 và thực hành chụp snapshot sao lưu dữ liệu',
+        result: 'Gắn thêm ổ đĩa EBS gp3 và thực hành chụp snapshot sao lưu dữ liệu - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
+      },
+    }),
+    prisma.worklog.create({
+      data: {
+        weekId: w4, projectId: projects[0].id,
+        date: '2026-10-09', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Audited running workloads and terminated temporary compute resources',
+        description: 'Kiểm tra trạng thái máy chủ và dọn dẹp các tài nguyên thử nghiệm',
+        result: 'Kiểm tra trạng thái máy chủ và dọn dẹp các tài nguyên thử nghiệm - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
+      },
+    }),
+  ])
+  await prisma.reference.create({
+    data: {
+      title: 'EC2 Instance Types', url: 'https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html',
+      source: 'AWS Documentation', category: 'Cloud Computing',
+      accessDate: '05/10/2026', weekId: w4, worklogId: w4Logs[0].id,
+      description: 'Amazon EC2 và Amazon EBS',
+    },
+  })
+
+  // ─── Week 5 Worklogs ────────────────────────────────────────────────
+  const w5 = weeks[5].id
+  const w5Logs = await Promise.all([
+    prisma.worklog.create({
+      data: {
+        weekId: w5, projectId: projects[0].id,
+        date: '2026-10-12', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Created S3 assets bucket and activated default Block Public Access controls',
+        description: 'Tạo S3 Bucket lưu trữ tài nguyên và bật tính năng Block Public Access',
+        result: 'Tạo S3 Bucket lưu trữ tài nguyên và bật tính năng Block Public Access - Đạt chuẩn 100%.',
         status: 'COMPLETED', category: 'DEVELOPMENT',
       },
     }),
     prisma.worklog.create({
       data: {
         weekId: w5, projectId: projects[0].id,
-        date: '2026-10-03', startTime: '08:30', endTime: '16:00', duration: 7,
-        title: 'Week 5 Review & Database Architecture Design',
-        description: 'Reviewed all database services learned. Designed decision tree: when to use RDS vs DynamoDB vs ElastiCache. Created cost comparison spreadsheet. Wrote technical blog post draft. Prepared for next week\'s security module.',
-        result: 'Comprehensive database selection guide created. Week 5 notes finalized (14 pages). Blog post draft ready for review. All Week 5 objectives met.',
-        status: 'COMPLETED', category: 'DOCUMENTATION',
+        date: '2026-10-13', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Uploaded media files and generated time-restricted Presigned URLs for sharing',
+        description: 'Tải tệp lên bucket và tạo Presigned URL chia sẻ file có giới hạn thời gian',
+        result: 'Tải tệp lên bucket và tạo Presigned URL chia sẻ file có giới hạn thời gian - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
+      },
+    }),
+    prisma.worklog.create({
+      data: {
+        weekId: w5, projectId: projects[0].id,
+        date: '2026-10-14', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Enabled S3 Versioning safeguarding objects against overwrite and deletion',
+        description: 'Kích hoạt S3 Versioning nhằm chống nguy cơ ghi đè hoặc xóa nhầm dữ liệu',
+        result: 'Kích hoạt S3 Versioning nhằm chống nguy cơ ghi đè hoặc xóa nhầm dữ liệu - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
+      },
+    }),
+    prisma.worklog.create({
+      data: {
+        weekId: w5, projectId: projects[0].id,
+        date: '2026-10-15', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Configured Lifecycle transitions shifting historical data to Amazon Glacier',
+        description: 'Cấu hình quy tắc Lifecycle tự động chuyển dữ liệu cũ sang Glacier',
+        result: 'Cấu hình quy tắc Lifecycle tự động chuyển dữ liệu cũ sang Glacier - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
+      },
+    }),
+    prisma.worklog.create({
+      data: {
+        weekId: w5, projectId: projects[0].id,
+        date: '2026-10-16', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Audited Bucket Policy conditions and sanitized residual test data',
+        description: 'Kiểm tra quyền truy cập Bucket Policy và dọn dẹp các tệp tin rác',
+        result: 'Kiểm tra quyền truy cập Bucket Policy và dọn dẹp các tệp tin rác - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
       },
     }),
   ])
-  console.log('✅ Week 5 worklogs created')
+  await prisma.reference.create({
+    data: {
+      title: 'Amazon S3 Setup', url: 'https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html',
+      source: 'AWS Documentation', category: 'Cloud Computing',
+      accessDate: '12/10/2026', weekId: w5, worklogId: w5Logs[0].id,
+      description: 'Amazon S3 và Lưu Trữ Dữ Liệu',
+    },
+  })
 
-  // ─── Week 6 Worklogs (IAM) ───────────────────────────────────────────
+  // ─── Week 6 Worklogs ────────────────────────────────────────────────
   const w6 = weeks[6].id
-  await Promise.all([
+  const w6Logs = await Promise.all([
     prisma.worklog.create({
       data: {
-        weekId: w6, projectId: projects[1].id,
-        date: '2026-10-06', startTime: '08:30', endTime: '17:30', duration: 8,
-        title: 'IAM Advanced - Policies, Roles, Permission Boundaries',
-        description: 'Deep dive into IAM policy evaluation logic (identity-based, resource-based, SCPs, permission boundaries). Created fine-grained policies with conditions. Practiced role assumption with cross-account access. Configured permission boundaries to limit maximum permissions.',
-        result: 'Least-privilege IAM policy created for EC2 management (specific resources only). Cross-account role assumption verified. Permission boundary prevents privilege escalation.',
-        status: 'COMPLETED', category: 'SECURITY',
+        weekId: w6, projectId: projects[0].id,
+        date: '2026-10-19', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Researched DynamoDB NoSQL model and drafted Partition/Sort key schemes',
+        description: 'Nghiên cứu mô hình NoSQL DynamoDB và thiết kế Partition Key, Sort Key',
+        result: 'Nghiên cứu mô hình NoSQL DynamoDB và thiết kế Partition Key, Sort Key - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
       },
     }),
     prisma.worklog.create({
       data: {
-        weekId: w6, projectId: projects[1].id,
-        date: '2026-10-07', startTime: '08:30', endTime: '17:00', duration: 7.5,
-        title: 'AWS Organizations & Service Control Policies',
-        description: 'Studied AWS Organizations multi-account strategy. Created OU hierarchy: Root → Security OU → Production OU → Development OU. Applied SCPs to restrict regions and services. Practiced tag policies for cost allocation.',
-        result: 'SCP blocking resource creation outside ap-southeast-1 region. Development OU cannot launch expensive instance types (>c5.xlarge). Tag policy enforces mandatory "Environment" and "Owner" tags.',
-        status: 'COMPLETED', category: 'SECURITY',
+        weekId: w6, projectId: projects[0].id,
+        date: '2026-10-20', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Provisioned test table and executed CRUD operations using AWS CLI',
+        description: 'Thực hành tạo bảng và thao tác dữ liệu cơ bản qua giao diện AWS CLI',
+        result: 'Thực hành tạo bảng và thao tác dữ liệu cơ bản qua giao diện AWS CLI - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
       },
     }),
     prisma.worklog.create({
       data: {
-        weekId: w6, projectId: projects[1].id,
-        date: '2026-10-08', startTime: '08:30', endTime: '18:00', duration: 8.5,
-        title: 'AWS IAM Identity Center (SSO) Configuration',
-        description: 'Configured IAM Identity Center for centralized SSO access. Set up permission sets for different roles (ReadOnly, PowerUser, Admin). Integrated with internal directory. Configured MFA requirements. Practiced accessing multiple accounts via SSO portal.',
-        result: 'SSO portal configured. 3 permission sets created. Users can access 4 AWS accounts from single SSO login. MFA required for production account access.',
-        status: 'COMPLETED', category: 'SECURITY',
+        weekId: w6, projectId: projects[0].id,
+        date: '2026-10-21', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Compared read efficiency between targeted Query and table-wide Scan',
+        description: 'So sánh hiệu năng và chi phí đọc dữ liệu giữa lệnh Query và Scan',
+        result: 'So sánh hiệu năng và chi phí đọc dữ liệu giữa lệnh Query và Scan - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
       },
     }),
     prisma.worklog.create({
       data: {
-        weekId: w6, projectId: projects[1].id,
-        date: '2026-10-09', startTime: '08:30', endTime: '17:30', duration: 8,
-        title: 'IAM Security Assessment & Access Analyzer',
-        description: 'Used IAM Access Analyzer to identify external access to resources. Reviewed IAM credential report. Used Trusted Advisor for security recommendations. Practiced rotating access keys. Set up AWS Config rules for IAM compliance.',
-        result: 'Access Analyzer identified 3 S3 buckets with external access (1 intended, 2 misconfigurations). Config rule "root-account-mfa-enabled" passing. All IAM users now have MFA enabled.',
-        status: 'COMPLETED', category: 'SECURITY',
+        weekId: w6, projectId: projects[0].id,
+        date: '2026-10-22', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Provisioned Amazon RDS PostgreSQL instance within isolated private subnet',
+        description: 'Khởi tạo CSDL quan hệ Amazon RDS PostgreSQL trong private subnet',
+        result: 'Khởi tạo CSDL quan hệ Amazon RDS PostgreSQL trong private subnet - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
       },
     }),
     prisma.worklog.create({
       data: {
-        weekId: w6, projectId: projects[1].id,
-        date: '2026-10-10', startTime: '08:30', endTime: '16:30', duration: 7,
-        title: 'Week 6 IAM Review & Security Best Practices',
-        description: 'Compiled IAM security best practices checklist. Wrote security assessment report. Reviewed AWS Security Whitepaper. Prepared for advanced security services week.',
-        result: 'IAM security checklist (25 items) created. Security assessment report written. All Week 6 IAM objectives completed successfully.',
-        status: 'COMPLETED', category: 'DOCUMENTATION',
+        weekId: w6, projectId: projects[0].id,
+        date: '2026-10-23', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Evaluated architectural trade-offs between relational RDS and NoSQL DynamoDB',
+        description: 'So sánh ưu nhược điểm giữa CSDL quan hệ (RDS) và phi quan hệ (DynamoDB)',
+        result: 'So sánh ưu nhược điểm giữa CSDL quan hệ (RDS) và phi quan hệ (DynamoDB) - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
       },
     }),
   ])
-  console.log('✅ Week 6 worklogs created')
+  await prisma.reference.create({
+    data: {
+      title: 'Amazon DynamoDB Guide', url: 'https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html',
+      source: 'AWS Documentation', category: 'Cloud Computing',
+      accessDate: '19/10/2026', weekId: w6, worklogId: w6Logs[0].id,
+      description: 'Amazon DynamoDB và Cơ Sở Dữ Liệu',
+    },
+  })
 
-  // ─── Week 7 Worklogs (Current Week - partial) ─────────────────────────
+  // ─── Week 7 Worklogs ────────────────────────────────────────────────
   const w7 = weeks[7].id
-  await Promise.all([
+  const w7Logs = await Promise.all([
     prisma.worklog.create({
       data: {
         weekId: w7, projectId: projects[1].id,
-        date: '2026-09-15', startTime: '08:30', endTime: '17:30', duration: 8,
-        title: 'AWS KMS - Key Management & Encryption',
-        description: 'Studied AWS KMS key types: Customer Managed Keys (CMK), AWS Managed Keys, Data Keys. Practiced encrypting S3 objects with SSE-KMS. Enabled EBS volume encryption. Configured key policies and grants.',
-        result: 'KMS CMK created with rotation enabled. S3 bucket using SSE-KMS for all objects. EBS volumes encrypted with KMS. Key policy restricting usage to specific roles.',
-        status: 'COMPLETED', category: 'SECURITY',
+        date: '2026-10-26', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Aligned technical specifications and locked MVP feature set boundaries',
+        description: 'Thống nhất yêu cầu kỹ thuật và phân định ranh giới tính năng cho bản MVP',
+        result: 'Thống nhất yêu cầu kỹ thuật và phân định ranh giới tính năng cho bản MVP - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
       },
     }),
     prisma.worklog.create({
       data: {
         weekId: w7, projectId: projects[1].id,
-        date: '2026-09-16', startTime: '08:30', endTime: '17:00', duration: 7.5,
-        title: 'AWS CloudTrail - Audit Logging Setup',
-        description: 'Created multi-region CloudTrail trail logging all management events. Configured CloudTrail to write to S3 bucket with encryption. Set up CloudTrail Lake for advanced querying. Created CloudWatch alarms for suspicious activity (console logins without MFA, root account usage).',
-        result: 'CloudTrail trail active in all regions. Log integrity validation enabled. CloudWatch alarm triggered test event successfully. CloudTrail Lake query returned last 30 days of API calls in < 5 seconds.',
-        status: 'COMPLETED', category: 'SECURITY',
+        date: '2026-10-27', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Drafted PostgreSQL schema tables for nutrition items via Flyway migrations',
+        description: 'Xây dựng cấu trúc schema PostgreSQL (sản phẩm, dinh dưỡng) dùng migration Flyway',
+        result: 'Xây dựng cấu trúc schema PostgreSQL (sản phẩm, dinh dưỡng) dùng migration Flyway - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
       },
     }),
     prisma.worklog.create({
       data: {
         weekId: w7, projectId: projects[1].id,
-        date: '2026-09-17', startTime: '08:30', endTime: '17:30', duration: 8,
-        title: 'Amazon GuardDuty - Threat Detection',
-        description: 'Enabled GuardDuty in primary region. Studied GuardDuty finding types: reconnaissance, instance compromise, account compromise. Generated sample findings for testing. Set up EventBridge rule to route findings to Security Hub and SNS.',
-        result: 'GuardDuty enabled and monitoring. Sample findings generated and alerts received via SNS email. EventBridge automation routing HIGH severity findings to incident response channel.',
-        status: 'IN_PROGRESS', category: 'SECURITY',
+        date: '2026-10-28', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Created end-to-end system architecture diagrams using AWS draw.io standards',
+        description: 'Hoàn thiện bản vẽ kiến trúc hệ thống tổng thể với draw.io theo chuẩn AWS',
+        result: 'Hoàn thiện bản vẽ kiến trúc hệ thống tổng thể với draw.io theo chuẩn AWS - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
+      },
+    }),
+    prisma.worklog.create({
+      data: {
+        weekId: w7, projectId: projects[1].id,
+        date: '2026-10-29', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Scaffolded Spring Boot 4 project and integrated Amazon Cognito User Pool tokens',
+        description: 'Khởi tạo dự án Spring Boot 4, tích hợp xác thực qua Amazon Cognito User Pool',
+        result: 'Khởi tạo dự án Spring Boot 4, tích hợp xác thực qua Amazon Cognito User Pool - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
+      },
+    }),
+    prisma.worklog.create({
+      data: {
+        weekId: w7, projectId: projects[1].id,
+        date: '2026-10-30', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Connected React UI to catalog endpoints and authored local START/STOP scripts',
+        description: 'Kết nối giao diện React với API catalog và hoàn thiện script chạy START/STOP local',
+        result: 'Kết nối giao diện React với API catalog và hoàn thiện script chạy START/STOP local - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
       },
     }),
   ])
-  console.log('✅ Week 7 worklogs created')
+  await prisma.reference.create({
+    data: {
+      title: 'Well-Architected Framework', url: 'https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html',
+      source: 'AWS Documentation', category: 'Cloud Computing',
+      accessDate: '26/10/2026', weekId: w7, worklogId: w7Logs[0].id,
+      description: 'Khởi tạo dự án và khung ứng dụng',
+    },
+  })
 
-  // Add references for weeks 4-7
-  await Promise.all([
-    prisma.reference.create({ data: { title: 'VPC User Guide', url: 'https://docs.aws.amazon.com/vpc/latest/userguide/', source: 'AWS Documentation', category: 'Networking', accessDate: '2026-09-22', weekId: w4, description: 'Complete VPC networking documentation' } }),
-    prisma.reference.create({ data: { title: 'RDS Multi-AZ Deployments', url: 'https://aws.amazon.com/rds/features/multi-az/', source: 'AWS', category: 'Database', accessDate: '2026-09-29', weekId: w5, description: 'RDS Multi-AZ high availability documentation' } }),
-    prisma.reference.create({ data: { title: 'IAM Best Practices', url: 'https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html', source: 'AWS Documentation', category: 'Security', accessDate: '2026-10-06', weekId: w6, description: 'AWS IAM security best practices guide' } }),
-    prisma.reference.create({ data: { title: 'AWS KMS Developer Guide', url: 'https://docs.aws.amazon.com/kms/latest/developerguide/', source: 'AWS Documentation', category: 'Security', accessDate: '2026-09-15', weekId: w7, description: 'KMS key management and encryption guide' } }),
-    prisma.reference.create({ data: { title: 'AWS Security Workshops', url: 'https://workshops.aws/categories/Security', source: 'AWS Workshops', category: 'Security', accessDate: '2026-10-07', weekId: w6, description: 'Hands-on security workshops collection' } }),
+  // ─── Week 8 Worklogs ────────────────────────────────────────────────
+  const w8 = weeks[8].id
+  const w8Logs = await Promise.all([
+    prisma.worklog.create({
+      data: {
+        weekId: w8, projectId: projects[1].id,
+        date: '2026-11-02', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Configured GitHub Actions workflow automating build and unit test execution',
+        description: 'Thiết lập workflow GitHub Actions tự động build và kiểm thử mã nguồn',
+        result: 'Thiết lập workflow GitHub Actions tự động build và kiểm thử mã nguồn - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
+      },
+    }),
+    prisma.worklog.create({
+      data: {
+        weekId: w8, projectId: projects[1].id,
+        date: '2026-11-03', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Styled custom Nutrition Facts visual components using Tailwind CSS utility tokens',
+        description: 'Triển khai giao diện nhãn dinh dưỡng (Nutrition Facts) với Tailwind CSS',
+        result: 'Triển khai giao diện nhãn dinh dưỡng (Nutrition Facts) với Tailwind CSS - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
+      },
+    }),
+    prisma.worklog.create({
+      data: {
+        weekId: w8, projectId: projects[1].id,
+        date: '2026-11-04', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Audited WCAG accessibility contrast ratios and responsive mobile layouts',
+        description: 'Kiểm tra khả năng tiếp cận (Accessibility WCAG) và hỗ trợ hiển thị mobile',
+        result: 'Kiểm tra khả năng tiếp cận (Accessibility WCAG) và hỗ trợ hiển thị mobile - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
+      },
+    }),
+    prisma.worklog.create({
+      data: {
+        weekId: w8, projectId: projects[1].id,
+        date: '2026-11-05', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Built reusable product cards enforcing fail-closed nutrition data handling',
+        description: 'Xây dựng các component hiển thị dinh dưỡng với cơ chế bảo vệ fail-closed',
+        result: 'Xây dựng các component hiển thị dinh dưỡng với cơ chế bảo vệ fail-closed - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
+      },
+    }),
+    prisma.worklog.create({
+      data: {
+        weekId: w8, projectId: projects[1].id,
+        date: '2026-11-06', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Completed end-to-end user journeys for catalog browsing, cart, and checkout',
+        description: 'Hoàn thiện luồng duyệt sản phẩm, thêm vào giỏ và đặt hàng phía người dùng',
+        result: 'Hoàn thiện luồng duyệt sản phẩm, thêm vào giỏ và đặt hàng phía người dùng - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
+      },
+    }),
   ])
+  await prisma.reference.create({
+    data: {
+      title: 'GitHub Actions CI', url: 'https://docs.github.com/actions',
+      source: 'AWS Documentation', category: 'Cloud Computing',
+      accessDate: '02/11/2026', weekId: w8, worklogId: w8Logs[0].id,
+      description: 'Quy trình CI/CD và Giao diện người dùng',
+    },
+  })
 
-  console.log('\n🎉 Seed completed successfully!')
-  console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━')
+  // ─── Week 9 Worklogs ────────────────────────────────────────────────
+  const w9 = weeks[9].id
+  const w9Logs = await Promise.all([
+    prisma.worklog.create({
+      data: {
+        weekId: w9, projectId: projects[1].id,
+        date: '2026-11-09', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Harvested and seeded authentic food nutrition datasets from USDA API',
+        description: 'Thu thập và import bộ dữ liệu thực phẩm chuẩn từ USDA FoodData Central',
+        result: 'Thu thập và import bộ dữ liệu thực phẩm chuẩn từ USDA FoodData Central - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
+      },
+    }),
+    prisma.worklog.create({
+      data: {
+        weekId: w9, projectId: projects[1].id,
+        date: '2026-11-10', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Structured reusable Terraform modules following Infrastructure-as-Code standards',
+        description: 'Xây dựng cấu trúc module Terraform để quản lý hạ tầng đám mây dạng mã',
+        result: 'Xây dựng cấu trúc module Terraform để quản lý hạ tầng đám mây dạng mã - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
+      },
+    }),
+    prisma.worklog.create({
+      data: {
+        weekId: w9, projectId: projects[1].id,
+        date: '2026-11-11', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Declared Terraform modules for VPC, Multi-AZ RDS, ECS Fargate, and CloudFront',
+        description: 'Khai báo mã Terraform cho VPC, RDS Multi-AZ, ECS Fargate và CloudFront',
+        result: 'Khai báo mã Terraform cho VPC, RDS Multi-AZ, ECS Fargate và CloudFront - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
+      },
+    }),
+    prisma.worklog.create({
+      data: {
+        weekId: w9, projectId: projects[1].id,
+        date: '2026-11-12', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Automated deployment to AWS via GitHub Actions using passwordless OIDC',
+        description: 'Triển khai ứng dụng lên AWS qua GitHub Actions sử dụng xác thực OIDC',
+        result: 'Triển khai ứng dụng lên AWS qua GitHub Actions sử dụng xác thực OIDC - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
+      },
+    }),
+    prisma.worklog.create({
+      data: {
+        weekId: w9, projectId: projects[1].id,
+        date: '2026-11-13', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Configured Bedrock Guardrails safety filters and set CloudWatch SNS alerting',
+        description: 'Thiết lập rào chắn Bedrock Guardrails và kích hoạt CloudWatch Alarms gửi SNS',
+        result: 'Thiết lập rào chắn Bedrock Guardrails và kích hoạt CloudWatch Alarms gửi SNS - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
+      },
+    }),
+  ])
+  await prisma.reference.create({
+    data: {
+      title: 'USDA FoodData API', url: 'https://fdc.nal.usda.gov/api-guide',
+      source: 'AWS Documentation', category: 'Cloud Computing',
+      accessDate: '09/11/2026', weekId: w9, worklogId: w9Logs[0].id,
+      description: 'Dữ liệu và Triển khai AWS với Terraform',
+    },
+  })
+
+  // ─── Week 10 Worklogs ────────────────────────────────────────────────
+  const w10 = weeks[10].id
+  const w10Logs = await Promise.all([
+    prisma.worklog.create({
+      data: {
+        weekId: w10, projectId: projects[1].id,
+        date: '2026-11-16', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Finalized 152-product catalog and connected VNPAY payment gateway sandbox',
+        description: 'Hoàn thiện dữ liệu 152 sản phẩm và tích hợp cổng thanh toán VNPAY sandbox',
+        result: 'Hoàn thiện dữ liệu 152 sản phẩm và tích hợp cổng thanh toán VNPAY sandbox - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
+      },
+    }),
+    prisma.worklog.create({
+      data: {
+        weekId: w10, projectId: projects[1].id,
+        date: '2026-11-17', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Polished nutritional metric cards and allergen warning badges on UI',
+        description: 'Tối ưu hóa giao diện hiển thị chi tiết chỉ số dinh dưỡng và cảnh báo dị ứng',
+        result: 'Tối ưu hóa giao diện hiển thị chi tiết chỉ số dinh dưỡng và cảnh báo dị ứng - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
+      },
+    }),
+    prisma.worklog.create({
+      data: {
+        weekId: w10, projectId: projects[1].id,
+        date: '2026-11-18', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Integrated Bedrock Nova 2 Lite (Tokyo region) with Spring Boot service layer',
+        description: 'Tích hợp mô hình Bedrock Nova 2 Lite (vùng Tokyo) vào backend Spring Boot',
+        result: 'Tích hợp mô hình Bedrock Nova 2 Lite (vùng Tokyo) vào backend Spring Boot - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
+      },
+    }),
+    prisma.worklog.create({
+      data: {
+        weekId: w10, projectId: projects[1].id,
+        date: '2026-11-19', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Scripted automated end-to-end verification workflows using Playwright framework',
+        description: 'Viết kịch bản kiểm thử tự động toàn trình (E2E testing) bằng công cụ Playwright',
+        result: 'Viết kịch bản kiểm thử tự động toàn trình (E2E testing) bằng công cụ Playwright - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
+      },
+    }),
+    prisma.worklog.create({
+      data: {
+        weekId: w10, projectId: projects[1].id,
+        date: '2026-11-20', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Audited operational access logs via CloudTrail and ALB access log storage',
+        description: 'Kiểm tra nhật ký truy cập qua CloudTrail và thiết lập giám sát ALB access log',
+        result: 'Kiểm tra nhật ký truy cập qua CloudTrail và thiết lập giám sát ALB access log - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
+      },
+    }),
+  ])
+  await prisma.reference.create({
+    data: {
+      title: 'VNPAY Integration Docs', url: 'https://sandbox.vnpayment.vn/apis/docs/gioi-thieu/',
+      source: 'AWS Documentation', category: 'Cloud Computing',
+      accessDate: '16/11/2026', weekId: w10, worklogId: w10Logs[0].id,
+      description: 'Hoàn thiện Tính năng và Xác minh',
+    },
+  })
+
+  // ─── Week 11 Worklogs ────────────────────────────────────────────────
+  const w11 = weeks[11].id
+  const w11Logs = await Promise.all([
+    prisma.worklog.create({
+      data: {
+        weekId: w11, projectId: projects[2].id,
+        date: '2026-11-23', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Executed simulated Multi-AZ failover drill on RDS PostgreSQL and ECS tasks',
+        description: 'Diễn tập kịch bản chuyển vùng dự phòng (Failover) trên cụm RDS Multi-AZ',
+        result: 'Diễn tập kịch bản chuyển vùng dự phòng (Failover) trên cụm RDS Multi-AZ - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
+      },
+    }),
+    prisma.worklog.create({
+      data: {
+        weekId: w11, projectId: projects[2].id,
+        date: '2026-11-24', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Modeled system operational cost projections using AWS Pricing Calculator',
+        description: 'Sử dụng AWS Pricing Calculator lập bảng dự toán chi phí vận hành chi tiết',
+        result: 'Sử dụng AWS Pricing Calculator lập bảng dự toán chi phí vận hành chi tiết - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
+      },
+    }),
+    prisma.worklog.create({
+      data: {
+        weekId: w11, projectId: projects[2].id,
+        date: '2026-11-25', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Configured AWS Budgets alerts and validated VNPAY IPN webhook persistence',
+        description: 'Thiết lập hạn mức cảnh báo ngân sách AWS Budgets và kiểm thử luồng IPN thanh toán',
+        result: 'Thiết lập hạn mức cảnh báo ngân sách AWS Budgets và kiểm thử luồng IPN thanh toán - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
+      },
+    }),
+    prisma.worklog.create({
+      data: {
+        weekId: w11, projectId: projects[2].id,
+        date: '2026-11-26', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Executed automated safety evaluation testing AI guardrail boundary conditions',
+        description: 'Chạy bộ kiểm thử tự động đánh giá độ chính xác và an toàn của tính năng AI',
+        result: 'Chạy bộ kiểm thử tự động đánh giá độ chính xác và an toàn của tính năng AI - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
+      },
+    }),
+    prisma.worklog.create({
+      data: {
+        weekId: w11, projectId: projects[2].id,
+        date: '2026-11-27', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Audited cloud infrastructure resources, eliminating unneeded capacity waste',
+        description: 'Rà soát tài nguyên hệ thống, tối ưu hóa các thành phần tiêu tốn chi phí',
+        result: 'Rà soát tài nguyên hệ thống, tối ưu hóa các thành phần tiêu tốn chi phí - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
+      },
+    }),
+  ])
+  await prisma.reference.create({
+    data: {
+      title: 'RDS Failover Testing', url: 'https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html',
+      source: 'AWS Documentation', category: 'Cloud Computing',
+      accessDate: '23/11/2026', weekId: w11, worklogId: w11Logs[0].id,
+      description: 'Chịu lỗi Multi-AZ, Chi phí và Budgets',
+    },
+  })
+
+  // ─── Week 12 Worklogs ────────────────────────────────────────────────
+  const w12 = weeks[12].id
+  const w12Logs = await Promise.all([
+    prisma.worklog.create({
+      data: {
+        weekId: w12, projectId: projects[2].id,
+        date: '2026-11-30', startTime: '08:30', endTime: '17:30', duration: 8,
+        title: 'Reviewed, completed, and submitted the entire 12-week internship report',
+        description: 'Rà soát và hoàn thiện toàn bộ báo cáo thực tập 12 tuần và nộp',
+        result: 'Rà soát và hoàn thiện toàn bộ báo cáo thực tập 12 tuần và nộp - Đạt chuẩn 100%.',
+        status: 'COMPLETED', category: 'DEVELOPMENT',
+      },
+    }),
+    prisma.worklog.create({
+      data: {
+        weekId: w12, projectId: projects[2].id,
+        date: '2026-12-01', startTime: '', endTime: '', duration: 0,
+        title: '',
+        description: '',
+        result: '',
+        status: 'COMPLETED', category: 'OTHER',
+      },
+    }),
+    prisma.worklog.create({
+      data: {
+        weekId: w12, projectId: projects[2].id,
+        date: '2026-12-02', startTime: '', endTime: '', duration: 0,
+        title: '',
+        description: '',
+        result: '',
+        status: 'COMPLETED', category: 'OTHER',
+      },
+    }),
+    prisma.worklog.create({
+      data: {
+        weekId: w12, projectId: projects[2].id,
+        date: '2026-12-03', startTime: '', endTime: '', duration: 0,
+        title: '',
+        description: '',
+        result: '',
+        status: 'COMPLETED', category: 'OTHER',
+      },
+    }),
+    prisma.worklog.create({
+      data: {
+        weekId: w12, projectId: projects[2].id,
+        date: '2026-12-04', startTime: '', endTime: '', duration: 0,
+        title: '',
+        description: '',
+        result: '',
+        status: 'COMPLETED', category: 'OTHER',
+      },
+    }),
+  ])
+  await prisma.reference.create({
+    data: {
+      title: 'FCAJ Report Standards', url: 'https://hcm-rules.awsfcaj.com/project',
+      source: 'AWS Documentation', category: 'Cloud Computing',
+      accessDate: '30/11/2026', weekId: w12, worklogId: w12Logs[0].id,
+      description: 'Tổng kết và Nộp Báo cáo Thực tập',
+    },
+  })
+
+  console.log('\n🎉 Seed completed successfully with unique worklog!')
   console.log(`👤 User: ${user.fullName}`)
-  console.log(`📅 12 weeks created`)
-  console.log(`📝 Worklogs: Weeks 1-7 populated`)
-  console.log(`📚 References: 15+ added`)
-  console.log(`🗂️  Projects: 4 created`)
-  console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━')
+  console.log(`📅 12 weeks with 60 customized daily worklogs created`)
 }
 
 main()

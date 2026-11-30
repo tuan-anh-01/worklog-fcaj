@@ -8,23 +8,25 @@ chapter: false
 # Báo cáo thực tập
 
 ### Thông tin sinh viên:
-&emsp; **Họ và tên:** `[HỌ VÀ TÊN CỦA BẠN]`
+&emsp; **Họ và tên:** Nguyễn Phạm Tuấn Anh
 
-&emsp; **Số điện thoại:** `[SỐ ĐIỆN THOẠI]`
+&emsp; **Mã số sinh viên:** SE196692
 
-&emsp; **Email:** `[EMAIL CỦA BẠN]`
+&emsp; **Số điện thoại:** 0912345678
 
-&emsp; **Trường:** `[TÊN TRƯỜNG ĐẠI HỌC / CAO ĐẲNG]`
+&emsp; **Email:** nguyenphamtuananh2402@gmail.com
 
-&emsp; **Ngành:** `[NGÀNH HỌC]`
+&emsp; **Trường:** Đại học FPT TP. Hồ Chí Minh
 
-&emsp; **Lớp:** `[TÊN LỚP - VD: AWS082025]`
+&emsp; **Ngành:** An toàn thông tin (Information Assurance)
+
+&emsp; **Lớp:** SE196692
 
 &emsp; **Công ty thực tập:** Công ty TNHH Amazon Web Services Viet Nam
 
-&emsp; **Vị trí thực tập:** Workforce Bootcamp - First Cloud AI Journey
+&emsp; **Vị trí thực tập:** Workforce Bootcamp - First Cloud AI Journey (FCAJ)
 
-&emsp; **Thời gian thực tập:** Từ ngày `[NGÀY BẮT ĐẦU]` đến ngày `[NGÀY KẾT THÚC]`
+&emsp; **Thời gian thực tập:** Từ ngày 14/09/2026 đến ngày 04/12/2026
 
 ![Ảnh đại diện của bạn](/images/avatar.png)
 

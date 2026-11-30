@@ -3,6 +3,7 @@ import { Outlet } from 'react-router-dom'
 import { cn } from '@/lib/utils'
 import Sidebar from './Sidebar'
 import Header from './Header'
+import ErrorBoundary from '@/components/ui/ErrorBoundary'
 import { useAppStore } from '@/store'
 
 export default function Layout() {
@@ -20,7 +21,9 @@ export default function Layout() {
       <div className="main-content">
         <Header />
         <main className="page-content animate-fade-in">
-          <Outlet />
+          <ErrorBoundary>
+            <Outlet />
+          </ErrorBoundary>
         </main>
       </div>
     </div>

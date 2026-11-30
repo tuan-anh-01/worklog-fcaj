@@ -1,22 +1,22 @@
 import { useState, useEffect } from 'react'
+import ReportNavigation from '@/components/ui/ReportNavigation'
 import { Link } from 'react-router-dom'
-import { CheckCircle2, Clock, BookMarked, ChevronRight } from 'lucide-react'
+import { CheckCircle2, Clock, BookMarked, ChevronRight, Calendar, Sparkles, Filter } from 'lucide-react'
 import { weekApi } from '@/services/api'
 import { useTranslation } from '@/i18n/useTranslation'
 import { cn } from '@/lib/utils'
 import { formatDate, formatDuration } from '@/utils/date.utils'
 import type { Week } from '@/types'
+import ReportSectionHeader from '@/components/ui/ReportSectionHeader'
+import ProgressRing from '@/components/ui/ProgressRing'
+import StatusBadge from '@/components/ui/StatusBadge'
 
 export default function WeeklyWorklog() {
   const { t, language } = useTranslation()
+  const isVi = language === 'vi'
   const [weeks, setWeeks] = useState<Week[]>([])
   const [loading, setLoading] = useState(true)
-
-  const STATUS_CONFIG = {
-    COMPLETED: { label: t.statusLabels.COMPLETED, cls: 'badge-completed', dot: 'bg-emerald-500' },
-    IN_PROGRESS: { label: t.statusLabels.IN_PROGRESS, cls: 'badge-in-progress', dot: 'bg-blue-500' },
-    NOT_STARTED: { label: t.statusLabels.NOT_STARTED, cls: 'badge-not-started', dot: 'bg-gray-400' },
-  }
+  const [filterStatus, setFilterStatus] = useState<'ALL' | 'COMPLETED' | 'IN_PROGRESS' | 'NOT_STARTED'>('ALL')
 
   useEffect(() => {
     weekApi.getAll()
@@ -26,45 +26,176 @@ export default function WeeklyWorklog() {
   }, [])
 
   const completedWeeks = weeks.filter(w => w.status === 'COMPLETED').length
-  const totalHours = weeks.reduce((sum, w) => sum + w.totalHours, 0)
+  const inProgressWeeks = weeks.filter(w => w.status === 'IN_PROGRESS').length
+  const notStartedWeeks = weeks.filter(w => w.status === 'NOT_STARTED').length
+  const totalHours = weeks.reduce((sum, w) => sum + (w.totalHours || 0), 0)
+  const avgHoursPerWeek = weeks.length > 0 ? (totalHours / 12).toFixed(1) : '0'
 
-  if (loading) return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-      {Array.from({ length: 12 }).map((_, i) => (
-        <div key={i} className="h-48 bg-muted rounded-xl animate-pulse" />
-      ))}
-    </div>
-  )
+  const filteredWeeks = weeks.filter(w => {
+    if (filterStatus === 'ALL') return true
+    return w.status === filterStatus
+  })
+
+  if (loading) {
+    return (
+      <div className="space-y-6 max-w-5xl mx-auto animate-pulse">
+        <div className="h-16 bg-muted/60 rounded-2xl" />
+        <div className="h-44 bg-muted/60 rounded-2xl" />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <div key={i} className="h-56 bg-muted/60 rounded-2xl" />
+          ))}
+        </div>
+      </div>
+    )
+  }
 
   return (
-    <div className="space-y-6 animate-fade-in">
-      <div className="page-header">
-        <h1 className="page-title">{t.weeklyWorklog.title}</h1>
-        <p className="page-subtitle">{t.weeklyWorklog.subtitle}</p>
+    <div className="space-y-6 animate-fade-in max-w-5xl mx-auto pb-12">
+      {/* ── Standard Section Header ───────────────────────────────── */}
+      <ReportSectionHeader
+        sectionNumber="1"
+        title={isVi ? '1. Nhật Ký Công Việc 12 Tuần' : '1. 12-Week Worklog'}
+        subtitle={
+          isVi
+            ? 'Theo dõi chi tiết tiến độ công việc, mục tiêu hàng tuần và kết quả đạt được trong suốt 3 tháng thực tập.'
+            : 'Detailed log of weekly goals, daily tasks completed, and achievements across 3 months of internship.'
+        }
+      />
+
+
+      {/* ── Mini Dashboard: Progress Ring + Stats + 12-Week Heatmap ── */}
+      <div className="bg-card border border-border/80 rounded-2xl p-6 shadow-xs relative overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          {/* Progress Ring Widget */}
+          <div className="lg:col-span-4 flex items-center justify-center sm:justify-start gap-5 border-b lg:border-b-0 lg:border-r border-border/70 pb-5 lg:pb-0 lg:pr-6">
+            <ProgressRing
+              current={completedWeeks}
+              total={12}
+              size={105}
+              strokeWidth={9}
+              label={`${completedWeeks}/12`}
+              sublabel={isVi ? 'Tuần Xong' : 'Weeks'}
+            />
+            <div className="space-y-1">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-primary">
+                {isVi ? 'Tiến độ toàn khóa' : 'Internship Progress'}
+              </span>
+              <h3 className="text-2xl font-black text-foreground">
+                {Math.round((completedWeeks / 12) * 100)}%
+              </h3>
+              <p className="text-xs text-muted-foreground">
+                {isVi
+                  ? `${completedWeeks} tuần đạt chuẩn, ${inProgressWeeks} đang làm`
+                  : `${completedWeeks} completed, ${inProgressWeeks} active`}
+              </p>
+            </div>
+          </div>
+
+          {/* Quick Metrics */}
+          <div className="lg:col-span-8 flex flex-col justify-between gap-5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div className="p-3 rounded-xl bg-muted/40 border border-border/60">
+                <p className="text-[11px] font-semibold text-muted-foreground uppercase">{isVi ? 'Tổng thời lượng' : 'Total Hours'}</p>
+                <p className="text-lg font-bold text-foreground mt-0.5">{formatDuration(totalHours)}</p>
+              </div>
+              <div className="p-3 rounded-xl bg-muted/40 border border-border/60">
+                <p className="text-[11px] font-semibold text-muted-foreground uppercase">{isVi ? 'Trung bình / tuần' : 'Avg Hours/Wk'}</p>
+                <p className="text-lg font-bold text-primary mt-0.5">{avgHoursPerWeek}h</p>
+              </div>
+              <div className="p-3 rounded-xl bg-muted/40 border border-border/60 col-span-2 sm:col-span-1">
+                <p className="text-[11px] font-semibold text-muted-foreground uppercase">{isVi ? 'Tổng số Task' : 'Total Tasks'}</p>
+                <p className="text-lg font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">
+                  {weeks.reduce((acc, w) => acc + (w._count?.worklogs || 0), 0)}
+                </p>
+              </div>
+            </div>
+
+            {/* 12-Week Interactive Heatmap / Timeline Strip */}
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-semibold text-muted-foreground">
+                  {isVi ? 'Ma trận tiến độ 12 tuần:' : '12-Week Progress Heatmap:'}
+                </span>
+                <span className="text-[11px] text-muted-foreground">
+                  {completedWeeks} / 12
+                </span>
+              </div>
+              <div className="grid grid-cols-6 sm:grid-cols-12 gap-1.5">
+                {weeks.map((w) => {
+                  const isDone = w.status === 'COMPLETED'
+                  const isDoing = w.status === 'IN_PROGRESS'
+                  return (
+                    <Link
+                      key={w.id}
+                      to={`/weeks/${w.id}`}
+                      className={cn(
+                        'h-9 rounded-lg border text-xs font-bold flex flex-col items-center justify-center transition-all duration-150 hover:scale-105 shadow-2xs',
+                        isDone && 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/25',
+                        isDoing && 'bg-primary/15 text-primary border-primary/30 hover:bg-primary/25 ring-1 ring-primary/20',
+                        !isDone && !isDoing && 'bg-muted/40 text-muted-foreground border-border/60 hover:bg-muted'
+                      )}
+                      title={`Tuần ${w.weekNumber}: ${w.status}`}
+                    >
+                      <span>W{w.weekNumber}</span>
+                    </Link>
+                  )
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
-      {/* Summary */}
-      <div className="grid grid-cols-3 gap-4">
-        <div className="stat-card text-center">
-          <p className="text-2xl font-bold text-foreground">{completedWeeks} / 12</p>
-          <p className="text-xs text-muted-foreground mt-1">{t.weeklyWorklog.completedWeeks}</p>
+      {/* ── Filters & Search ──────────────────────────────────────── */}
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <div className="flex items-center gap-1.5 bg-muted/50 p-1 rounded-xl border border-border/70 text-xs">
+          <button
+            type="button"
+            onClick={() => setFilterStatus('ALL')}
+            className={cn(
+              'px-3 py-1.5 rounded-lg font-semibold transition-all',
+              filterStatus === 'ALL'
+                ? 'bg-card text-foreground shadow-2xs'
+                : 'text-muted-foreground hover:text-foreground'
+            )}
+          >
+            {isVi ? `Tất cả (${weeks.length})` : `All (${weeks.length})`}
+          </button>
+          <button
+            type="button"
+            onClick={() => setFilterStatus('COMPLETED')}
+            className={cn(
+              'px-3 py-1.5 rounded-lg font-semibold transition-all',
+              filterStatus === 'COMPLETED'
+                ? 'bg-card text-emerald-600 dark:text-emerald-400 shadow-2xs'
+                : 'text-muted-foreground hover:text-foreground'
+            )}
+          >
+            {isVi ? `Đã hoàn thành (${completedWeeks})` : `Completed (${completedWeeks})`}
+          </button>
+          <button
+            type="button"
+            onClick={() => setFilterStatus('IN_PROGRESS')}
+            className={cn(
+              'px-3 py-1.5 rounded-lg font-semibold transition-all',
+              filterStatus === 'IN_PROGRESS'
+                ? 'bg-card text-blue-600 dark:text-blue-400 shadow-2xs'
+                : 'text-muted-foreground hover:text-foreground'
+            )}
+          >
+            {isVi ? `Đang làm (${inProgressWeeks})` : `In Progress (${inProgressWeeks})`}
+          </button>
         </div>
-        <div className="stat-card text-center">
-          <p className="text-2xl font-bold text-foreground">{formatDuration(totalHours)}</p>
-          <p className="text-xs text-muted-foreground mt-1">{t.weeklyWorklog.totalHours}</p>
-        </div>
-        <div className="stat-card text-center">
-          <p className="text-2xl font-bold text-foreground">
-            {Math.round((completedWeeks / 12) * 100)}%
-          </p>
-          <p className="text-xs text-muted-foreground mt-1">{t.weeklyWorklog.overallProgress}</p>
-        </div>
+
+        <span className="text-xs text-muted-foreground font-medium">
+          {isVi ? `Hiển thị ${filteredWeeks.length} tuần` : `Showing ${filteredWeeks.length} weeks`}
+        </span>
       </div>
 
-      {/* 12-Week Grid */}
+      {/* ── 12-Week Grid ─────────────────────────────────────────── */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {weeks.map((week) => {
-          const cfg = STATUS_CONFIG[week.status as keyof typeof STATUS_CONFIG] || STATUS_CONFIG.NOT_STARTED
+        {filteredWeeks.map((week) => {
           const summaryText = language === 'vi'
             ? (week.summaryVietnamese || week.summaryEnglish)
             : (week.summaryEnglish || week.summaryVietnamese)
@@ -73,77 +204,89 @@ export default function WeeklyWorklog() {
             <Link
               key={week.id}
               to={`/weeks/${week.id}`}
-              className="section-card hover:shadow-soft transition-all duration-200 hover:-translate-y-0.5 group"
+              className="bg-card rounded-2xl border border-border/80 p-5 shadow-xs hover:shadow-soft transition-all duration-200 hover:-translate-y-0.5 group flex flex-col justify-between"
             >
-              <div className="flex items-start justify-between mb-3">
-                <div className="flex items-center gap-3">
-                  <div className={cn(
-                    'w-10 h-10 rounded-xl flex items-center justify-center font-bold text-sm',
-                    week.status === 'COMPLETED' && 'bg-emerald-50 text-emerald-700',
-                    week.status === 'IN_PROGRESS' && 'bg-blue-50 text-blue-700',
-                    week.status === 'NOT_STARTED' && 'bg-gray-100 text-gray-500'
-                  )}>
-                    {week.weekNumber}
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-foreground">{language === 'vi' ? 'Tuần' : 'Week'} {week.weekNumber}</h3>
-                    <p className="text-xs text-muted-foreground">
-                      {formatDate(week.startDate, 'MMM dd')} – {formatDate(week.endDate, 'MMM dd')}
-                    </p>
-                  </div>
-                </div>
-                <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
-              </div>
-
-              {/* Status badge */}
-              <div className="flex items-center gap-1.5 mb-3">
-                <span className={cn('px-2 py-0.5 rounded-full text-xs font-medium border inline-flex items-center gap-1', cfg.cls)}>
-                  <span className={cn('w-1.5 h-1.5 rounded-full', cfg.dot)} />
-                  {cfg.label}
-                </span>
-              </div>
-
-              {/* Stats row */}
-              <div className="flex items-center gap-4 text-xs text-muted-foreground mb-3">
-                <span className="flex items-center gap-1">
-                  <Clock className="w-3 h-3" />
-                  {formatDuration(week.totalHours)}
-                </span>
-                <span className="flex items-center gap-1">
-                  <CheckCircle2 className="w-3 h-3" />
-                  {week._count?.worklogs || 0} {language === 'vi' ? 'nhật ký' : 'worklogs'}
-                </span>
-                <span className="flex items-center gap-1">
-                  <BookMarked className="w-3 h-3" />
-                  {week._count?.references || 0} {language === 'vi' ? 'tài liệu' : 'refs'}
-                </span>
-              </div>
-
-              {/* Progress */}
               <div>
-                <div className="flex justify-between text-xs mb-1">
-                  <span className="text-muted-foreground">{t.weeklyWorklog.progress}</span>
-                  <span className="font-medium">{week.progress}%</span>
+                {/* Header: Week number & Status */}
+                <div className="flex items-start justify-between gap-3 mb-3">
+                  <div className="flex items-center gap-3">
+                    <div
+                      className={cn(
+                        'w-10 h-10 rounded-xl flex items-center justify-center font-black text-sm border',
+                        week.status === 'COMPLETED' && 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20',
+                        week.status === 'IN_PROGRESS' && 'bg-primary/10 text-primary border-primary/20',
+                        week.status === 'NOT_STARTED' && 'bg-muted text-muted-foreground border-border/60'
+                      )}
+                    >
+                      {week.weekNumber}
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-sm text-foreground group-hover:text-primary transition-colors">
+                        {isVi ? `Tuần ${week.weekNumber}` : `Week ${week.weekNumber}`}
+                      </h4>
+                      <p className="text-[11px] text-muted-foreground">
+                        {formatDate(week.startDate, 'MMM dd')} – {formatDate(week.endDate, 'MMM dd')}
+                      </p>
+                    </div>
+                  </div>
+
+                  <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all shrink-0 mt-1" />
                 </div>
-                <div className="progress-bar">
-                  <div className="progress-fill" style={{ width: `${week.progress}%` }} />
+
+                {/* Status Badge */}
+                <div className="mb-3">
+                  <StatusBadge status={week.status} isVi={isVi} size="sm" />
                 </div>
+
+                {/* Summary snippet */}
+                {summaryText ? (
+                  <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed mb-4">
+                    {summaryText}
+                  </p>
+                ) : (
+                  <p className="text-xs text-muted-foreground/60 italic mb-4">
+                    {isVi ? 'Chưa có tóm tắt tuần...' : 'No weekly summary recorded...'}
+                  </p>
+                )}
               </div>
 
-              {/* Summary preview */}
-              {summaryText && (
-                <p className="text-xs text-muted-foreground mt-3 line-clamp-2">
-                  {summaryText}
-                </p>
-              )}
+              {/* Footer: Progress bar and metrics */}
+              <div className="pt-3 border-t border-border/60 space-y-2 text-xs text-muted-foreground">
+                <div className="flex justify-between items-center text-[11px]">
+                  <span>{t.weeklyWorklog.progress}</span>
+                  <span className="font-bold text-foreground">{week.progress}%</span>
+                </div>
+                <div className="h-1.5 rounded-full bg-muted overflow-hidden">
+                  <div
+                    className={cn(
+                      'h-full rounded-full transition-all duration-300',
+                      week.status === 'COMPLETED' ? 'bg-emerald-500' : 'bg-primary'
+                    )}
+                    style={{ width: `${week.progress}%` }}
+                  />
+                </div>
 
-              {week.status === 'NOT_STARTED' && (
-                <p className="text-xs text-muted-foreground mt-3 italic">{language === 'vi' ? 'Chưa có nhật ký cho tuần này.' : 'No worklogs yet for this week.'}</p>
-              )}
+                <div className="flex items-center justify-between text-[11px] pt-1 text-muted-foreground">
+                  <span className="inline-flex items-center gap-1">
+                    <Clock className="w-3 h-3 text-primary" />
+                    <span>{formatDuration(week.totalHours)}</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <CheckCircle2 className="w-3 h-3 text-emerald-500" />
+                    <span>{week._count?.worklogs || 0} {isVi ? 'nhật ký' : 'logs'}</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <BookMarked className="w-3 h-3 text-amber-500" />
+                    <span>{week._count?.references || 0} {isVi ? 'tài liệu' : 'refs'}</span>
+                  </span>
+                </div>
+              </div>
             </Link>
           )
         })}
       </div>
+      {/* ── Report Page Prev/Next Navigation ── */}
+      <ReportNavigation />
     </div>
   )
 }

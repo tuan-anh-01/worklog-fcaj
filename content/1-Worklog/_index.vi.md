@@ -1,40 +1,34 @@
 ---
 title: "Nhật ký công việc"
-date: 2024-01-01
+date: 2026-09-14
 weight: 1
 chapter: false
 pre: " <b> 1. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
+# Nhật Ký Công Việc Thực Tập (Worklog 12 Tuần)
 
-**Trong trang này** bạn sẽ cần giới thiệu worklog của bạn **như thế nào**? Bạn hoàn thành chương trình trong vòng **bao nhiêu tuần**? Bạn **đã làm gì** trong các tuần đó?
+Nhật ký công việc ghi lại toàn bộ lộ trình học tập, nghiên cứu và triển khai dự án thực tế trong suốt 12 tuần thực tập tại **Amazon Web Services (AWS)** trong khuôn khổ chương trình **First Cloud AI Journey (FCAJ)**, từ ngày **14/09/2026** đến ngày **04/12/2026**.
 
+Lộ trình được cấu trúc thành 2 giai đoạn:
+* **Giai đoạn 1 (Tuần 1 – Tuần 6):** Nền tảng dịch vụ cốt lõi AWS, quản trị VPS Lightsail, mạng VPC, máy chủ EC2 & lưu trữ EBS, lưu trữ đối tượng S3, cơ sở dữ liệu DynamoDB và bảo mật IAM.
+* **Giai đoạn 2 (Tuần 7 – Tuần 12):** Thực chiến dự án **Nutrition E-Commerce**, hoàn thiện giao diện nhãn dinh dưỡng và CI/CD, chuẩn hóa hạ tầng dạng mã Terraform, tích hợp AI Amazon Bedrock, xây dựng Hands-on Workshop và bảo vệ đồ án tốt nghiệp.
 
-Thông thường và cũng là tiêu chuẩn, một worklog được thực hiện trong khoảng 3 tháng (trong suốt thời gian thực tập) với nội dung các tuần như sau:
+---
 
-**Tuần 1:** [Làm quen với AWS và các dịch vụ cơ bản trong AWS](1.1-week1/)
+### Danh mục nhật ký 12 tuần:
 
-**Tuần 2:** [Làm công việc A...](1.2-week2/)
-
-**Tuần 3:** [Làm công việc B...](1.3-week3/)
-
-**Tuần 4:** [Làm công việc C...](1.4-week4/)
-
-**Tuần 5:** [Làm công việc D...](1.5-week5/)
-
-**Tuần 6:** [Làm công việc E...](1.6-week6/)
-
-**Tuần 7:** [Làm công việc G...](1.7-week7/)
-
-**Tuần 8:** [Làm công việc H...](1.8-week8/)
-
-**Tuần 9:** [Làm công việc I...](1.9-week9/)
-
-**Tuần 10:** [Làm công việc L...](1.10-week10/)
-
-**Tuần 11:** [Làm công việc M...](1.11-week11/)
-
-**Tuần 12:** [Làm công việc N...](1.12-week12/)
+| Tuần | Chủ đề trọng tâm | Thời gian thực hiện | Trạng thái |
+| :---: | :--- | :---: | :---: |
+| **Tuần 1** | [Nền tảng AWS và AWS CLI](1.1-week1/) | 14/09/2026 – 18/09/2026 | Hoàn thành |
+| **Tuần 2** | [Quản trị VPS Amazon Lightsail & Bảo mật IAM](1.2-week2/) | 21/09/2026 – 25/09/2026 | Hoàn thành |
+| **Tuần 3** | [Amazon VPC, Mạng & Tham dự Sự kiện AWS AI Day](1.3-week3/) | 28/09/2026 – 02/10/2026 | Hoàn thành |
+| **Tuần 4** | [Amazon EC2 và Amazon EBS](1.4-week4/) | 05/10/2026 – 09/10/2026 | Hoàn thành |
+| **Tuần 5** | [Amazon S3 và Lưu Trữ Dữ Liệu](1.5-week5/) | 12/10/2026 – 16/10/2026 | Hoàn thành |
+| **Tuần 6** | [Amazon DynamoDB và Cơ Sở Dữ Liệu](1.6-week6/) | 19/10/2026 – 23/10/2026 | Hoàn thành |
+| **Tuần 7** | [Khởi tạo dự án và khung ứng dụng](1.7-week7/) | 26/10/2026 – 30/10/2026 | Hoàn thành |
+| **Tuần 8** | [Quy trình CI/CD và Giao diện người dùng](1.8-week8/) | 02/11/2026 – 06/11/2026 | Hoàn thành |
+| **Tuần 9** | [Dữ liệu và Triển khai AWS với Terraform](1.9-week9/) | 09/11/2026 – 13/11/2026 | Hoàn thành |
+| **Tuần 10** | [Hoàn thiện Tính năng và Xác minh](1.10-week10/) | 16/11/2026 – 20/11/2026 | Hoàn thành |
+| **Tuần 11** | [Chịu lỗi Multi-AZ, Chi phí và Budgets](1.11-week11/) | 23/11/2026 – 27/11/2026 | Hoàn thành |
+| **Tuần 12** | [Tổng kết, Nộp Báo cáo và Bảo vệ](1.12-week12/) | 30/11/2026 – 04/12/2026 | Hoàn thành |

@@ -1,59 +1,32 @@
 ---
-title: "Worklog Tuần 9"
-date: 2024-01-01
-weight: 1
-chapter: false
-pre: " <b> 1.9. </b> "
+title: "Nhật ký tuần 9"
+pre: "1.9."
+weight: 9
+status: "ready"
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+**Chủ đề:** Dữ liệu và Triển khai AWS với Terraform
+
+**Thời gian:** 09/11/2026 – 13/11/2026
 
 ### Mục tiêu tuần 9:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+- Nạp bộ dữ liệu dinh dưỡng thực tế từ USDA FoodData Central.
+- Tự động hóa triển khai hạ tầng đám mây AWS bằng Terraform.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Công việc thực hiện trong tuần:
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
+| --- | --- | --- | --- | --- |
+| Thứ Hai | Thu thập và import bộ dữ liệu thực phẩm chuẩn từ USDA FoodData Central | 09/11/2026 | 09/11/2026 | [USDA FoodData API](https://fdc.nal.usda.gov/api-guide) |
+| Thứ Ba | Xây dựng cấu trúc module Terraform để quản lý hạ tầng đám mây dạng mã | 10/11/2026 | 10/11/2026 | [Terraform Best Practices](https://developer.hashicorp.com/terraform/tutorials/aws) |
+| Thứ Tư | Khai báo mã Terraform cho VPC, RDS Multi-AZ, ECS Fargate và CloudFront | 11/11/2026 | 11/11/2026 | [Terraform AWS Provider](https://registry.terraform.io/providers/hashicorp/aws/latest/docs) |
+| Thứ Năm | Triển khai ứng dụng lên AWS qua GitHub Actions sử dụng xác thực OIDC | 12/11/2026 | 12/11/2026 | [GitHub Actions OIDC](https://docs.github.com/actions/security-for-github-actions/security-hardening-your-deployments/configuring-openid-connect-in-amazon-web-services) |
+| Thứ Sáu | Thiết lập rào chắn Bedrock Guardrails và kích hoạt CloudWatch Alarms gửi SNS | 13/11/2026 | 13/11/2026 | [Amazon CloudWatch Alarms](https://docs.aws.amazon.com/cloudwatch/) |
 
-### Kết quả đạt được tuần 9:
+### Kết quả tuần 9:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Catalog sở hữu kho dữ liệu thật với hơn 150 sản phẩm dinh dưỡng chính xác từ nguồn USDA.
+- Toàn bộ hạ tầng đám mây được quản lý tập trung bằng mã nguồn Terraform, tái tạo môi trường dễ dàng.
+- Quy trình deploy ứng dụng hoàn toàn tự động hóa qua OIDC, không để lộ bất kỳ Secret Key nào trong repo.
+- Hệ thống giám sát với 7 cảnh báo CloudWatch luôn túc trực, thông báo sự cố qua email kịp thời.

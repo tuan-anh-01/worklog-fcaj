@@ -7,28 +7,28 @@ chapter: false
 
 # Internship Report
 
-{{% notice info %}}
-📝 **Note:** Replace all `[PLACEHOLDER]` fields below with your own information.
-{{% /notice %}}
+
 
 ### Student Information:
-&emsp; **Full Name:** `[YOUR FULL NAME]`
+&emsp; **Full Name:** Nguyen Pham Tuan Anh
 
-&emsp; **Phone Number:** `[YOUR PHONE NUMBER]`
+&emsp; **Student ID:** SE196692
 
-&emsp; **Email:** `[YOUR EMAIL]`
+&emsp; **Phone Number:** 0912345678
 
-&emsp; **University:** `[YOUR UNIVERSITY NAME]`
+&emsp; **Email:** nguyenphamtuananh2402@gmail.com
 
-&emsp; **Major:** `[YOUR MAJOR]`
+&emsp; **University:** FPT University Ho Chi Minh City
 
-&emsp; **Class:** `[YOUR CLASS - e.g. AWS082025]`
+&emsp; **Major:** Information Assurance
+
+&emsp; **Class:** SE196692
 
 &emsp; **Internship Company:** Amazon Web Services Viet Nam Company Limited
 
-&emsp; **Internship Position:** Workforce Bootcamp - First Cloud AI Journey
+&emsp; **Internship Position:** Workforce Bootcamp - First Cloud AI Journey (FCAJ)
 
-&emsp; **Internship Duration:** From `[START DATE]` to `[END DATE]`
+&emsp; **Internship Duration:** From 14/09/2026 to 04/12/2026
 
 ![Your profile picture](/images/avatar.png)
 

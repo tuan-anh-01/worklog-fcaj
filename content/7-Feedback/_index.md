@@ -6,9 +6,7 @@ chapter: false
 pre: " <b> 7. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
+
 
 > Here, you can freely share your personal opinions about your experience participating in the First Cloud AI Journey program. This will help the FCAJ team improve any shortcomings based on the following aspects:
 
@@ -30,18 +28,20 @@ During the internship, I learned many new skills such as using project managemen
 The company culture is very positive: everyone respects each other, works seriously but still keeps things enjoyable. When there are urgent projects, everyone works together and supports one another regardless of their position. This made me feel like a real part of the team, even as an intern.
 
 **6. Internship Policies / Benefits**  
-The company provides an internship allowance and offers flexible working hours when needed. In addition, having the opportunity to join internal training sessions is a big plus.
+Generous AWS practice credit subsidies, internship in a modern office environment, comprehensive lab access, and high-value internal technology training workshops.
 
 ---
 
 ### Additional Questions
 - What did you find **most satisfying** during your internship?  
-- What do you think the company **should improve** for future interns?  
+- What was your **most valuable lesson and key takeaway** gained during the internship?  
 - If recommending to a friend, would you **suggest they intern here**? Why or why not?  
 
 ---
 
 ### Suggestions & Expectations
-- Do you have any suggestions to improve the internship experience?  
-- Would you like to continue this program in the future?  
-- Any other comments (free sharing):
+I genuinely hope the FCAJ program will continue to maintain and scale its practical, project-driven learning model. The hands-on deep-dives into Multi-AZ architecture, least-privilege IAM policies, Terraform infrastructure automation, and Generative AI integration (Bedrock Guardrails) provided invaluable real-world engineering experience that academic settings rarely offer.
+
+For future intern cohorts, I suggest incorporating guided architectural failure drills (Chaos Engineering and failover drills) alongside practical troubleshooting runbook sessions. This would further sharpen students' debugging agility, foster a deeper understanding of High Availability in production environments, and instill a disciplined FinOps cost-optimization mindset from day one.
+
+Personally, I hope to continue contributing to FCAJ as an alumnus mentor or community contributor, while actively pursuing my AWS Certified Solutions Architect certification to share knowledge and foster the growing AWS cloud community in Vietnam.

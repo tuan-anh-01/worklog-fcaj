@@ -1,127 +1,92 @@
-import { Bell, Plus, Globe } from 'lucide-react'
+import { Printer, ChevronRight } from 'lucide-react'
 import { useLocation, Link } from 'react-router-dom'
-import { useAppStore } from '@/store'
 import { useTranslation } from '@/i18n/useTranslation'
 import { cn } from '@/lib/utils'
-import { getGreeting, todayString, formatDate } from '@/utils/date.utils'
 
 export default function Header() {
-  const { profile, consistencyData } = useAppStore()
-  const { t, language, setLanguage } = useTranslation()
+  const { language, setLanguage } = useTranslation()
   const location = useLocation()
+  const isVi = language === 'vi'
 
-  const routeKeyMap: Record<string, keyof typeof t.nav> = {
-    '/dashboard': 'dashboard',
-    '/profile': 'profile',
-    '/worklogs': 'dailyWorklog',
-    '/weeks': 'weeklyWorklog',
-    '/calendar': 'calendar',
-    '/references': 'references',
-    '/projects': 'projects',
-    '/statistics': 'statistics',
-    '/report': 'report',
-    '/settings': 'settings',
+  // Map route to clean, concise breadcrumb title
+  const getBreadcrumb = () => {
+    const path = location.pathname
+    if (path.startsWith('/profile')) return isVi ? 'Thông tin sinh viên' : 'Student Profile'
+    if (path.startsWith('/weeks')) return isVi ? '1. Nhật ký thực tập' : '1. 12-Week Worklog'
+    if (path.startsWith('/proposal')) return isVi ? '2. Bản đề xuất dự án' : '2. Project Proposal'
+    if (path.startsWith('/blogs')) return isVi ? '3. Các bài viết kỹ thuật' : '3. Technical Blogs'
+    if (path.startsWith('/events')) return isVi ? '4. Sự kiện đã tham gia' : '4. Events Participated'
+    if (path.startsWith('/workshop')) return isVi ? '5. Bài thực hành Workshop' : '5. Hands-on Workshop'
+    if (path.startsWith('/self-evaluation')) return isVi ? '6. Tự đánh giá bản thân' : '6. Self-Assessment'
+    if (path.startsWith('/feedback')) return isVi ? '7. Chia sẻ & Góp ý' : '7. Sharing & Feedback'
+    if (path.startsWith('/report')) return isVi ? 'Báo cáo tổng hợp' : 'Print Full Report'
+    if (path.startsWith('/settings')) return isVi ? 'Cài đặt' : 'Settings'
+    return isVi ? 'Báo cáo thực tập' : 'Internship Report'
   }
 
-  const activeKey = Object.entries(routeKeyMap).find(([path]) =>
-    location.pathname.startsWith(path)
-  )?.[1] || 'dashboard'
-
-  const currentPage = t.nav[activeKey] || t.nav.dashboard
-  const showBell = consistencyData?.missingToday
-
-  const hour = new Date().getHours()
-  const greeting = language === 'vi'
-    ? (hour < 12 ? t.header.greetingMorning : hour < 18 ? t.header.greetingAfternoon : t.header.greetingEvening)
-    : getGreeting()
-
   return (
-    <header className="flex items-center justify-between h-16 px-6 bg-white border-b border-border shrink-0 sticky top-0 z-10">
-      {/* Left: Page title */}
-      <div>
-        <h1 className="text-base font-semibold text-foreground">{currentPage}</h1>
-        <p className="text-xs text-muted-foreground capitalize">
-          {language === 'vi'
-            ? formatDate(todayString(), 'EEEE, dd/MM/yyyy')
-            : formatDate(todayString(), 'EEEE, MMMM dd, yyyy')}
-        </p>
-      </div>
-
-      {/* Right: Actions */}
-      <div className="flex items-center gap-2.5">
-        {/* Language switcher pill */}
-        <div className="flex items-center bg-muted/60 p-0.5 rounded-lg border border-border text-xs">
-          <button
-            type="button"
-            onClick={() => setLanguage('vi')}
-            className={cn(
-              'px-2 py-1 rounded-md transition-all font-medium flex items-center gap-1',
-              language === 'vi'
-                ? 'bg-white shadow-sm text-primary font-bold'
-                : 'text-muted-foreground hover:text-foreground'
-            )}
-            title="Tiếng Việt"
+    <header className="bg-card border-b border-border shrink-0 sticky top-0 z-10 print:hidden shadow-2xs backdrop-blur-md">
+      <div className="flex items-center justify-between h-14 px-4 sm:px-6">
+        {/* ── Left: Breadcrumb Navigation ───────────── */}
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs sm:text-sm min-w-0">
+          <Link
+            to="/profile"
+            className="text-muted-foreground hover:text-foreground transition-colors font-medium shrink-0"
           >
-            <span>🇻🇳</span> VI
-          </button>
-          <button
-            type="button"
-            onClick={() => setLanguage('en')}
-            className={cn(
-              'px-2 py-1 rounded-md transition-all font-medium flex items-center gap-1',
-              language === 'en'
-                ? 'bg-white shadow-sm text-primary font-bold'
-                : 'text-muted-foreground hover:text-foreground'
-            )}
-            title="English"
-          >
-            <span>🇬🇧</span> EN
-          </button>
-        </div>
-
-        {/* Quick add worklog */}
-        <Link
-          to="/worklogs?new=true"
-          className={cn(
-            'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium',
-            'bg-primary text-white hover:bg-primary/90 transition-colors shadow-sm'
-          )}
-        >
-          <Plus className="w-3.5 h-3.5" />
-          <span className="hidden sm:inline">{t.header.addWorklog}</span>
-        </Link>
-
-        {/* Missing worklog bell */}
-        <button
-          className={cn(
-            'relative w-8 h-8 rounded-lg flex items-center justify-center',
-            'hover:bg-accent transition-colors',
-            showBell && 'text-orange-500'
-          )}
-          title={showBell ? t.header.missingTodayAlert : t.header.notifications}
-        >
-          <Bell className="w-4 h-4" />
-          {showBell && (
-            <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-orange-500 ring-2 ring-white" />
-          )}
-        </button>
-
-        {/* User greeting */}
-        <div className="hidden md:flex items-center gap-2 pl-2 border-l border-border">
-          <div className="w-7 h-7 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center overflow-hidden">
-            {profile?.avatar ? (
-              <img src={profile.avatar} alt="avatar" className="w-full h-full object-cover" />
-            ) : (
-              <span className="text-white text-xs font-bold">
-                {profile?.fullName?.charAt(0)?.toUpperCase() || '?'}
-              </span>
-            )}
-          </div>
-          <span className="text-xs text-muted-foreground">
-            {greeting}, <span className="font-medium text-foreground">{profile?.fullName?.split(' ')[0] || t.header.student}</span>
+            {isVi ? 'Báo cáo FCAJ' : 'FCAJ Report'}
+          </Link>
+          <ChevronRight className="w-3.5 h-3.5 text-muted-foreground/40 shrink-0" />
+          <span className="font-bold text-foreground truncate">
+            {getBreadcrumb()}
           </span>
+        </nav>
+
+        {/* ── Right: Utility Actions ─────────────────────────── */}
+        <div className="flex items-center gap-2.5 sm:gap-4">
+          {/* Print / Export Report Button */}
+          <Link
+            to="/report"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-primary text-primary-foreground hover:bg-primary/90 shadow-2xs transition-all hover:scale-[1.02]"
+            title={isVi ? 'Xem và in bản báo cáo đầy đủ' : 'View and print full report'}
+          >
+            <Printer className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">{isVi ? 'In PDF' : 'Export PDF'}</span>
+          </Link>
+
+          {/* Bilingual language switcher - Segmented Control */}
+          <div className="flex items-center bg-muted/60 p-0.5 rounded-xl border border-border/80 text-xs">
+            <button
+              type="button"
+              onClick={() => setLanguage('vi')}
+              className={cn(
+                'px-2.5 py-1 rounded-lg transition-all font-semibold flex items-center gap-1.5 text-xs',
+                language === 'vi'
+                  ? 'bg-card text-primary font-bold shadow-2xs'
+                  : 'text-muted-foreground hover:text-foreground'
+              )}
+              title="Tiếng Việt"
+            >
+              <span>🇻🇳</span> <span className="hidden sm:inline">VI</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setLanguage('en')}
+              className={cn(
+                'px-2.5 py-1 rounded-lg transition-all font-semibold flex items-center gap-1.5 text-xs',
+                language === 'en'
+                  ? 'bg-card text-primary font-bold shadow-2xs'
+                  : 'text-muted-foreground hover:text-foreground'
+              )}
+              title="English"
+            >
+              <span>🇬🇧</span> <span className="hidden sm:inline">EN</span>
+            </button>
+          </div>
         </div>
       </div>
+
+      {/* Subtle border line at the bottom of header */}
+      <div className="h-px w-full bg-border/60" />
     </header>
   )
 }

@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom'
 import {
   ClipboardList, Clock, CheckCircle2, BookMarked,
   FolderOpen, TrendingUp, AlertTriangle, Plus, ChevronRight,
-  Calendar, ArrowRight,
+  Calendar, ArrowRight, BookOpen, ScrollText, Newspaper,
+  Award, Layers, CheckSquare, HeartHandshake, Sparkles, FileText,
 } from 'lucide-react'
 import { statisticsApi, worklogApi } from '@/services/api'
 import { useAppStore } from '@/store'
@@ -128,6 +129,108 @@ export default function Dashboard() {
             <p className="text-xs text-muted-foreground mt-0.5">{card.title}</p>
           </Link>
         ))}
+      </div>
+
+      {/* ── 7 FCAJ Report Standard Sections ──────────────────────── */}
+      <div className="section-card border-primary/20 bg-gradient-to-br from-card via-card to-amber-500/5">
+        <div className="flex items-center justify-between mb-4">
+          <div>
+            <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-primary">
+              <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+              <span>{language === 'vi' ? 'Báo Cáo Thực Tập FCAJ' : 'FCAJ Internship Report'}</span>
+            </div>
+            <h3 className="text-lg font-bold text-foreground mt-0.5">
+              {language === 'vi' ? '7 Mục Báo Cáo Chuẩn Hóa Theo Mẫu FCAJ' : '7 Standard Report Sections (FCAJ Sample)'}
+            </h3>
+          </div>
+          <span className="text-xs text-muted-foreground hidden md:inline">
+            {language === 'vi' ? 'Đầy đủ theo workshop-sample.awsfcaj.com' : 'Fully aligned with workshop-sample.awsfcaj.com'}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {[
+            {
+              number: '1',
+              title: language === 'vi' ? 'Nhật Ký 12 Tuần' : '12-Week Worklog',
+              to: '/weeks',
+              icon: BookOpen,
+              desc: language === 'vi' ? 'Theo dõi chi tiết mục tiêu và bảng công việc 12 tuần.' : '12-week goals, daily task table, and achievements.',
+            },
+            {
+              number: '2',
+              title: language === 'vi' ? 'Bản Đề Xuất Dự Án' : 'Project Proposal',
+              to: '/proposal',
+              icon: ScrollText,
+              desc: language === 'vi' ? 'Đề xuất giải pháp kiến trúc E-Commerce trên AWS.' : 'Cloud-native E-Commerce project proposal on AWS.',
+            },
+            {
+              number: '3',
+              title: language === 'vi' ? 'Bài Viết Kỹ Thuật' : 'Technical Blogs',
+              to: '/blogs',
+              icon: Newspaper,
+              desc: language === 'vi' ? '3 bài blog chuyên sâu chia sẻ trên AWS Study Group.' : '3 technical blog articles published on AWS Study Group.',
+            },
+            {
+              number: '4',
+              title: language === 'vi' ? 'Sự Kiện Đã Tham Gia' : 'Events Participated',
+              to: '/events',
+              icon: Award,
+              desc: language === 'vi' ? 'Bài thu hoạch hội thảo GenAI Workshop & Community Day.' : 'Workshop summaries, key topics, and takeaways.',
+            },
+            {
+              number: '5',
+              title: language === 'vi' ? 'Workshop Thực Hành' : 'Hands-on Workshop',
+              to: '/workshop',
+              icon: Layers,
+              desc: language === 'vi' ? 'Lab truy cập an toàn Hybrid đến S3 qua VPC Endpoint.' : 'Secure Hybrid S3 Access via VPC Endpoints lab.',
+            },
+            {
+              number: '6',
+              title: language === 'vi' ? 'Tự Đánh Giá' : 'Self-Assessment',
+              to: '/self-evaluation',
+              icon: CheckSquare,
+              desc: language === 'vi' ? 'Bảng tự chấm điểm theo 12 tiêu chí chuẩn FCAJ.' : 'Self-evaluation across 12 FCAJ standard criteria.',
+            },
+            {
+              number: '7',
+              title: language === 'vi' ? 'Chia Sẻ & Góp Ý' : 'Sharing & Feedback',
+              to: '/feedback',
+              icon: HeartHandshake,
+              desc: language === 'vi' ? 'Đóng góp ý kiến về môi trường, mentor và khóa học.' : 'Feedback on environment, mentor support, and ideas.',
+            },
+            {
+              number: '★',
+              title: language === 'vi' ? 'Xuất Báo Cáo PDF' : 'Export Full Report',
+              to: '/report',
+              icon: FileText,
+              desc: language === 'vi' ? 'Xem trước và in ấn bản báo cáo tổng kết song ngữ.' : 'Preview and print official bilingual internship report.',
+            },
+          ].map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              className="p-3.5 rounded-xl border border-border bg-card hover:border-primary/40 hover:shadow-sm transition-all group flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="w-6 h-6 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-bold text-xs shrink-0 group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                    {item.number}
+                  </span>
+                  <item.icon className="w-4 h-4 text-primary shrink-0" />
+                  <span className="font-bold text-xs text-foreground truncate">{item.title}</span>
+                </div>
+                <p className="text-[11px] text-muted-foreground line-clamp-2 leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
+              <div className="flex items-center gap-1 text-[11px] text-primary font-medium mt-2 pt-2 border-t border-border/40">
+                <span>{language === 'vi' ? 'Xem chi tiết' : 'View'}</span>
+                <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+              </div>
+            </Link>
+          ))}
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">

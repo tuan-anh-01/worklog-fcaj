@@ -1,10 +1,11 @@
-import { useState, useEffect, useCallback } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import { useState, useEffect, useCallback } from 'react'
 import { Plus, Search, Edit2, Trash2, Eye, ExternalLink, ClipboardList, X } from 'lucide-react'
 import { toast } from 'sonner'
 import { worklogApi, weekApi, projectApi } from '@/services/api'
 import { useAppStore } from '@/store'
 import { useTranslation } from '@/i18n/useTranslation'
+import { translateWorklogText } from '@/utils/worklogTranslator'
 import { formatDate, formatDuration, calculateDuration, todayString } from '@/utils/date.utils'
 import { cn } from '@/lib/utils'
 import type { WorklogWithRelations, Week, Project, WorklogCategory, WorklogStatus } from '@/types'
@@ -99,10 +100,10 @@ export default function DailyWorklog() {
     if (!form.title.trim()) errs.title = language === 'vi' ? 'Vui lòng nhập tên công việc' : 'Task title is required'
     if (!form.description.trim()) errs.description = language === 'vi' ? 'Vui lòng nhập mô tả chi tiết' : 'Description is required'
     if (!form.result.trim()) errs.result = language === 'vi' ? 'Vui lòng nhập kết quả đạt được' : 'Result / Achievement is required'
-    
+
     const hasInvalidRefs = form.references.some(r => !r.title.trim() || !r.url.trim())
     if (hasInvalidRefs) errs.references = language === 'vi' ? 'Tất cả tài liệu tham khảo phải có tiêu đề và URL' : 'All references must have a title and URL'
-    
+
     setFormErrors(errs)
     if (errs.references) toast.error(errs.references)
     return Object.keys(errs).length === 0
@@ -355,8 +356,7 @@ export default function DailyWorklog() {
                         <td className="whitespace-nowrap text-xs">{formatDate(log.date, 'MMM dd, yyyy')}</td>
                         <td><span className="text-xs font-medium">W{log.week?.weekNumber}</span></td>
                         <td className="max-w-xs">
-                          <p className="font-medium text-foreground truncate">{log.title}</p>
-                          <p className="text-xs text-muted-foreground truncate mt-0.5">{log.result}</p>
+                          <p className="font-medium text-foreground truncate">{language === 'vi' ? (log.description || log.title) : (log.title || log.description)}</p>
                         </td>
                         <td>
                           <span className={cn('text-xs px-2 py-0.5 rounded-full border font-medium', CATEGORY_COLORS[log.category])}>
@@ -392,7 +392,7 @@ export default function DailyWorklog() {
         <div className="section-card space-y-4">
           <div className="flex items-start justify-between">
             <div>
-              <h2 className="font-semibold text-foreground text-lg">{viewingLog.title}</h2>
+              <h2 className="font-semibold text-foreground text-lg">{translateWorklogText(viewingLog.title, language === 'vi')}</h2>
               <p className="text-sm text-muted-foreground">
                 {language === 'vi'
                   ? formatDate(viewingLog.date, 'EEEE, dd/MM/yyyy')
@@ -406,8 +406,7 @@ export default function DailyWorklog() {
             <div className="p-3 bg-muted/50 rounded-lg"><p className="text-xs text-muted-foreground">{t.common.category}</p><p className="font-medium capitalize">{(t.categoryLabels as Record<string, string>)[viewingLog.category] || viewingLog.category}</p></div>
             <div className="p-3 bg-muted/50 rounded-lg"><p className="text-xs text-muted-foreground">{t.common.status}</p><p className="font-medium capitalize">{(t.statusLabels as Record<string, string>)[viewingLog.status] || viewingLog.status}</p></div>
           </div>
-          <div><p className="form-label">{t.dailyWorklog.descLabel}</p><p className="text-sm text-foreground">{viewingLog.description}</p></div>
-          <div><p className="form-label">{t.dailyWorklog.resultLabel}</p><p className="text-sm text-emerald-700">✓ {viewingLog.result}</p></div>
+          <div><p className="form-label">{t.dailyWorklog.descLabel}</p><p className="text-sm text-foreground">{language === 'vi' ? (viewingLog.description || viewingLog.title) : (viewingLog.title || viewingLog.description)}</p></div>
           {viewingLog.references.length > 0 && (
             <div>
               <p className="form-label">{t.dailyWorklog.references}</p>

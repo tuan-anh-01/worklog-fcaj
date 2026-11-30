@@ -1,59 +1,32 @@
 ---
-title: "Worklog Tuần 7"
-date: 2024-01-01
-weight: 1
-chapter: false
-pre: " <b> 1.7. </b> "
+title: "Nhật ký tuần 7"
+pre: "1.7."
+weight: 7
+status: "ready"
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+**Chủ đề:** Khởi tạo dự án và khung ứng dụng
+
+**Thời gian:** 26/10/2026 – 30/10/2026
 
 ### Mục tiêu tuần 7:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+- Thống nhất phạm vi tính năng MVP cho dự án Nutrition E-Commerce.
+- Khởi tạo khung ứng dụng Spring Boot, React và xác thực Cognito.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Công việc thực hiện trong tuần:
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
+| --- | --- | --- | --- | --- |
+| Thứ Hai | Thống nhất yêu cầu kỹ thuật và phân định ranh giới tính năng cho bản MVP | 26/10/2026 | 26/10/2026 | [Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) |
+| Thứ Ba | Xây dựng cấu trúc schema PostgreSQL (sản phẩm, dinh dưỡng) dùng migration Flyway | 27/10/2026 | 27/10/2026 | [Flyway Migrations](https://documentation.red-gate.com/flyway) |
+| Thứ Tư | Hoàn thiện bản vẽ kiến trúc hệ thống tổng thể với draw.io theo chuẩn AWS | 28/10/2026 | 28/10/2026 | [AWS Architecture Guidelines](https://aws.amazon.com/architecture/) |
+| Thứ Năm | Khởi tạo dự án Spring Boot 4, tích hợp xác thực qua Amazon Cognito User Pool | 29/10/2026 | 29/10/2026 | [Spring Boot Framework](https://docs.spring.io/spring-boot/index.html) |
+| Thứ Sáu | Kết nối giao diện React với API catalog và hoàn thiện script chạy START/STOP local | 30/10/2026 | 30/10/2026 | [React Development](https://react.dev/learn) |
 
-### Kết quả đạt được tuần 7:
+### Kết quả tuần 7:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Chốt phạm vi MVP: catalog tra cứu, tài khoản người dùng, giỏ hàng, đơn hàng và AI tra cứu chỉ đọc.
+- Cơ sở dữ liệu được phiên bản hóa chuyên nghiệp bằng Flyway V1–V3, tránh lỗi xung đột schema giữa các thành viên.
+- Hệ thống xác thực người dùng được bảo vệ bởi Cognito JWT, đảm bảo chỉ có token hợp lệ mới gọi được API.
+- Chạy thử nghiệm mượt mà toàn bộ backend và frontend trên máy cá nhân chỉ với 1 thao tác.

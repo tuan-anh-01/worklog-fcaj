@@ -1,59 +1,32 @@
 ---
-title: "Worklog Tuần 4"
-date: 2024-01-01
-weight: 1
-chapter: false
-pre: " <b> 1.4. </b> "
+title: "Nhật ký tuần 4"
+pre: "1.4."
+weight: 4
+status: "ready"
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+**Chủ đề:** Amazon EC2 và Amazon EBS
+
+**Thời gian:** 05/10/2026 – 09/10/2026
 
 ### Mục tiêu tuần 4:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+- Khảo sát các dòng instance EC2 và lựa chọn kiến trúc phù hợp.
+- Thực hành quản lý lưu trữ khối EBS và các phương thức truy cập an toàn.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Công việc thực hiện trong tuần:
 
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
+| --- | --- | --- | --- | --- |
+| Thứ Hai | Phân tích các dòng EC2 Instance và ưu thế tiết kiệm của chip ARM Graviton | 05/10/2026 | 05/10/2026 | [EC2 Instance Types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html) |
+| Thứ Ba | Khởi chạy máy chủ EC2 t4g.micro và kết nối quản trị qua Session Manager | 06/10/2026 | 06/10/2026 | [AWS Systems Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html) |
+| Thứ Tư | Viết script User Data tự động cài đặt web server khi khởi động instance | 07/10/2026 | 07/10/2026 | [EC2 User Data](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html) |
+| Thứ Năm | Gắn thêm ổ đĩa EBS gp3 và thực hành chụp snapshot sao lưu dữ liệu | 08/10/2026 | 08/10/2026 | [Amazon EBS Storage](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AmazonEBS.html) |
+| Thứ Sáu | Kiểm tra trạng thái máy chủ và dọn dẹp các tài nguyên thử nghiệm | 09/10/2026 | 09/10/2026 | [EC2 Resource Cleanup](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/terminating-instances.html) |
 
-### Kết quả đạt được tuần 4:
+### Kết quả tuần 4:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+- Lựa chọn dòng t4g ARM64 Graviton giúp giảm đến 20% chi phí so với kiến trúc x86 truyền thống.
+- Loại bỏ hoàn toàn nhu cầu mở cổng SSH công khai nhờ sử dụng AWS Systems Manager Session Manager.
+- Tự động hóa toàn bộ quá trình cài đặt phần mềm ngay khi instance vừa khởi chạy với script User Data.
+- Làm chủ quy trình sao lưu và phục hồi dữ liệu ổ cứng với EBS Volume và Snapshot.

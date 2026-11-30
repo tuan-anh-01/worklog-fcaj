@@ -1,57 +1,32 @@
 ---
 title: "Week 7 Worklog"
-date: 2024-01-01
-weight: 1
-chapter: false
-pre: " <b> 1.7. </b> "
+pre: "1.7."
+weight: 7
+status: "ready"
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+**Theme:** Project Initialization & App Architecture
+
+**Timeline:** 26/10/2026 – 30/10/2026
 
 ### Week 7 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+- Define MVP boundary specifications for Nutrition E-Commerce platform.
+- Bootstrap Spring Boot backend, React frontend, and Cognito user authentication.
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Tasks carried out this week:
 
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| Monday | Aligned technical specifications and locked MVP feature set boundaries | 26/10/2026 | 26/10/2026 | [Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) |
+| Tuesday | Drafted PostgreSQL schema tables for nutrition items via Flyway migrations | 27/10/2026 | 27/10/2026 | [Flyway Migrations](https://documentation.red-gate.com/flyway) |
+| Wednesday | Created end-to-end system architecture diagrams using AWS draw.io standards | 28/10/2026 | 28/10/2026 | [AWS Architecture Guidelines](https://aws.amazon.com/architecture/) |
+| Thursday | Scaffolded Spring Boot 4 project and integrated Amazon Cognito User Pool tokens | 29/10/2026 | 29/10/2026 | [Spring Boot Framework](https://docs.spring.io/spring-boot/index.html) |
+| Friday | Connected React UI to catalog endpoints and authored local START/STOP scripts | 30/10/2026 | 30/10/2026 | [React Development](https://react.dev/learn) |
 
-### Week 7 Achievements:
+### Week 7 Results:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+- Locked MVP boundaries: nutrition catalog, user accounts, cart, orders, and read-only AI search.
+- Automated relational schema versioning via Flyway V1-V3, ensuring synchronized team migrations.
+- Hardened user authentication using Cognito JWT tokens to safeguard protected API routes.
+- Validated seamless local developer environment with single-command launch script.

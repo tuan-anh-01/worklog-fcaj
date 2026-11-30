@@ -1,57 +1,32 @@
 ---
 title: "Week 4 Worklog"
-date: 2024-01-01
-weight: 1
-chapter: false
-pre: " <b> 1.4. </b> "
+pre: "1.4."
+weight: 4
+status: "ready"
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+**Theme:** Amazon EC2 & Amazon EBS
+
+**Timeline:** 05/10/2026 – 09/10/2026
 
 ### Week 4 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+- Evaluate EC2 compute families and determine optimal architecture.
+- Manage EBS block storage and practice secure access workflows.
 
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Tasks carried out this week:
 
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| Monday | Benchmarked EC2 instance types and analyzed ARM Graviton efficiency | 05/10/2026 | 05/10/2026 | [EC2 Instance Types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html) |
+| Tuesday | Provisioned EC2 t4g.micro and established Session Manager remote shell | 06/10/2026 | 06/10/2026 | [AWS Systems Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html) |
+| Wednesday | Scripted automated Nginx bootstrapping routines via EC2 User Data | 07/10/2026 | 07/10/2026 | [EC2 User Data](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html) |
+| Thursday | Attached supplementary gp3 EBS volume and captured point-in-time snapshot | 08/10/2026 | 08/10/2026 | [Amazon EBS Storage](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AmazonEBS.html) |
+| Friday | Audited running workloads and terminated temporary compute resources | 09/10/2026 | 09/10/2026 | [EC2 Resource Cleanup](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/terminating-instances.html) |
 
-### Week 4 Achievements:
+### Week 4 Results:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+- Selected t4g ARM64 Graviton instances delivering 20% price-performance gain over standard x86 nodes.
+- Eliminated public SSH port vulnerabilities by tunneling sessions via AWS Systems Manager.
+- Automated system configuration on boot leveraging customized EC2 User Data initialization.
+- Mastered snapshot lifecycle operations for reliable point-in-time disk recovery.
