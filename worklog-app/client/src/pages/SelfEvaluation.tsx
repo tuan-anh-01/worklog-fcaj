@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import ReportNavigation from '@/components/ui/ReportNavigation'
-import { toast } from 'sonner'
 import {
-  CheckSquare, Edit3, Save, RotateCcw, Plus, Trash2, Award,
+  CheckSquare, Edit3, Save, RotateCcw, Award,
   Check, Star, Sparkles, TrendingUp
 } from 'lucide-react'
 import { useFcajReportStore } from '@/store/fcajReport'
@@ -24,27 +23,10 @@ export default function SelfEvaluation() {
   const [isEditingIntro, setIsEditingIntro] = useState(false)
   const [introVi, setIntroVi] = useState(selfEvaluation.introVi)
   const [introEn, setIntroEn] = useState(selfEvaluation.introEn)
-  const [newImprovement, setNewImprovement] = useState('')
 
   const handleSaveIntro = () => {
     updateSelfEvaluationIntro(introVi, introEn)
     setIsEditingIntro(false)
-    toast.success(isVi ? 'Đã lưu phần tự thuật ✓' : 'Reflection saved ✓')
-  }
-
-  const handleAddImprovement = () => {
-    if (!newImprovement.trim()) return
-    const updatedVi = [...selfEvaluation.improvementsVi, newImprovement.trim()]
-    const updatedEn = [...selfEvaluation.improvementsEn, newImprovement.trim()]
-    updateImprovements(updatedVi, updatedEn)
-    setNewImprovement('')
-    toast.success(isVi ? 'Đã thêm điểm cần cải thiện ✓' : 'Added improvement area ✓')
-  }
-
-  const handleRemoveImprovement = (index: number) => {
-    const updatedVi = (selfEvaluation.improvementsVi || []).filter((_, i) => i !== index)
-    const updatedEn = (selfEvaluation.improvementsEn || []).filter((_, i) => i !== index)
-    updateImprovements(updatedVi, updatedEn)
   }
 
   // Statistics
@@ -182,62 +164,44 @@ export default function SelfEvaluation() {
 
                   {/* Rating Selector: Good */}
                   <td className="px-3 py-3.5 text-center">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        updateSelfEvaluationCriterion(c.stt, 'good')
-                        toast.success(isVi ? `Đã chọn "Tốt" cho tiêu chí ${c.stt}` : `Rated Good for #${c.stt}`)
-                      }}
+                    <div
                       className={cn(
-                        'w-8 h-8 rounded-xl border flex items-center justify-center transition-all mx-auto',
+                        'w-8 h-8 rounded-xl border flex items-center justify-center mx-auto select-none pointer-events-none cursor-default',
                         c.rating === 'good'
-                          ? 'bg-emerald-500 border-emerald-500 text-white shadow-xs scale-105'
-                          : 'border-border/80 text-transparent hover:border-emerald-500 hover:text-emerald-500/50'
+                          ? 'bg-emerald-500 border-emerald-500 text-white shadow-xs'
+                          : 'border-border/40 bg-muted/10 opacity-30'
                       )}
-                      title={isVi ? 'Đánh giá Tốt' : 'Rate Good'}
                     >
-                      <Check className="w-4 h-4 stroke-[3]" />
-                    </button>
+                      {c.rating === 'good' && <Check className="w-4 h-4 stroke-[3]" />}
+                    </div>
                   </td>
 
                   {/* Rating Selector: Fair */}
                   <td className="px-3 py-3.5 text-center">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        updateSelfEvaluationCriterion(c.stt, 'fair')
-                        toast.success(isVi ? `Đã chọn "Khá" cho tiêu chí ${c.stt}` : `Rated Fair for #${c.stt}`)
-                      }}
+                    <div
                       className={cn(
-                        'w-8 h-8 rounded-xl border flex items-center justify-center transition-all mx-auto',
+                        'w-8 h-8 rounded-xl border flex items-center justify-center mx-auto select-none pointer-events-none cursor-default',
                         c.rating === 'fair'
-                          ? 'bg-amber-500 border-amber-500 text-white shadow-xs scale-105'
-                          : 'border-border/80 text-transparent hover:border-amber-500 hover:text-amber-500/50'
+                          ? 'bg-amber-500 border-amber-500 text-white shadow-xs'
+                          : 'border-border/40 bg-muted/10 opacity-30'
                       )}
-                      title={isVi ? 'Đánh giá Khá' : 'Rate Fair'}
                     >
-                      <Check className="w-4 h-4 stroke-[3]" />
-                    </button>
+                      {c.rating === 'fair' && <Check className="w-4 h-4 stroke-[3]" />}
+                    </div>
                   </td>
 
                   {/* Rating Selector: Average */}
                   <td className="px-3 py-3.5 text-center">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        updateSelfEvaluationCriterion(c.stt, 'average')
-                        toast.success(isVi ? `Đã chọn "Trung bình" cho tiêu chí ${c.stt}` : `Rated Average for #${c.stt}`)
-                      }}
+                    <div
                       className={cn(
-                        'w-8 h-8 rounded-xl border flex items-center justify-center transition-all mx-auto',
+                        'w-8 h-8 rounded-xl border flex items-center justify-center mx-auto select-none pointer-events-none cursor-default',
                         c.rating === 'average'
-                          ? 'bg-slate-500 border-slate-500 text-white shadow-xs scale-105'
-                          : 'border-border/80 text-transparent hover:border-slate-500 hover:text-slate-500/50'
+                          ? 'bg-slate-500 border-slate-500 text-white shadow-xs'
+                          : 'border-border/40 bg-muted/10 opacity-30'
                       )}
-                      title={isVi ? 'Đánh giá Trung bình' : 'Rate Average'}
                     >
-                      <Check className="w-4 h-4 stroke-[3]" />
-                    </button>
+                      {c.rating === 'average' && <Check className="w-4 h-4 stroke-[3]" />}
+                    </div>
                   </td>
                 </tr>
               ))}
@@ -253,52 +217,18 @@ export default function SelfEvaluation() {
           <span>{isVi ? 'Các Điểm Cần Cải Thiện Trong Tương Lai' : 'Areas for Future Improvement'}</span>
         </h3>
 
-        <div className="space-y-2">
+        <div className="space-y-2.5">
           {(isVi ? selfEvaluation.improvementsVi : selfEvaluation.improvementsEn).map((imp, idx) => (
             <div
               key={idx}
-              className="flex items-start justify-between gap-3 p-3.5 rounded-xl bg-muted/30 border border-border/60 text-xs sm:text-sm"
+              className="flex items-start gap-3 p-3.5 rounded-xl bg-muted/30 border border-border/60 text-xs sm:text-sm"
             >
-              <div className="flex items-start gap-2.5 min-w-0">
-                <span className="w-5 h-5 rounded-lg bg-primary/10 text-primary text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
-                  {idx + 1}
-                </span>
-                <span className="text-foreground/90 font-medium leading-relaxed">{imp}</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => handleRemoveImprovement(idx)}
-                className="text-muted-foreground hover:text-destructive p-1 rounded-lg transition-colors"
-                title={isVi ? 'Xóa' : 'Remove'}
-              >
-                <Trash2 className="w-4 h-4" />
-              </button>
+              <span className="w-5 h-5 rounded-lg bg-primary/10 text-primary text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                {idx + 1}
+              </span>
+              <span className="text-foreground/90 font-medium leading-relaxed">{imp}</span>
             </div>
           ))}
-        </div>
-
-        <div className="flex gap-2 pt-2">
-          <input
-            type="text"
-            placeholder={isVi ? 'Thêm định hướng cải thiện chuyên môn...' : 'Add an improvement area...'}
-            value={newImprovement}
-            onChange={e => setNewImprovement(e.target.value)}
-            onKeyDown={e => {
-              if (e.key === 'Enter') {
-                e.preventDefault()
-                handleAddImprovement()
-              }
-            }}
-            className="form-input flex-1"
-          />
-          <button
-            type="button"
-            onClick={handleAddImprovement}
-            className="btn-primary text-xs"
-          >
-            <Plus className="w-3.5 h-3.5" />
-            <span>{isVi ? 'Thêm' : 'Add'}</span>
-          </button>
         </div>
       </div>
       {/* ── Report Page Prev/Next Navigation ── */}
