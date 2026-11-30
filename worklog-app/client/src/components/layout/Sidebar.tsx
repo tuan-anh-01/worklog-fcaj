@@ -311,7 +311,13 @@ export default function Sidebar() {
           {!sidebarCollapsed && (
             <div className="overflow-hidden flex-1 min-w-0 text-left">
               <p className="text-xs font-bold text-foreground truncate">
-                {profile?.fullName || 'Nguyễn Phạm Tuấn Anh'}
+                {isVi
+                  ? (profile?.fullName || 'Nguyễn Phạm Tuấn Anh')
+                  : (profile?.fullName || 'Nguyễn Phạm Tuấn Anh')
+                      .normalize('NFD')
+                      .replace(/[\u0300-\u036f]/g, '')
+                      .replace(/đ/g, 'd')
+                      .replace(/Đ/g, 'D')}
               </p>
               <p className="text-[10px] text-muted-foreground truncate">
                 {profile?.class || 'SE196692'}

@@ -50,15 +50,23 @@ export const StudentProfileCard: React.FC<StudentProfileCardProps> = ({
     setTimeout(() => setCopiedKey(null), 2000)
   }
 
-  // Normalized Profile Data with safe fallbacks
-  const fullName = profile?.fullName || 'Nguyễn Phạm Tuấn Anh'
+  // Normalized Profile Data with safe fallbacks (Strip diacritics in English mode)
+  const stripVietnameseAccents = (str: string) =>
+    str
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd')
+      .replace(/Đ/g, 'D')
+
+  const rawFullName = profile?.fullName || 'Nguyễn Phạm Tuấn Anh'
+  const fullName = isVi ? rawFullName : stripVietnameseAccents(rawFullName)
   const studentId = profile?.studentId || profile?.class || 'SE196692'
   const className = profile?.class || 'SE196692'
-  const university = profile?.university || 'FPT University Ho Chi Minh'
-  const major = profile?.major || 'Information Assurance'
+  const university = isVi ? (profile?.university || 'Đại học FPT TP. Hồ Chí Minh') : 'FPT University Ho Chi Minh'
+  const major = isVi ? (profile?.major || 'An toàn thông tin') : 'Information Assurance'
   const company = profile?.company || 'Amazon Web Services Viet Nam Company Limited'
   const position = profile?.position || 'Workforce Bootcamp - First Cloud AI Journey'
-  const mentorName = 'Lữ Hoàn Thiện'
+  const mentorName = isVi ? 'Lữ Hoàn Thiện' : 'Lu Hoan Thien'
   const mentorRole = 'Senior Solutions Architect / Mentor @ AWS'
   const email = profile?.email || 'nguyenphamtuananh2402@gmail.com'
   const phone = profile?.phone || '0912345678'
