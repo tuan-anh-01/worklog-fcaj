@@ -22,6 +22,7 @@ import { translateWorklogText } from '@/utils/worklogTranslator'
 import { WEEKLY_DATA } from '@/store/weeklyData'
 import StatusBadge from '@/components/ui/StatusBadge'
 import ReportNavigation from '@/components/ui/ReportNavigation'
+import staticWeeksData from '@/store/staticWeeksData.json'
 import type { Week, WeekDetail as WeekDetailType } from '@/types'
 
 export default function WeekDetail() {
@@ -30,22 +31,33 @@ export default function WeekDetail() {
   const { language } = useTranslation()
   const isVi = language === 'vi'
 
-  const [week, setWeek] = useState<WeekDetailType | null>(null)
-  const [allWeeks, setAllWeeks] = useState<Week[]>([])
-  const [loading, setLoading] = useState(true)
+  const [week, setWeek] = useState<WeekDetailType | null>(() => {
+    if (!id) return staticWeeksData[0] as unknown as WeekDetailType
+    const found = (staticWeeksData as unknown as WeekDetailType[]).find(
+      w => w.id === id || String(w.weekNumber) === String(id)
+    )
+    return found || (staticWeeksData[0] as unknown as WeekDetailType)
+  })
+  const [allWeeks, setAllWeeks] = useState<Week[]>(staticWeeksData as unknown as Week[])
+  const [loading, setLoading] = useState(false)
 
   useEffect(() => {
     if (!id) return
-    setLoading(true)
+    const localFound = (staticWeeksData as unknown as WeekDetailType[]).find(
+      w => w.id === id || String(w.weekNumber) === String(id)
+    )
+    if (localFound) {
+      setWeek(localFound)
+      setAllWeeks(staticWeeksData as unknown as Week[])
+    }
     Promise.all([weekApi.getDetail(id), weekApi.getAll()])
       .then(([detailData, listData]) => {
-        setWeek(detailData)
-        setAllWeeks(listData)
+        if (detailData) setWeek(detailData)
+        if (Array.isArray(listData) && listData.length > 0) setAllWeeks(listData)
       })
       .catch(err => {
         console.error('Failed to load week detail:', err)
       })
-      .finally(() => setLoading(false))
   }, [id])
 
   if (loading) {
@@ -183,13 +195,13 @@ export default function WeekDetail() {
           <div className="h-3 w-px bg-border/80 hidden sm:block" />
           <div className="flex items-center gap-1.5 font-medium">
             <ClipboardList className="w-4 h-4 text-primary" />
-            <span className="text-foreground font-semibold">{week.worklogs.length}</span>
+            <span className="text-foreground font-semibold">{(week.worklogs?.length || 0)}</span>
             <span>{isVi ? 'đầu việc chi tiết' : 'worklogs'}</span>
           </div>
           <div className="h-3 w-px bg-border/80 hidden sm:block" />
           <div className="flex items-center gap-1.5 font-medium">
             <BookMarked className="w-4 h-4 text-primary" />
-            <span className="text-foreground font-semibold">{week.references.length}</span>
+            <span className="text-foreground font-semibold">{(week.references?.length || 0)}</span>
             <span>{isVi ? 'tài liệu tham khảo' : 'references'}</span>
           </div>
           <div className="ml-auto flex items-center gap-2 font-medium">
@@ -218,7 +230,7 @@ export default function WeekDetail() {
             </div>
           </div>
           <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20 shrink-0 hidden sm:inline-flex">
-            {weeklyGoals.length} {isVi ? 'mục tiêu' : 'goals'}
+            {(weeklyGoals?.length || 0)} {isVi ? 'mục tiêu' : 'goals'}
           </span>
         </div>
 
@@ -240,7 +252,7 @@ export default function WeekDetail() {
       </div>
 
       {/* ── 2. BẢNG CÔNG VIỆC CHI TIẾT TRONG TUẦN ──────────────────── */}
-      {week.worklogs.length > 0 && (
+      {(week.worklogs?.length || 0) > 0 && (
         <div className="section-card border-l-4 border-l-primary p-5 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
@@ -259,7 +271,7 @@ export default function WeekDetail() {
               </div>
             </div>
             <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-primary/10 text-primary border border-primary/20">
-              {week.worklogs.length} {isVi ? 'ngày làm việc (Thứ 2 - 6)' : 'work days'}
+              {(week.worklogs?.length || 0)} {isVi ? 'ngày làm việc (Thứ 2 - 6)' : 'work days'}
             </span>
           </div>
 
@@ -275,7 +287,7 @@ export default function WeekDetail() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-border bg-card">
-                {week.worklogs.map((wl, idx) => {
+                {(week.worklogs || []).map((wl, idx) => {
                   // Parse YYYY-MM-DD as local date to prevent UTC timezone drift
                   const dateParts = wl.date.split('-').map(Number)
                   const localDate =
@@ -326,7 +338,7 @@ export default function WeekDetail() {
                         {wl.title ? formatDate(wl.date, 'dd/MM/yyyy') : '-'}
                       </td>
                       <td className="p-3 align-top">
-                        {wl.references.length > 0 ? (
+                        {(wl.references?.length || 0) > 0 ? (
                           <div className="space-y-1.5">
                             {wl.references.map(ref => (
                               <a
@@ -374,12 +386,12 @@ export default function WeekDetail() {
             </div>
           </div>
           <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 shrink-0 hidden sm:inline-flex">
-            {weeklyResults.length} {isVi ? 'kết quả' : 'outcomes'}
+            {(weeklyResults?.length || 0)} {isVi ? 'kết quả' : 'outcomes'}
           </span>
         </div>
 
         <div className="space-y-2.5 pt-1">
-          {weeklyResults.map((result, idx) => (
+          {(weeklyResults || []).map((result, idx) => (
             <div
               key={idx}
               className="flex items-start gap-3 p-3.5 rounded-xl bg-background/80 border border-border/70 hover:border-emerald-500/40 transition-colors shadow-2xs"

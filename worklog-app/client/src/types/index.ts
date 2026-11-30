@@ -37,9 +37,11 @@ export interface Week {
   totalHours: number
   summaryEnglish: string
   summaryVietnamese: string
-  createdAt: string
-  updatedAt: string
+  createdAt?: string
+  updatedAt?: string
   _count?: { worklogs: number; references: number }
+  worklogs?: WorklogWithRelations[]
+  references?: Reference[]
 }
 
 export interface WeekDetail extends Week {

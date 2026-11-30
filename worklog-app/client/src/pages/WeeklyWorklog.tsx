@@ -7,6 +7,7 @@ import { useTranslation } from '@/i18n/useTranslation'
 import { cn } from '@/lib/utils'
 import { formatDate, formatDuration } from '@/utils/date.utils'
 import type { Week } from '@/types'
+import staticWeeksData from '@/store/staticWeeksData.json'
 import ReportSectionHeader from '@/components/ui/ReportSectionHeader'
 import ProgressRing from '@/components/ui/ProgressRing'
 import StatusBadge from '@/components/ui/StatusBadge'
@@ -14,8 +15,8 @@ import StatusBadge from '@/components/ui/StatusBadge'
 export default function WeeklyWorklog() {
   const { t, language } = useTranslation()
   const isVi = language === 'vi'
-  const [weeks, setWeeks] = useState<Week[]>([])
-  const [loading, setLoading] = useState(true)
+  const [weeks, setWeeks] = useState<Week[]>(staticWeeksData as unknown as Week[])
+  const [loading, setLoading] = useState(false)
   const [filterStatus, setFilterStatus] = useState<'ALL' | 'COMPLETED' | 'IN_PROGRESS' | 'NOT_STARTED'>('ALL')
 
   useEffect(() => {
@@ -27,7 +28,7 @@ export default function WeeklyWorklog() {
       .finally(() => setLoading(false))
   }, [])
 
-  const safeWeeks = Array.isArray(weeks) ? weeks : []
+  const safeWeeks = Array.isArray(weeks) && weeks.length > 0 ? weeks : (staticWeeksData as unknown as Week[])
   const completedWeeks = safeWeeks.filter(w => w.status === 'COMPLETED').length
   const inProgressWeeks = safeWeeks.filter(w => w.status === 'IN_PROGRESS').length
   const notStartedWeeks = safeWeeks.filter(w => w.status === 'NOT_STARTED').length
@@ -109,7 +110,7 @@ export default function WeeklyWorklog() {
               <div className="p-3 rounded-xl bg-muted/40 border border-border/60 col-span-2 sm:col-span-1">
                 <p className="text-[11px] font-semibold text-muted-foreground uppercase">{isVi ? 'Tổng số Task' : 'Total Tasks'}</p>
                 <p className="text-lg font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">
-                  {weeks.reduce((acc, w) => acc + (w._count?.worklogs || 0), 0)}
+                  {safeWeeks.reduce((acc, w) => acc + (w.worklogs?.length ?? w._count?.worklogs ?? 0), 0)}
                 </p>
               </div>
             </div>
@@ -125,7 +126,7 @@ export default function WeeklyWorklog() {
                 </span>
               </div>
               <div className="grid grid-cols-6 sm:grid-cols-12 gap-1.5">
-                {weeks.map((w) => {
+                {safeWeeks.map((w) => {
                   const isDone = w.status === 'COMPLETED'
                   const isDoing = w.status === 'IN_PROGRESS'
                   return (
@@ -163,7 +164,7 @@ export default function WeeklyWorklog() {
                 : 'text-muted-foreground hover:text-foreground'
             )}
           >
-            {isVi ? `Tất cả (${weeks.length})` : `All (${weeks.length})`}
+            {isVi ? `Tất cả (${safeWeeks.length})` : `All (${safeWeeks.length})`}
           </button>
           <button
             type="button"
@@ -276,11 +277,11 @@ export default function WeeklyWorklog() {
                   </span>
                   <span className="inline-flex items-center gap-1">
                     <CheckCircle2 className="w-3 h-3 text-emerald-500" />
-                    <span>{week._count?.worklogs || 0} {isVi ? 'nhật ký' : 'logs'}</span>
+                    <span>{(week.worklogs?.length ?? week._count?.worklogs ?? 0)} {isVi ? 'nhật ký' : 'logs'}</span>
                   </span>
                   <span className="inline-flex items-center gap-1">
                     <BookMarked className="w-3 h-3 text-amber-500" />
-                    <span>{week._count?.references || 0} {isVi ? 'tài liệu' : 'refs'}</span>
+                    <span>{(week.references?.length ?? week._count?.references ?? 0)} {isVi ? 'tài liệu' : 'refs'}</span>
                   </span>
                 </div>
               </div>

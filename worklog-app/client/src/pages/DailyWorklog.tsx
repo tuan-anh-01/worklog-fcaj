@@ -369,7 +369,7 @@ export default function DailyWorklog() {
                             {(t.statusLabels as Record<string, string>)[log.status] || log.status}
                           </span>
                         </td>
-                        <td className="text-xs">{log.references.length}</td>
+                        <td className="text-xs">{log.references?.length || 0}</td>
                         <td>
                           <div className="flex items-center gap-1">
                             <button onClick={() => { setViewingLog(log); setViewMode('view') }} className="p-1.5 rounded hover:bg-accent text-muted-foreground hover:text-foreground transition-colors" title={t.common.view}><Eye className="w-3.5 h-3.5" /></button>
@@ -407,11 +407,11 @@ export default function DailyWorklog() {
             <div className="p-3 bg-muted/50 rounded-lg"><p className="text-xs text-muted-foreground">{t.common.status}</p><p className="font-medium capitalize">{(t.statusLabels as Record<string, string>)[viewingLog.status] || viewingLog.status}</p></div>
           </div>
           <div><p className="form-label">{t.dailyWorklog.descLabel}</p><p className="text-sm text-foreground">{language === 'vi' ? (viewingLog.description || viewingLog.title) : (viewingLog.title || viewingLog.description)}</p></div>
-          {viewingLog.references.length > 0 && (
+          {(viewingLog.references?.length || 0) > 0 && (
             <div>
               <p className="form-label">{t.dailyWorklog.references}</p>
               <div className="space-y-2">
-                {viewingLog.references.map(ref => (
+                {(viewingLog.references || []).map(ref => (
                   <div key={ref.id} className="flex items-center gap-2 p-2 rounded-lg bg-muted/50">
                     <div className="flex-1"><p className="text-sm font-medium">{ref.title}</p><p className="text-xs text-muted-foreground">{ref.source}</p></div>
                     <a href={ref.url} target="_blank" rel="noopener noreferrer" className="text-primary"><ExternalLink className="w-4 h-4" /></a>

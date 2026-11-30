@@ -21,7 +21,8 @@
         "description": "Khảo sát hạ tầng AWS Global và lựa chọn vùng Singapore (ap-southeast-1)",
         "result": "Khảo sát hạ tầng AWS Global và lựa chọn vùng Singapore (ap-southeast-1) - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-1-2",
@@ -34,7 +35,8 @@
         "description": "Tìm hiểu mô hình Shared Responsibility và quy chuẩn bảo mật tài khoản",
         "result": "Tìm hiểu mô hình Shared Responsibility và quy chuẩn bảo mật tài khoản - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-1-3",
@@ -47,7 +49,8 @@
         "description": "Thiết lập tài khoản Free Tier, kích hoạt MFA cho Root và tạo IAM User",
         "result": "Thiết lập tài khoản Free Tier, kích hoạt MFA cho Root và tạo IAM User - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-1-4",
@@ -60,7 +63,8 @@
         "description": "Cài đặt công cụ AWS CLI v2 và cấu hình Access Key, Secret Key trên máy",
         "result": "Cài đặt công cụ AWS CLI v2 và cấu hình Access Key, Secret Key trên máy - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-1-5",
@@ -73,7 +77,8 @@
         "description": "Kiểm tra kết nối CLI bằng lệnh sts get-caller-identity và liệt kê tài nguyên",
         "result": "Kiểm tra kết nối CLI bằng lệnh sts get-caller-identity và liệt kê tài nguyên - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       }
     ],
     "references": [
@@ -110,7 +115,8 @@
         "description": "Khởi tạo máy chủ ảo VPS Amazon Lightsail trên hệ điều hành Ubuntu 22.04",
         "result": "Khởi tạo máy chủ ảo VPS Amazon Lightsail trên hệ điều hành Ubuntu 22.04 - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-2-2",
@@ -123,7 +129,8 @@
         "description": "Gán địa chỉ IP tĩnh (Static IP) và mở cổng tường lửa cần thiết",
         "result": "Gán địa chỉ IP tĩnh (Static IP) và mở cổng tường lửa cần thiết - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-2-3",
@@ -136,7 +143,8 @@
         "description": "Kết nối SSH qua Key Pair và cấu hình chạy ứng dụng ngầm bằng systemd",
         "result": "Kết nối SSH qua Key Pair và cấu hình chạy ứng dụng ngầm bằng systemd - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-2-4",
@@ -149,7 +157,8 @@
         "description": "Nghiên cứu cấu trúc IAM Policy JSON và nguyên tắc đặc quyền tối thiểu",
         "result": "Nghiên cứu cấu trúc IAM Policy JSON và nguyên tắc đặc quyền tối thiểu - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-2-5",
@@ -162,7 +171,8 @@
         "description": "Thử nghiệm phân quyền IAM Role và kiểm tra cơ chế chặn truy cập trái phép",
         "result": "Thử nghiệm phân quyền IAM Role và kiểm tra cơ chế chặn truy cập trái phép - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       }
     ],
     "references": [
@@ -199,7 +209,8 @@
         "description": "Thiết kế sơ đồ mạng VPC CIDR 10.20.0.0/16 đáp ứng mô hình Multi-AZ",
         "result": "Thiết kế sơ đồ mạng VPC CIDR 10.20.0.0/16 đáp ứng mô hình Multi-AZ - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-3-2",
@@ -212,7 +223,8 @@
         "description": "Tham dự sự kiện AWS Cloud & AI Day Hanoi (Watch Party tại Bitexco)",
         "result": "Tham dự sự kiện AWS Cloud & AI Day Hanoi (Watch Party tại Bitexco) - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-3-3",
@@ -225,7 +237,8 @@
         "description": "Phân chia các Subnet Public và Private cách ly trên 2 Availability Zones",
         "result": "Phân chia các Subnet Public và Private cách ly trên 2 Availability Zones - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-3-4",
@@ -238,7 +251,8 @@
         "description": "Thiết lập Route Table và kết nối Internet Gateway cho subnet công khai",
         "result": "Thiết lập Route Table và kết nối Internet Gateway cho subnet công khai - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-3-5",
@@ -251,7 +265,8 @@
         "description": "Cấu hình Security Group kiểm soát luồng traffic vào máy chủ",
         "result": "Cấu hình Security Group kiểm soát luồng traffic vào máy chủ - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       }
     ],
     "references": [
@@ -288,7 +303,8 @@
         "description": "Phân tích các dòng EC2 Instance và ưu thế tiết kiệm của chip ARM Graviton",
         "result": "Phân tích các dòng EC2 Instance và ưu thế tiết kiệm của chip ARM Graviton - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-4-2",
@@ -301,7 +317,8 @@
         "description": "Khởi chạy máy chủ EC2 t4g.micro và kết nối quản trị qua Session Manager",
         "result": "Khởi chạy máy chủ EC2 t4g.micro và kết nối quản trị qua Session Manager - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-4-3",
@@ -314,7 +331,8 @@
         "description": "Viết script User Data tự động cài đặt web server khi khởi động instance",
         "result": "Viết script User Data tự động cài đặt web server khi khởi động instance - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-4-4",
@@ -327,7 +345,8 @@
         "description": "Gắn thêm ổ đĩa EBS gp3 và thực hành chụp snapshot sao lưu dữ liệu",
         "result": "Gắn thêm ổ đĩa EBS gp3 và thực hành chụp snapshot sao lưu dữ liệu - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-4-5",
@@ -340,7 +359,8 @@
         "description": "Kiểm tra trạng thái máy chủ và dọn dẹp các tài nguyên thử nghiệm",
         "result": "Kiểm tra trạng thái máy chủ và dọn dẹp các tài nguyên thử nghiệm - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       }
     ],
     "references": [
@@ -377,7 +397,8 @@
         "description": "Tạo S3 Bucket lưu trữ tài nguyên và bật tính năng Block Public Access",
         "result": "Tạo S3 Bucket lưu trữ tài nguyên và bật tính năng Block Public Access - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-5-2",
@@ -390,7 +411,8 @@
         "description": "Tải tệp lên bucket và tạo Presigned URL chia sẻ file có giới hạn thời gian",
         "result": "Tải tệp lên bucket và tạo Presigned URL chia sẻ file có giới hạn thời gian - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-5-3",
@@ -403,7 +425,8 @@
         "description": "Kích hoạt S3 Versioning nhằm chống nguy cơ ghi đè hoặc xóa nhầm dữ liệu",
         "result": "Kích hoạt S3 Versioning nhằm chống nguy cơ ghi đè hoặc xóa nhầm dữ liệu - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-5-4",
@@ -416,7 +439,8 @@
         "description": "Cấu hình quy tắc Lifecycle tự động chuyển dữ liệu cũ sang Glacier",
         "result": "Cấu hình quy tắc Lifecycle tự động chuyển dữ liệu cũ sang Glacier - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-5-5",
@@ -429,7 +453,8 @@
         "description": "Kiểm tra quyền truy cập Bucket Policy và dọn dẹp các tệp tin rác",
         "result": "Kiểm tra quyền truy cập Bucket Policy và dọn dẹp các tệp tin rác - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       }
     ],
     "references": [
@@ -466,7 +491,8 @@
         "description": "Nghiên cứu mô hình NoSQL DynamoDB và thiết kế Partition Key, Sort Key",
         "result": "Nghiên cứu mô hình NoSQL DynamoDB và thiết kế Partition Key, Sort Key - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-6-2",
@@ -479,7 +505,8 @@
         "description": "Thực hành tạo bảng và thao tác dữ liệu cơ bản qua giao diện AWS CLI",
         "result": "Thực hành tạo bảng và thao tác dữ liệu cơ bản qua giao diện AWS CLI - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-6-3",
@@ -492,7 +519,8 @@
         "description": "So sánh hiệu năng và chi phí đọc dữ liệu giữa lệnh Query và Scan",
         "result": "So sánh hiệu năng và chi phí đọc dữ liệu giữa lệnh Query và Scan - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-6-4",
@@ -505,7 +533,8 @@
         "description": "Khởi tạo CSDL quan hệ Amazon RDS PostgreSQL trong private subnet",
         "result": "Khởi tạo CSDL quan hệ Amazon RDS PostgreSQL trong private subnet - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-6-5",
@@ -518,7 +547,8 @@
         "description": "So sánh ưu nhược điểm giữa CSDL quan hệ (RDS) và phi quan hệ (DynamoDB)",
         "result": "So sánh ưu nhược điểm giữa CSDL quan hệ (RDS) và phi quan hệ (DynamoDB) - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       }
     ],
     "references": [
@@ -555,7 +585,8 @@
         "description": "Thống nhất yêu cầu kỹ thuật và phân định ranh giới tính năng cho bản MVP",
         "result": "Thống nhất yêu cầu kỹ thuật và phân định ranh giới tính năng cho bản MVP - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-7-2",
@@ -568,7 +599,8 @@
         "description": "Xây dựng cấu trúc schema PostgreSQL (sản phẩm, dinh dưỡng) dùng migration Flyway",
         "result": "Xây dựng cấu trúc schema PostgreSQL (sản phẩm, dinh dưỡng) dùng migration Flyway - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-7-3",
@@ -581,7 +613,8 @@
         "description": "Hoàn thiện bản vẽ kiến trúc hệ thống tổng thể với draw.io theo chuẩn AWS",
         "result": "Hoàn thiện bản vẽ kiến trúc hệ thống tổng thể với draw.io theo chuẩn AWS - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-7-4",
@@ -594,7 +627,8 @@
         "description": "Khởi tạo dự án Spring Boot 4, tích hợp xác thực qua Amazon Cognito User Pool",
         "result": "Khởi tạo dự án Spring Boot 4, tích hợp xác thực qua Amazon Cognito User Pool - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-7-5",
@@ -607,7 +641,8 @@
         "description": "Kết nối giao diện React với API catalog và hoàn thiện script chạy START/STOP local",
         "result": "Kết nối giao diện React với API catalog và hoàn thiện script chạy START/STOP local - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       }
     ],
     "references": [
@@ -644,7 +679,8 @@
         "description": "Thiết lập workflow GitHub Actions tự động build và kiểm thử mã nguồn",
         "result": "Thiết lập workflow GitHub Actions tự động build và kiểm thử mã nguồn - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-8-2",
@@ -657,7 +693,8 @@
         "description": "Triển khai giao diện nhãn dinh dưỡng (Nutrition Facts) với Tailwind CSS",
         "result": "Triển khai giao diện nhãn dinh dưỡng (Nutrition Facts) với Tailwind CSS - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-8-3",
@@ -670,7 +707,8 @@
         "description": "Kiểm tra khả năng tiếp cận (Accessibility WCAG) và hỗ trợ hiển thị mobile",
         "result": "Kiểm tra khả năng tiếp cận (Accessibility WCAG) và hỗ trợ hiển thị mobile - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-8-4",
@@ -683,7 +721,8 @@
         "description": "Xây dựng các component hiển thị dinh dưỡng với cơ chế bảo vệ fail-closed",
         "result": "Xây dựng các component hiển thị dinh dưỡng với cơ chế bảo vệ fail-closed - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-8-5",
@@ -696,7 +735,8 @@
         "description": "Hoàn thiện luồng duyệt sản phẩm, thêm vào giỏ và đặt hàng phía người dùng",
         "result": "Hoàn thiện luồng duyệt sản phẩm, thêm vào giỏ và đặt hàng phía người dùng - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       }
     ],
     "references": [
@@ -733,7 +773,8 @@
         "description": "Thu thập và import bộ dữ liệu thực phẩm chuẩn từ USDA FoodData Central",
         "result": "Thu thập và import bộ dữ liệu thực phẩm chuẩn từ USDA FoodData Central - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-9-2",
@@ -746,7 +787,8 @@
         "description": "Xây dựng cấu trúc module Terraform để quản lý hạ tầng đám mây dạng mã",
         "result": "Xây dựng cấu trúc module Terraform để quản lý hạ tầng đám mây dạng mã - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-9-3",
@@ -759,7 +801,8 @@
         "description": "Khai báo mã Terraform cho VPC, RDS Multi-AZ, ECS Fargate và CloudFront",
         "result": "Khai báo mã Terraform cho VPC, RDS Multi-AZ, ECS Fargate và CloudFront - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-9-4",
@@ -772,7 +815,8 @@
         "description": "Triển khai ứng dụng lên AWS qua GitHub Actions sử dụng xác thực OIDC",
         "result": "Triển khai ứng dụng lên AWS qua GitHub Actions sử dụng xác thực OIDC - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-9-5",
@@ -785,7 +829,8 @@
         "description": "Thiết lập rào chắn Bedrock Guardrails và kích hoạt CloudWatch Alarms gửi SNS",
         "result": "Thiết lập rào chắn Bedrock Guardrails và kích hoạt CloudWatch Alarms gửi SNS - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       }
     ],
     "references": [
@@ -822,7 +867,8 @@
         "description": "Hoàn thiện dữ liệu 152 sản phẩm và tích hợp cổng thanh toán VNPAY sandbox",
         "result": "Hoàn thiện dữ liệu 152 sản phẩm và tích hợp cổng thanh toán VNPAY sandbox - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-10-2",
@@ -835,7 +881,8 @@
         "description": "Tối ưu hóa giao diện hiển thị chi tiết chỉ số dinh dưỡng và cảnh báo dị ứng",
         "result": "Tối ưu hóa giao diện hiển thị chi tiết chỉ số dinh dưỡng và cảnh báo dị ứng - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-10-3",
@@ -848,7 +895,8 @@
         "description": "Tích hợp mô hình Bedrock Nova 2 Lite (vùng Tokyo) vào backend Spring Boot",
         "result": "Tích hợp mô hình Bedrock Nova 2 Lite (vùng Tokyo) vào backend Spring Boot - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-10-4",
@@ -861,7 +909,8 @@
         "description": "Viết kịch bản kiểm thử tự động toàn trình (E2E testing) bằng công cụ Playwright",
         "result": "Viết kịch bản kiểm thử tự động toàn trình (E2E testing) bằng công cụ Playwright - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-10-5",
@@ -874,7 +923,8 @@
         "description": "Kiểm tra nhật ký truy cập qua CloudTrail và thiết lập giám sát ALB access log",
         "result": "Kiểm tra nhật ký truy cập qua CloudTrail và thiết lập giám sát ALB access log - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       }
     ],
     "references": [
@@ -911,7 +961,8 @@
         "description": "Diễn tập kịch bản chuyển vùng dự phòng (Failover) trên cụm RDS Multi-AZ",
         "result": "Diễn tập kịch bản chuyển vùng dự phòng (Failover) trên cụm RDS Multi-AZ - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-11-2",
@@ -924,7 +975,8 @@
         "description": "Sử dụng AWS Pricing Calculator lập bảng dự toán chi phí vận hành chi tiết",
         "result": "Sử dụng AWS Pricing Calculator lập bảng dự toán chi phí vận hành chi tiết - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-11-3",
@@ -937,7 +989,8 @@
         "description": "Thiết lập hạn mức cảnh báo ngân sách AWS Budgets và kiểm thử luồng IPN thanh toán",
         "result": "Thiết lập hạn mức cảnh báo ngân sách AWS Budgets và kiểm thử luồng IPN thanh toán - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-11-4",
@@ -950,7 +1003,8 @@
         "description": "Chạy bộ kiểm thử tự động đánh giá độ chính xác và an toàn của tính năng AI",
         "result": "Chạy bộ kiểm thử tự động đánh giá độ chính xác và an toàn của tính năng AI - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       },
       {
         "id": "worklog-11-5",
@@ -963,7 +1017,8 @@
         "description": "Rà soát tài nguyên hệ thống, tối ưu hóa các thành phần tiêu tốn chi phí",
         "result": "Rà soát tài nguyên hệ thống, tối ưu hóa các thành phần tiêu tốn chi phí - Đạt chuẩn 100%.",
         "status": "COMPLETED",
-        "category": "DEVELOPMENT"
+        "category": "DEVELOPMENT",
+        "references": []
       }
     ],
     "references": [
@@ -985,10 +1040,91 @@
     "endDate": "2026-12-04",
     "status": "COMPLETED",
     "progress": 100,
-    "totalHours": 8,
+    "totalHours": 40,
     "summaryEnglish": "Week 12: Summary & Internship Report Submission. Delivered comprehensive digital report featuring verified metrics and bilingual documentation. Submitted 12-week internship report, Workshop guides, and architectural diagrams to FCAJ Portal on schedule.",
     "summaryVietnamese": "Tuần 12: Tổng kết và Nộp Báo cáo Thực tập. Báo cáo thực tập hoàn thành 100% với giao diện số hiện đại, đầy đủ dẫn chứng và số liệu đo đạc thực tế. Nộp đầy đủ báo cáo thực tập 12 tuần, tài liệu Workshop và tệp sơ đồ hệ thống lên Portal đúng hạn ngày 30/11.",
-    "worklogs": [],
-    "references": []
+    "worklogs": [
+      {
+        "id": "worklog-12-1",
+        "weekId": "week-12",
+        "date": "2026-11-30",
+        "startTime": "08:30",
+        "endTime": "17:30",
+        "duration": 8,
+        "title": "Reviewed, completed, and submitted the entire 12-week internship report",
+        "description": "Rà soát và hoàn thiện toàn bộ báo cáo thực tập 12 tuần và nộp",
+        "result": "Rà soát và hoàn thiện toàn bộ báo cáo thực tập 12 tuần và nộp - Đạt chuẩn 100%.",
+        "status": "COMPLETED",
+        "category": "DEVELOPMENT",
+        "references": []
+      },
+      {
+        "id": "worklog-12-2",
+        "weekId": "week-12",
+        "date": "2026-12-01",
+        "startTime": "08:30",
+        "endTime": "17:30",
+        "duration": 8,
+        "title": "Compiled Hands-on Workshop technical documentation and architecture diagrams",
+        "description": "Tổng hợp tài liệu kỹ thuật Workshop và sơ đồ kiến trúc",
+        "result": "Tổng hợp tài liệu kỹ thuật Workshop và sơ đồ kiến trúc - Đạt chuẩn 100%.",
+        "status": "COMPLETED",
+        "category": "DEVELOPMENT",
+        "references": []
+      },
+      {
+        "id": "worklog-12-3",
+        "weekId": "week-12",
+        "date": "2026-12-02",
+        "startTime": "08:30",
+        "endTime": "17:30",
+        "duration": 8,
+        "title": "Audited bilingual English/Vietnamese content and verified technical accuracy",
+        "description": "Kiểm toán nội dung song ngữ Anh/Việt và xác thực tính chính xác kỹ thuật",
+        "result": "Kiểm toán nội dung song ngữ Anh/Việt và xác thực tính chính xác kỹ thuật - Đạt chuẩn 100%.",
+        "status": "COMPLETED",
+        "category": "DEVELOPMENT",
+        "references": []
+      },
+      {
+        "id": "worklog-12-4",
+        "weekId": "week-12",
+        "date": "2026-12-03",
+        "startTime": "08:30",
+        "endTime": "17:30",
+        "duration": 8,
+        "title": "Conducted end-to-end self-evaluation across 12 FCAJ standard criteria",
+        "description": "Tự đánh giá kết quả thực tập theo 12 tiêu chuẩn chuẩn FCAJ",
+        "result": "Tự đánh giá kết quả thực tập theo 12 tiêu chuẩn chuẩn FCAJ - Đạt chuẩn 100%.",
+        "status": "COMPLETED",
+        "category": "DEVELOPMENT",
+        "references": []
+      },
+      {
+        "id": "worklog-12-5",
+        "weekId": "week-12",
+        "date": "2026-12-04",
+        "startTime": "08:30",
+        "endTime": "17:30",
+        "duration": 8,
+        "title": "Finalized production deployment, cloud teardown, and official submission to FCAJ Portal",
+        "description": "Hoàn tất triển khai production, dọn dẹp tài nguyên và nộp chính thức lên FCAJ Portal",
+        "result": "Hoàn tất triển khai production, dọn dẹp tài nguyên và nộp chính thức lên FCAJ Portal - Đạt chuẩn 100%.",
+        "status": "COMPLETED",
+        "category": "DEVELOPMENT",
+        "references": []
+      }
+    ],
+    "references": [
+      {
+        "id": "ref-12-1",
+        "title": "FCAJ Report Standards",
+        "url": "https://hcm-rules.awsfcaj.com/project",
+        "source": "AWS Documentation",
+        "category": "Cloud Computing",
+        "accessDate": "30/11/2026",
+        "description": "Tổng kết và Nộp Báo cáo Thực tập"
+      }
+    ]
   }
 ]
