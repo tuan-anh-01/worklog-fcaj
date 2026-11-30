@@ -70,10 +70,10 @@ export const StudentProfileCard: React.FC<StudentProfileCardProps> = ({
   const mentorRole = 'Senior Solutions Architect / Mentor @ AWS'
   const email = profile?.email || 'nguyenphamtuananh2402@gmail.com'
   const phone = profile?.phone || '0912345678'
-  const github = 'github.com/tuananh-SE196692'
-  const githubUrl = 'https://github.com/tuananh-SE196692'
-  const linkedin = 'linkedin.com/in/tuananh-se196692'
-  const linkedinUrl = 'https://www.linkedin.com/in/tuananh-se196692'
+  const github = 'github.com/tuan-anh-01'
+  const githubUrl = 'https://github.com/tuan-anh-01'
+  const linkedin = isVi ? 'linkedin.com/in/anh-tuấn-a32b17383' : 'linkedin.com/in/anh-tuan-a32b17383'
+  const linkedinUrl = 'https://www.linkedin.com/in/anh-tu%E1%BA%A5n-a32b17383/'
 
   // Internship 12-week calculations
   const totalWeeks = 12

@@ -1,6 +1,6 @@
 # 🚀 AWS FCAJ Internship Report — Nguyễn Phạm Tuấn Anh
 
-[![Verify report](https://img.shields.io/badge/Verify%20report-passing-brightgreen.svg)](https://aws-fcaj-report.vercel.app)
+[![Verify report](https://img.shields.io/badge/Verify%20report-passing-brightgreen.svg)](https://worklog-fcaj.vercel.app)
 [![React](https://img.shields.io/badge/React-18-blue.svg)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6.svg)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-5-646cff.svg)](https://vitejs.dev/)
@@ -9,7 +9,7 @@
 
 Báo cáo thực tập **Workforce Bootcamp — First Cloud AI Journey (FCAJ)** của sinh viên **Nguyễn Phạm Tuấn Anh** (Trường Đại học FPT TP. Hồ Chí Minh — Chuyên ngành An toàn thông tin) tại **Công ty TNHH Amazon Web Services Viet Nam**. Báo cáo tổng hợp toàn bộ hành trình 12 tuần thực tập kỹ thuật Cloud & AI, 3 bài viết chuyên sâu chia sẻ cộng đồng, và đồ án Workshop triển khai nền tảng Thương mại Điện tử Dinh dưỡng Minh bạch chuẩn Enterprise trên AWS.
 
-🔗 **[Xem báo cáo trực tiếp (Vercel)](https://aws-fcaj-report.vercel.app)** &nbsp;•&nbsp; 🛒 **[Nền tảng Nutrition E-Commerce Live (CloudFront)](https://ddn09pubqlwme.cloudfront.net/)** &nbsp;•&nbsp; 🎥 **[Video Demo Workshop (YouTube - 4:57)](https://youtu.be/_yt_s3DTMr0)** &nbsp;•&nbsp; 💻 **[Mã nguồn Client tương tác](worklog-app/client)**
+🔗 **[Xem báo cáo trực tiếp (Vercel)](https://worklog-fcaj.vercel.app)** &nbsp;•&nbsp; 🛒 **[Nền tảng Nutrition E-Commerce Live (CloudFront)](https://ddn09pubqlwme.cloudfront.net/)** &nbsp;•&nbsp; 🎥 **[Video Demo Workshop (YouTube - 4:57)](https://youtu.be/_yt_s3DTMr0)** &nbsp;•&nbsp; 💻 **[Mã nguồn Client tương tác](worklog-app/client)**
 
 ---
 
@@ -71,6 +71,8 @@ hugo server -D
 - **Trường:** Đại học FPT TP. Hồ Chí Minh
 - **Ngành học:** An toàn thông tin (Information Assurance)
 - **Email:** [nguyenphamtuananh2402@gmail.com](mailto:nguyenphamtuananh2402@gmail.com)
+- **GitHub:** [github.com/tuan-anh-01](https://github.com/tuan-anh-01)
+- **LinkedIn:** [linkedin.com/in/anh-tuấn-a32b17383](https://www.linkedin.com/in/anh-tu%E1%BA%A5n-a32b17383/)
 - **Đơn vị thực tập:** Công ty TNHH Amazon Web Services Viet Nam
 - **Chương trình:** Workforce Bootcamp — First Cloud AI Journey (FCAJ)
 
