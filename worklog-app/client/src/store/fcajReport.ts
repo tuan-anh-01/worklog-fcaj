@@ -834,7 +834,7 @@ export const useFcajReportStore = create<FcajReportState>()(
     }),
     {
       name: 'fcaj_report_custom_data_v2',
-      version: 26,
+      version: 27,
       migrate: (persistedState: any, version: number) => {
         const state = { ...(persistedState as object) } as any
         if (version < 2 || !state.proposal || state.proposal?.titleVi?.includes('IoT Weather Platform')) {
@@ -911,14 +911,25 @@ export const useFcajReportStore = create<FcajReportState>()(
           }
         }
         if (
-          version < 19 ||
+          version < 27 ||
+          !state.selfEvaluation ||
+          !Array.isArray(state.selfEvaluation?.criteria) ||
+          state.selfEvaluation.criteria.length < 12 ||
           state.selfEvaluation?.introVi?.includes('tôi đã có cơ hội') ||
           state.selfEvaluation?.introVi?.includes('Tôi đã tham gia')
         ) {
           state.selfEvaluation = {
+            ...defaultState.selfEvaluation,
             ...(state.selfEvaluation || {}),
-            introVi: defaultState.selfEvaluation.introVi,
-            introEn: defaultState.selfEvaluation.introEn,
+            criteria: Array.isArray(state.selfEvaluation?.criteria) && state.selfEvaluation.criteria.length >= 12
+              ? state.selfEvaluation.criteria
+              : [...defaultState.selfEvaluation.criteria],
+            improvementsVi: Array.isArray(state.selfEvaluation?.improvementsVi)
+              ? state.selfEvaluation.improvementsVi
+              : [...defaultState.selfEvaluation.improvementsVi],
+            improvementsEn: Array.isArray(state.selfEvaluation?.improvementsEn)
+              ? state.selfEvaluation.improvementsEn
+              : [...defaultState.selfEvaluation.improvementsEn],
           }
         }
         return state
@@ -982,13 +993,23 @@ export const useFcajReportStore = create<FcajReportState>()(
           }
           if (
             !state.selfEvaluation ||
+            !Array.isArray(state.selfEvaluation?.criteria) ||
+            state.selfEvaluation.criteria.length < 12 ||
             state.selfEvaluation?.introVi?.includes('tôi đã có cơ hội') ||
             state.selfEvaluation?.introVi?.includes('Tôi đã tham gia')
           ) {
             state.selfEvaluation = {
+              ...defaultState.selfEvaluation,
               ...(state.selfEvaluation || {}),
-              introVi: defaultState.selfEvaluation.introVi,
-              introEn: defaultState.selfEvaluation.introEn,
+              criteria: Array.isArray(state.selfEvaluation?.criteria) && state.selfEvaluation.criteria.length >= 12
+                ? state.selfEvaluation.criteria
+                : [...defaultState.selfEvaluation.criteria],
+              improvementsVi: Array.isArray(state.selfEvaluation?.improvementsVi)
+                ? state.selfEvaluation.improvementsVi
+                : [...defaultState.selfEvaluation.improvementsVi],
+              improvementsEn: Array.isArray(state.selfEvaluation?.improvementsEn)
+                ? state.selfEvaluation.improvementsEn
+                : [...defaultState.selfEvaluation.improvementsEn],
             }
           }
           if (

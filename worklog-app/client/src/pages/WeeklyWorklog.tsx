@@ -20,18 +20,21 @@ export default function WeeklyWorklog() {
 
   useEffect(() => {
     weekApi.getAll()
-      .then(setWeeks)
+      .then(data => {
+        if (Array.isArray(data) && data.length > 0) setWeeks(data)
+      })
       .catch(err => console.error(err))
       .finally(() => setLoading(false))
   }, [])
 
-  const completedWeeks = weeks.filter(w => w.status === 'COMPLETED').length
-  const inProgressWeeks = weeks.filter(w => w.status === 'IN_PROGRESS').length
-  const notStartedWeeks = weeks.filter(w => w.status === 'NOT_STARTED').length
-  const totalHours = weeks.reduce((sum, w) => sum + (w.totalHours || 0), 0)
-  const avgHoursPerWeek = weeks.length > 0 ? (totalHours / 12).toFixed(1) : '0'
+  const safeWeeks = Array.isArray(weeks) ? weeks : []
+  const completedWeeks = safeWeeks.filter(w => w.status === 'COMPLETED').length
+  const inProgressWeeks = safeWeeks.filter(w => w.status === 'IN_PROGRESS').length
+  const notStartedWeeks = safeWeeks.filter(w => w.status === 'NOT_STARTED').length
+  const totalHours = safeWeeks.reduce((sum, w) => sum + (w.totalHours || 0), 0)
+  const avgHoursPerWeek = safeWeeks.length > 0 ? (totalHours / 12).toFixed(1) : '0'
 
-  const filteredWeeks = weeks.filter(w => {
+  const filteredWeeks = safeWeeks.filter(w => {
     if (filterStatus === 'ALL') return true
     return w.status === filterStatus
   })

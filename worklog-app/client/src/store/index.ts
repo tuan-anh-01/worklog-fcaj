@@ -1,7 +1,8 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { User, Week, ConsistencyData } from '@/types'
-import { profileApi, weekApi, statisticsApi } from '@/services/api'
+import { profileApi, weekApi, statisticsApi, DEFAULT_USER } from '@/services/api'
+import staticWeeksData from '@/store/staticWeeksData.json'
 
 interface AppState {
   // UI State
@@ -40,31 +41,31 @@ export const useAppStore = create<AppState>()(
       setLanguage: (language) => set({ language }),
 
       // ── Profile ─────────────────────────────────────────
-      profile: null,
+      profile: DEFAULT_USER,
       profileLoading: false,
       loadProfile: async () => {
         set({ profileLoading: true })
         try {
           const profile = await profileApi.get()
-          set({ profile, profileLoading: false })
+          set({ profile: profile || DEFAULT_USER, profileLoading: false })
         } catch {
-          set({ profileLoading: false })
+          set({ profile: DEFAULT_USER, profileLoading: false })
         }
       },
       updateProfile: (data) => {
-        set(s => ({ profile: s.profile ? { ...s.profile, ...data } : null }))
+        set(s => ({ profile: s.profile ? { ...s.profile, ...data } : { ...DEFAULT_USER, ...data } }))
       },
 
       // ── Weeks ────────────────────────────────────────────
-      weeks: [],
+      weeks: staticWeeksData as unknown as Week[],
       weeksLoading: false,
       loadWeeks: async () => {
         set({ weeksLoading: true })
         try {
           const weeks = await weekApi.getAll()
-          set({ weeks, weeksLoading: false })
+          set({ weeks: Array.isArray(weeks) && weeks.length > 0 ? weeks : (staticWeeksData as unknown as Week[]), weeksLoading: false })
         } catch {
-          set({ weeksLoading: false })
+          set({ weeks: staticWeeksData as unknown as Week[], weeksLoading: false })
         }
       },
 

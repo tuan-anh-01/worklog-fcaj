@@ -104,7 +104,7 @@ export default function WeekDetail() {
 
   const weeklyResults = weekData
     ? (isVi ? weekData.resultsVi : weekData.resultsEn)
-    : week.worklogs.filter(w => w.result).map(w => translateWorklogText(w.result, isVi))
+    : (week?.worklogs || []).filter(w => w.result).map(w => translateWorklogText(w.result, isVi))
 
   return (
     <div className="max-w-5xl mx-auto space-y-6 animate-fade-in pb-12">

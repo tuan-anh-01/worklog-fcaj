@@ -38,14 +38,28 @@ export default class ErrorBoundary extends Component<Props, State> {
                 {this.state.error?.message || 'Có lỗi bất ngờ khi tải nội dung này.'}
               </p>
             </div>
-            <div className="flex items-center justify-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
               <button
                 type="button"
                 onClick={() => window.location.reload()}
-                className="px-4 py-2 bg-primary text-white rounded-xl text-xs font-semibold hover:bg-primary/90 flex items-center gap-1.5 transition-colors"
+                className="px-4 py-2 bg-primary text-white rounded-xl text-xs font-semibold hover:bg-primary/90 flex items-center gap-1.5 transition-colors shadow-2xs"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 Tải lại trang
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  try {
+                    localStorage.removeItem('fcaj_report_custom_data_v2')
+                    localStorage.removeItem('worklog-app-store')
+                  } catch {}
+                  window.location.reload()
+                }}
+                className="px-3.5 py-2 bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/30 rounded-xl text-xs font-semibold hover:bg-amber-500/20 flex items-center gap-1.5 transition-colors"
+                title="Xóa cache cũ và nạp dữ liệu chuẩn mới nhất"
+              >
+                <span>Khôi phục dữ liệu chuẩn</span>
               </button>
               <a
                 href="/profile"

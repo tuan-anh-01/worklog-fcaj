@@ -42,16 +42,17 @@ export default function SelfEvaluation() {
   }
 
   const handleRemoveImprovement = (index: number) => {
-    const updatedVi = selfEvaluation.improvementsVi.filter((_, i) => i !== index)
-    const updatedEn = selfEvaluation.improvementsEn.filter((_, i) => i !== index)
+    const updatedVi = (selfEvaluation.improvementsVi || []).filter((_, i) => i !== index)
+    const updatedEn = (selfEvaluation.improvementsEn || []).filter((_, i) => i !== index)
     updateImprovements(updatedVi, updatedEn)
   }
 
   // Statistics
-  const total = selfEvaluation.criteria.length
-  const goodCount = selfEvaluation.criteria.filter(c => c.rating === 'good').length
-  const fairCount = selfEvaluation.criteria.filter(c => c.rating === 'fair').length
-  const avgCount = selfEvaluation.criteria.filter(c => c.rating === 'average').length
+  const criteriaList = Array.isArray(selfEvaluation?.criteria) ? selfEvaluation.criteria : []
+  const total = criteriaList.length || 12
+  const goodCount = criteriaList.filter(c => c.rating === 'good').length
+  const fairCount = criteriaList.filter(c => c.rating === 'fair').length
+  const avgCount = criteriaList.filter(c => c.rating === 'average').length
 
   const goodPercent = Math.round((goodCount / total) * 100)
   const fairPercent = Math.round((fairCount / total) * 100)

@@ -28,7 +28,8 @@ export default function FinalReport() {
   useEffect(() => {
     weekApi.getAll()
       .then(data => {
-        setWeeks(data.filter(w => w.status === 'COMPLETED' || w.status === 'IN_PROGRESS'))
+        const safeData = Array.isArray(data) ? data : []
+        setWeeks(safeData.filter(w => w.status === 'COMPLETED' || w.status === 'IN_PROGRESS'))
       })
       .catch(err => console.error(err))
       .finally(() => setLoading(false))
