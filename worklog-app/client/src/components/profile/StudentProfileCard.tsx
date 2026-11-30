@@ -142,7 +142,7 @@ export const StudentProfileCard: React.FC<StudentProfileCardProps> = ({
                   <img
                     src={avatarPreview}
                     alt={fullName}
-                    className="h-full w-full object-cover rounded-full"
+                    className="h-full w-full object-cover object-[center_35%] rounded-full"
                   />
                 ) : (
                   <div className="h-full w-full flex items-center justify-center bg-gradient-to-br from-amber-500/20 to-orange-600/30 text-amber-300 font-black text-3xl tracking-wider">

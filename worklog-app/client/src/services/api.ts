@@ -36,6 +36,7 @@ export const DEFAULT_USER: User = {
   internshipStartDate: '2026-09-14',
   internshipEndDate: '2026-12-04',
   class: 'SE196692',
+  avatar: '/images/avatar.jpg',
   createdAt: '2026-09-14T08:00:00Z',
   updatedAt: '2026-11-30T20:00:00Z',
 }

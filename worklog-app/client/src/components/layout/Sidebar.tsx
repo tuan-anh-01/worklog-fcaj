@@ -302,8 +302,8 @@ export default function Sidebar() {
           )}
         >
           <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shrink-0 overflow-hidden text-white font-bold text-xs shadow-2xs">
-            {profile?.avatar ? (
-              <img src={profile.avatar} alt="avatar" className="w-full h-full object-cover" />
+            {profile?.avatar || '/images/avatar.jpg' ? (
+              <img src={profile?.avatar || '/images/avatar.jpg'} alt="avatar" className="w-full h-full object-cover object-[center_35%]" />
             ) : (
               <span>{profile?.fullName?.charAt(0)?.toUpperCase() || 'A'}</span>
             )}

@@ -25,7 +25,7 @@ export default function Profile() {
 
   const [isEditing, setIsEditing] = useState(false)
   const [saving, setSaving] = useState(false)
-  const [avatarPreview, setAvatarPreview] = useState<string | null>(null)
+  const [avatarPreview, setAvatarPreview] = useState<string | null>(profile?.avatar || '/images/avatar.jpg')
 
   const { register, handleSubmit, reset } = useForm<ProfileFormData>()
 
@@ -43,7 +43,7 @@ export default function Profile() {
       internshipEndDate: profile?.internshipEndDate || '2026-11-30',
       class: profile?.class || 'SE196692',
     })
-    if (profile?.avatar) setAvatarPreview(profile.avatar)
+    setAvatarPreview(profile?.avatar || '/images/avatar.jpg')
   }, [profile, reset])
 
   const onSubmit = async (data: ProfileFormData) => {
