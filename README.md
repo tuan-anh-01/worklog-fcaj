@@ -9,7 +9,7 @@
 
 Báo cáo thực tập **Workforce Bootcamp — First Cloud AI Journey (FCAJ)** của sinh viên **Nguyễn Phạm Tuấn Anh** (Trường Đại học FPT TP. Hồ Chí Minh — Chuyên ngành An toàn thông tin) tại **Công ty TNHH Amazon Web Services Viet Nam**. Báo cáo tổng hợp toàn bộ hành trình 12 tuần thực tập kỹ thuật Cloud & AI, 3 bài viết chuyên sâu chia sẻ cộng đồng, và đồ án Workshop triển khai nền tảng Thương mại Điện tử Dinh dưỡng Minh bạch chuẩn Enterprise trên AWS.
 
-🔗 **[Xem báo cáo trực tiếp (Vercel)](https://worklog-fcaj.vercel.app)** &nbsp;•&nbsp; 🛒 **[Nền tảng Nutrition E-Commerce Live (CloudFront)](https://ddn09pubqlwme.cloudfront.net/)** &nbsp;•&nbsp; 🎥 **[Video Demo Workshop (YouTube - 4:57)](https://youtu.be/_yt_s3DTMr0)** &nbsp;•&nbsp; 💻 **[Mã nguồn Client tương tác](worklog-app/client)**
+🔗 **[Xem báo cáo trực tiếp (Vercel)](https://worklog-fcaj.vercel.app/profile)** &nbsp;•&nbsp; 🛒 **[Nền tảng Nutrition E-Commerce Live (CloudFront)](https://ddn09pubqlwme.cloudfront.net/)** &nbsp;•&nbsp; 🎥 **[Video Demo Workshop (YouTube - 4:57)](https://youtu.be/_yt_s3DTMr0)** &nbsp;•&nbsp; 💻 **[Mã nguồn Client tương tác](worklog-app/client)**
 
 ---
 
